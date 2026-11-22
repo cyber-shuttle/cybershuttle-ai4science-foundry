@@ -1,0 +1,122 @@
+
+# DNABERT-2 Fine-Tuning on PACE ICE
+
+## Research Objective
+
+This experiment extends the existing CyberShuttle DNABERT-2
+inference workflow to support supervised fine-tuning for DNA
+promoter classification.
+
+The objective is to investigate how learning rate and training
+duration affect classification performance.
+
+## Dataset
+
+Dataset: Genome Understanding Evaluation (GUE), version 2
+Task: prom/prom_300_all
+
+- Training: 47,356 sequences
+- Validation: 5,920 sequences
+- Test: 5,920 sequences
+- Labels: 0 (non-promoter), 1 (promoter)
+
+Download GUE from the official DNABERT-2 repository:
+https://github.com/MAGICS-LAB/DNABERT_2
+
+Extract the dataset into `finetuning/GUE/`.
+
+## Environment
+
+Experiments were executed on Georgia Tech's PACE ICE cluster
+using NVIDIA V100 GPUs. Five-step smoke tests also succeeded
+on NVIDIA A100 hardware.
+
+The working environment used Python 3.10, PyTorch 1.13.1+cu117,
+Transformers 4.29.2, and Accelerate 0.20.3.
+
+The fine-tuning implementation is based on the official
+DNABERT-2 `finetune/train.py` script.
+
+The existing DNABERT-2 environment and its pinned dependencies
+are documented in the parent project's README and requirements.
+Training also uses Hugging Face Datasets and scikit-learn.
+
+## Running the Experiments
+
+From the `finetuning` directory, activate the documented
+DNABERT-2 environment and ensure the GUE dataset is extracted.
+
+Submit the training experiments:
+
+```bash
+sbatch smoke_test_v100.sbatch
+sbatch train_v100.sbatch
+sbatch train_v100_lr1e5.sbatch
+sbatch train_v100_1000.sbatch
+sbatch train_v100_full_epoch.sbatch
+```
+
+Each script runs independently and saves its results in a
+separate output directory.
+
+The full-epoch experiment uses a learning rate of 3e-5,
+batch size 4, FP16 training, and validation every 2,000 steps.
+The best checkpoint is selected by validation MCC.
+
+After full-epoch training, run the final test evaluation:
+
+```bash
+sbatch evaluate_test.sbatch
+```
+
+This loads the saved fine-tuned model and evaluates it on
+the held-out test dataset without additional training.
+
+Slurm account, partition, QoS, and GPU requests may need to
+be adapted for other users.
+
+## Experimental Results
+
+| Experiment | Steps | Validation Accuracy | MCC |
+|---|---:|---:|---:|
+| Learning rate 1e-5 | 100 | 75.93% | 0.5481 |
+| Learning rate 3e-5 | 100 | 85.54% | 0.7117 |
+| Learning rate 3e-5 | 1,000 | 91.22% | 0.8257 |
+| Learning rate 3e-5 | 11,839 | 92.77% | 0.8561 |
+
+The full-epoch experiment completed successfully as Slurm
+job 7244491. The best validation checkpoint was step 10,000.
+
+Final held-out test results:
+
+- Accuracy: 91.28%
+- F1: 0.9128
+- MCC: 0.8260
+- Precision: 0.9131
+- Recall: 0.9129
+
+Test evaluation completed successfully as Slurm job 7244785.
+
+## Evidence
+
+- `logs/`: Slurm training and evaluation logs
+- `evidence/test_results.json`: Final test metrics
+- `train.py`: Fine-tuning implementation
+- `evaluate_test.py`: Held-out test evaluation
+- `*.sbatch`: Reproducible GPU job configurations
+
+The GUE dataset, model caches, and large trained checkpoints
+are excluded from GitHub.
+
+## Observations and Limitations
+
+Increasing training duration generally improved validation
+accuracy. At 100 steps, the learning rate of 3e-5 outperformed
+1e-5, although this comparison does not establish which rate
+would perform better with longer training.
+
+The final test accuracy was slightly lower than the best
+validation accuracy. These results are specific to the chosen
+GUE task and training configuration.
+
+Future work could investigate additional learning rates, random seeds, training epochs, and GPU efficiency. Since five-step smoke tests succeeded on both NVIDIA V100 and A100 GPUs, a future experiment could compare their training speed and resource utilization over longer runs.

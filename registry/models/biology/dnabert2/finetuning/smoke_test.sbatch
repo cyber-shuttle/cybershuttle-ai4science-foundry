@@ -1,0 +1,36 @@
+#!/bin/bash
+#SBATCH --job-name=dnabert2-smoke
+#SBATCH --account=coc
+#SBATCH --partition=coc-gpu
+#SBATCH --qos=coc-ice
+#SBATCH --gres=gpu:a100:1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=32G
+#SBATCH --time=00:30:00
+#SBATCH --output=logs/smoke-%j.out
+#SBATCH --error=logs/smoke-%j.err
+
+set -e
+cd "$SLURM_SUBMIT_DIR"
+
+export TMPDIR="$PWD/.tmp"
+export HF_HOME="$PWD/.hf-cache"
+export PIP_CACHE_DIR="$PWD/.pip-cache"
+
+~/scratch/dnabert2/.conda-env/bin/python train.py \
+    --model_name_or_path zhihan1996/DNABERT-2-117M \
+    --data_path GUE/prom/prom_300_all \
+    --kmer -1 \
+    --output_dir smoke-output \
+    --model_max_length 512 \
+    --per_device_train_batch_size 4 \
+    --per_device_eval_batch_size 4 \
+    --learning_rate 3e-5 \
+    --max_steps 5 \
+    --logging_steps 1 \
+    --evaluation_strategy no \
+    --save_strategy no \
+    --save_model False \
+    --eval_and_save_results False \
+    --report_to none \
+    --fp16 True

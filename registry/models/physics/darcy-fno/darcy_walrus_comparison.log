@@ -1,0 +1,37 @@
+/storage/ice1/7/1/tkohli7/NeuralOperator/vip/darcy_walrus_comparison.py:4: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(
+============================================================
+NeuralOperator → WALRUS Compatibility Experiment
+============================================================
+
+NeuralOperator Darcy Dataset
+----------------------------
+Permeability dataset shape: torch.Size([50, 16, 16])
+Permeability dtype: torch.bool
+Pressure dataset shape: torch.Size([50, 16, 16])
+Pressure dtype: torch.float32
+
+Single Darcy Sample
+-------------------
+Permeability sample shape: torch.Size([16, 16])
+Pressure sample shape: torch.Size([16, 16])
+
+Prototype WALRUS-Style Transformation
+-------------------------------------
+Synthetic trajectory shape: torch.Size([6, 16, 16])
+
+Interpretation
+--------------
+Darcy samples are independent operator-learning examples.
+No temporal ordering exists between samples.
+The synthetic trajectory consists of six repeated copies
+of the same pressure field and therefore is structurally
+similar to a WALRUS input but not physically meaningful.
+
+Conclusion
+----------
+A tensor-level transformation from Darcy data to a
+WALRUS-style trajectory is possible.
+However, meaningful WALRUS forecasting would require
+true temporal trajectory data rather than repeated
+static states.

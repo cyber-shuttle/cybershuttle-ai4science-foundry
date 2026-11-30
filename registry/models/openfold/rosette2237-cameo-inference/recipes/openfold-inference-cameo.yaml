@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../schemas/execution_recipe.schema.json
+# yaml-language-server: $schema=../../../../../schemas/execution_recipe.schema.json
 
 id: openfold-inference-cameo
 name: OpenFold — Paired OpenFold vs AlphaFold2 monomer inference on CAMEO (precomputed alignments)
@@ -12,7 +12,7 @@ description: >
   with OpenProteinSet alignments and template hits (template cutoff 2021-10-10).
   Predictions are scored against the experimental structures with OpenFold's own
   validation metric (lDDT-Ca) and compared with the published per-checkpoint values.
-  The executable workflow and reproduction guide live in registry/models/biology/openfold/.
+  The executable workflow and reproduction guide live in registry/models/openfold/rosette2237-cameo-inference/.
 
 prerequisites:
   - Georgia Tech ICE account (or any Slurm cluster with an sm_70+ NVIDIA GPU and outbound HTTPS)
@@ -35,7 +35,7 @@ output:
     - results/summary.json: means, paired differences, success criteria
 
 environment:
-  conda_env: registry/models/biology/openfold/environment.yml   # full pin; PyTorch 2.5.1, CUDA 12.4
+  conda_env: registry/models/openfold/rosette2237-cameo-inference/environment.yml   # full pin; PyTorch 2.5.1, CUDA 12.4
   openfold_commit: e938c184a291bf053af3b14c1e3e8bb29aee57e2     # tag v2.2.0
   container: null   # not used
 
@@ -79,9 +79,9 @@ resource_requirements:
   storage_gb: 30
 
 compatible_resource_profiles:
-  - resource-profiles/ice/ice-h100-h200.yaml
+  - registry/models/openfold/rosette2237-cameo-inference/resource-profiles/ice-h100-h200.yaml
 
-slurm_example: registry/models/biology/openfold/scripts/run_inference.sh
+slurm_example: registry/models/openfold/rosette2237-cameo-inference/scripts/run_inference.sh
 
 notes: >
   Relaxation (OpenMM) is skipped: the evaluation scores Ca positions, which relaxation

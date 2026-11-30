@@ -7,7 +7,7 @@
 #SBATCH -o results/logs/%x-%j.out
 # CPU job: env, OpenFold build, weights, inputs (all under OF_ROOT).
 # - Stages skip when their output exists; resubmit after a failure.
-# - Usage (from registry/models/biology/openfold): sbatch scripts/setup.sh
+# - Usage (from registry/models/openfold/rosette2237-cameo-inference): sbatch scripts/setup.sh
 set -eo pipefail
 source scripts/config.sh
 mkdir -p "$OF_ROOT"

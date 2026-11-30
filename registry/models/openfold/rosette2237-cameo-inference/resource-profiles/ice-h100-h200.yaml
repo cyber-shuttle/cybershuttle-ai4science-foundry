@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../schemas/resource_profile.schema.json
+# yaml-language-server: $schema=../../../../../schemas/resource_profile.schema.json
 
 id: ice-h100-h200
 name: Georgia Tech ICE — NVIDIA H100 / H200 (HX00) GPU nodes
@@ -56,7 +56,7 @@ unsuitable_tasks:
   - workloads needing multi-terabyte local databases (scratch quota is 300 GB)
 
 model_compatibility:
-  openfold: "inference validated (registry/models/biology/openfold); chains up to 700 residues"
+  openfold: "inference validated (registry/models/openfold/rosette2237-cameo-inference); chains up to 700 residues"
 
 notes: >
   ICE is a shared instructional cluster; queue waits vary with course load.

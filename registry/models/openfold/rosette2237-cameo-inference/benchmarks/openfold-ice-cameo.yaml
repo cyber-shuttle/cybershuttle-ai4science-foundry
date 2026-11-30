@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../schemas/benchmark.schema.json
+# yaml-language-server: $schema=../../../../../schemas/benchmark.schema.json
 
 id: openfold-ice-cameo
 name: OpenFold — ICE infrastructure and CAMEO structure-quality benchmark (OpenFold vs AlphaFold2 weights)
@@ -13,11 +13,11 @@ description: >
   OpenFold and AlphaFold2 weights run through the same OpenFold v2.2.0 inference code on identical
   inputs (OpenProteinSet alignments and template hits, template cutoff 2021-10-10) for 109 CAMEO chains
   from OpenFold's validation window, scored with OpenFold's own validation metric (lDDT-Ca).
-  Workflow, logs, and per-target scores: registry/models/biology/openfold/.
+  Workflow, logs, and per-target scores: registry/models/openfold/rosette2237-cameo-inference/.
 
 environment:
-  resource_profile: resource-profiles/ice/ice-h100-h200.yaml
-  container: null   # conda env: openfold/environment.yml
+  resource_profile: registry/models/openfold/rosette2237-cameo-inference/resource-profiles/ice-h100-h200.yaml
+  container: null   # conda env: registry/models/openfold/rosette2237-cameo-inference/environment.yml
   software:
     openfold_commit: e938c184a291bf053af3b14c1e3e8bb29aee57e2   # tag v2.2.0
     python_version: "3.10.22"
@@ -69,7 +69,7 @@ science_metrics:
     n_window: 181
     n_scored: 109
     exclusions: 72 chains released after OpenProteinSet's PDB snapshot (no precomputed alignments)
-    manifest: registry/models/biology/openfold/results/data_manifest.tsv
+    manifest: registry/models/openfold/rosette2237-cameo-inference/results/data_manifest.tsv
 
   per_weight_set:
     openfold_templates:
@@ -129,6 +129,6 @@ cost_and_energy:
   notes: ICE is an instructional cluster with no per-hour charge; energy accounting is not reported (energy_used=0).
 
 notes: >
-  Results: registry/models/biology/openfold/results/summary.json and metrics.csv.
+  Results: registry/models/openfold/rosette2237-cameo-inference/results/summary.json and metrics.csv.
   Peer-reproduced on a V100 (smoke test + 5 shortest chains) in the PR #44 review.
   Cite Ahdritz et al., Nature Methods 21, 1514–1524 (2024) and Jumper et al., Nature 596, 583–589 (2021).

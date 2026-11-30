@@ -11,7 +11,7 @@
 # GPU array job: one task per weight set, identical inputs.
 # - -C HX00: H100 or H200 (sm_90)
 # - Output: $OF_RUNS/<set>/<weight set>/{predictions/,timings.json,gpu_usage.csv}
-# - Usage (from registry/models/biology/openfold): sbatch scripts/run_inference.sh [smoke|cameo]
+# - Usage (from registry/models/openfold/rosette2237-cameo-inference): sbatch scripts/run_inference.sh [smoke|cameo]
 set -eo pipefail
 source scripts/config.sh
 activate_env

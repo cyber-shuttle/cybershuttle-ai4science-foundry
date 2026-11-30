@@ -33,6 +33,19 @@ bundled example is reproduced to 0.05 Å, and repeated runs are byte-identical a
 artifacts (env, weights, inputs, predictions; ≈30 GB) live under `$OF_ROOT` (default
 `~/scratch/openfold-repro`), never in git.
 
+Everything this recipe needs is in this directory (`registry/models/openfold/rosette2237-cameo-inference/`):
+
+| Path | Content |
+|---|---|
+| [README.md](README.md) | This guide |
+| [scripts/](scripts/) | `config.sh`, `setup.sh`, `prepare_data.py`, `run_inference.sh`, `evaluate.py` |
+| [environment.yml](environment.yml) | Fully pinned conda environment |
+| [model.yaml](model.yaml) | Registry entry |
+| [recipes/openfold-inference-cameo.yaml](recipes/openfold-inference-cameo.yaml) | Execution recipe |
+| [resource-profiles/ice-h100-h200.yaml](resource-profiles/ice-h100-h200.yaml) | ICE H100/H200 resource profile |
+| [benchmarks/openfold-ice-cameo.yaml](benchmarks/openfold-ice-cameo.yaml) | Benchmark record |
+| [results/](results/) | Scores, input manifest, weight checksums, smoke-test predictions, Slurm logs |
+
 **Weight sets.** Each OpenFold checkpoint is paired with the AF2 model that uses the same configuration preset:
 
 | Array task | Name | `--config_preset` | Weights | Templates |
@@ -72,7 +85,7 @@ and constraint lines.
 git clone https://github.com/Rosette2237/cybershuttle-ai4science-foundry.git
 cd cybershuttle-ai4science-foundry
 git checkout add-openfold
-cd registry/models/biology/openfold   # every script runs from here
+cd registry/models/openfold/rosette2237-cameo-inference   # every script runs from here
 
 setup=$(sbatch --parsable scripts/setup.sh)                                      # ~20 min, CPU
 smoke=$(sbatch --parsable --dependency=afterok:$setup scripts/run_inference.sh smoke)   # ~2 min, 4 GPUs
@@ -123,7 +136,7 @@ Outputs go to two places: large files under `$OF_ROOT`, and small, versioned fil
 | Evaluation log | `results/logs/evaluate.log` |
 
 `<set>` is `smoke` or `cameo`; `<weight set>` is one of the four names in the table above. `results/` paths are
-relative to `registry/models/biology/openfold/`.
+relative to `registry/models/openfold/rosette2237-cameo-inference/`.
 
 ## Validation results
 
@@ -185,7 +198,7 @@ All numbers below come from [results/summary.json](results/summary.json). Per-ta
 ## Compute resources
 
 Everything ran on Georgia Tech ICE (Slurm, QOS `coc-ice`); see
-[resource-profiles/ice/ice-h100-h200.yaml](../../../../resource-profiles/ice/ice-h100-h200.yaml). The numbers below are from
+[resource-profiles/ice-h100-h200.yaml](resource-profiles/ice-h100-h200.yaml). The numbers below are from
 the canonical run (logs in [results/logs/](results/logs/); `sacct -j <id>` reproduces the accounting).
 
 | Step | Job | Node / GPU | Requested | Elapsed | Notes |
@@ -274,8 +287,8 @@ No gated or non-commercial assets are required. If you use this workflow, cite:
 - Jumper, J. *et al.* Highly accurate protein structure prediction with AlphaFold. *Nature* 596, 583–589 (2021). <https://doi.org/10.1038/s41586-021-03819-2>
 - Haas, J. *et al.* Continuous Automated Model EvaluatiOn (CAMEO) complementing the critical assessment of structure prediction in CASP12. *Proteins* 86, 387–398 (2018).
 
-Related registry files: [model.yaml](model.yaml) ·
-[recipes/openfold-inference-cameo.yaml](../../../../recipes/openfold-inference-cameo.yaml) ·
-[benchmarks/results/openfold/openfold-ice-cameo.yaml](../../../../benchmarks/results/openfold/openfold-ice-cameo.yaml) ·
-[resource-profiles/ice/ice-h100-h200.yaml](../../../../resource-profiles/ice/ice-h100-h200.yaml) ·
+Related registry files (all in this directory): [model.yaml](model.yaml) ·
+[recipes/openfold-inference-cameo.yaml](recipes/openfold-inference-cameo.yaml) ·
+[benchmarks/openfold-ice-cameo.yaml](benchmarks/openfold-ice-cameo.yaml) ·
+[resource-profiles/ice-h100-h200.yaml](resource-profiles/ice-h100-h200.yaml) ·
 tracking issue [#11](https://github.com/cyber-shuttle/cybershuttle-ai4science-foundry/issues/11).

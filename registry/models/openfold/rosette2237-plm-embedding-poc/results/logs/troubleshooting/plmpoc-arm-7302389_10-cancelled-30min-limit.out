@@ -1,0 +1,26 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 22:48:15
+Job ID:    7302733
+User ID:   bgong36
+Account:   coc
+Job name:  plmpoc-arm
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+arm=soloseq_esm1b targets=all181 inputs=emb/esm1b preset=seq_model_esm1b_ptm weights=--openfold_checkpoint_path /home/hice1/bgong36/scratch/openfold-repro/plm-poc/weights/openfold_soloseq_params/seq_model_esm1b_ptm.pt host=atl1-1-03-013-13-0.pace.gatech.edu
+name, driver_version, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 615.71.09, 81559 MiB
+[2026-11-24T22:48:56.182] error: *** JOB 7302733 ON atl1-1-03-013-13-0 CANCELLED AT 2026-11-24T22:48:56 DUE to SIGNAL Terminated ***
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 22:48:58
+Job ID:        7302733
+Array Job ID:  7302389_10
+User ID:       bgong36
+Account:       coc
+Job name:      plmpoc-arm
+Resources:     cpu=1,gres/gpu:h100=1,mem=48G,node=1
+Rsrc Used:     cput=00:00:41,vmem=0,walltime=00:00:41,mem=488348K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-013-13-0
+---------------------------------------

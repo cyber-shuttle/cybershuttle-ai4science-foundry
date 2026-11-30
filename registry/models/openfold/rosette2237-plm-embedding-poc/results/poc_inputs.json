@@ -1,0 +1,32 @@
+{
+  "pdb_seqres_sha256": "34cb76ae57a923c40f95a332c8ab10f696e4bc1e311606ef0e81b43dd8659c97",
+  "n_candidates": 92055,
+  "n_train": 2000,
+  "reference_embeddings": [
+    "114l_A=114l_A",
+    "117e_A=117e_A",
+    "122l_A=122l_A",
+    "157l_A=157l_A",
+    "1a4k_L=1a4k_L",
+    "1a5r_A=1a5r_A",
+    "1a68_A=1a68_A",
+    "1a8y_A=1a8y_A",
+    "1a9y_A=1a9y_A",
+    "1afv_A=1afv_A"
+  ],
+  "depths": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "seed": 0,
+  "cutoff": "2021-08-18",
+  "n_msa109": 109,
+  "n_post72": 72
+}

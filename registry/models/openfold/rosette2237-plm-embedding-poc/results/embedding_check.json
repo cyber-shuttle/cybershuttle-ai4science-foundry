@@ -1,0 +1,52 @@
+{
+  "114l_A": {
+    "length": 164,
+    "max_abs_diff": 5.7220458984375e-06,
+    "mean_cosine": 1.0
+  },
+  "117e_A": {
+    "length": 286,
+    "max_abs_diff": 7.62939453125e-06,
+    "mean_cosine": 1.0
+  },
+  "122l_A": {
+    "length": 164,
+    "max_abs_diff": 9.5367431640625e-06,
+    "mean_cosine": 1.0
+  },
+  "157l_A": {
+    "length": 164,
+    "max_abs_diff": 5.7220458984375e-06,
+    "mean_cosine": 1.0
+  },
+  "1a4k_L": {
+    "length": 217,
+    "max_abs_diff": 7.62939453125e-06,
+    "mean_cosine": 1.0
+  },
+  "1a5r_A": {
+    "length": 103,
+    "max_abs_diff": 9.5367431640625e-06,
+    "mean_cosine": 1.0
+  },
+  "1a68_A": {
+    "length": 95,
+    "max_abs_diff": 8.58306884765625e-06,
+    "mean_cosine": 1.0
+  },
+  "1a8y_A": {
+    "length": 367,
+    "max_abs_diff": 5.7220458984375e-06,
+    "mean_cosine": 1.0
+  },
+  "1a9y_A": {
+    "length": 338,
+    "max_abs_diff": 7.62939453125e-06,
+    "mean_cosine": 1.0
+  },
+  "1afv_A": {
+    "length": 151,
+    "max_abs_diff": 9.5367431640625e-06,
+    "mean_cosine": 1.0
+  }
+}

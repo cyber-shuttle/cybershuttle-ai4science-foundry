@@ -1,0 +1,6 @@
+# Applies to this directory only. Large files (weights, embeddings, predictions) live under $POC_ROOT, outside git.
+.DS_Store
+__pycache__/
+*.py[cod]
+slurm-*.out
+*.part

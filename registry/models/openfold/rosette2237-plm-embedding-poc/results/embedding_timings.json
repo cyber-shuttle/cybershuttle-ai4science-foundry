@@ -1,0 +1,52 @@
+{
+  "esm1b_t33_650M_UR50S": {
+    "layer": 33,
+    "dim": 1280,
+    "params_M": 652.359094,
+    "load_s": 9.462191104888916,
+    "test_181_chains_s": 10.522885084152222,
+    "per_chain_ms": 58.137486652774705,
+    "gpu": "Tesla V100-PCIE-16GB",
+    "peak_mem_GiB": 3.027866840362549
+  },
+  "esm2_t12_35M_UR50D": {
+    "layer": 12,
+    "dim": 480,
+    "params_M": 33.501394,
+    "load_s": 0.5890793800354004,
+    "test_181_chains_s": 1.6782481670379639,
+    "per_chain_ms": 9.272089320651734,
+    "gpu": "Tesla V100-PCIE-16GB",
+    "peak_mem_GiB": 0.5671133995056152
+  },
+  "esm2_t30_150M_UR50D": {
+    "layer": 30,
+    "dim": 640,
+    "params_M": 148.140154,
+    "load_s": 4.2667036056518555,
+    "test_181_chains_s": 2.7227139472961426,
+    "per_chain_ms": 15.042618493348854,
+    "gpu": "Tesla V100-PCIE-16GB",
+    "peak_mem_GiB": 1.0133070945739746
+  },
+  "esm2_t33_650M_UR50D": {
+    "layer": 33,
+    "dim": 1280,
+    "params_M": 651.043254,
+    "load_s": 10.843741655349731,
+    "test_181_chains_s": 7.506134510040283,
+    "per_chain_ms": 41.47035640906234,
+    "gpu": "Tesla V100-PCIE-16GB",
+    "peak_mem_GiB": 3.013930320739746
+  },
+  "esm2_t36_3B_UR50D": {
+    "layer": 36,
+    "dim": 2560,
+    "params_M": 2839.005634,
+    "load_s": 30.17756962776184,
+    "test_181_chains_s": 27.802543878555298,
+    "per_chain_ms": 153.60521479864806,
+    "gpu": "Tesla V100-PCIE-16GB",
+    "peak_mem_GiB": 11.73211145401001
+  }
+}

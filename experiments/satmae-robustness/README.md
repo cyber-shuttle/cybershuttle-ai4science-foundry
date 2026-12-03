@@ -283,3 +283,67 @@ group, in every one of the three groups.
   `np.random.seed` set from `--seed` (default 0); noise additionally seeded
   per-row for determinism independent of batch size/worker count;
   `shuffle=False` and identical CSV row order across every condition.
+
+## Assignment 6: Noise Severity Analysis
+
+This experiment extends Assignment 5 by evaluating Gaussian
+noise at scales of 1.0, 2.0, and 3.0 across all spectral groups.
+
+The first 10,000 validation images were evaluated under 13
+conditions using identical model weights and seed 0.
+
+### Results
+
+| Spectral group | Masked | Noise s1 | Noise s2 | Noise s3 |
+|---|---:|---:|---:|---:|
+| Visible/NIR | 8.72% | 18.87% | 30.80% | 37.02% |
+| Red-edge | 49.87% | 60.98% | 62.32% | 62.26% |
+| SWIR | 44.91% | 53.41% | 51.37% | 50.57% |
+
+Baseline: 66.48% top-1 and 87.74% top-5.
+
+Visible/NIR was the most sensitive group. Its accuracy
+unexpectedly increased with noise severity but remained
+below baseline. Red-edge was relatively stable, while
+SWIR accuracy gradually declined.
+
+### Reproduction
+
+Follow the original environment and dataset setup above.
+
+From the repository root, run:
+
+    mkdir -p logs
+    export SATMAE_ROBUSTNESS_LIMIT=10000
+    export SATMAE_ROBUSTNESS_OUT_DIR=experiments/satmae-robustness/results/assignment6
+    sbatch experiments/satmae-robustness/slurm/robustness_eval.sbatch
+
+Set SATMAE_DATA_ROOT and SATMAE_CSV to the dataset location
+if it differs from the default location.
+
+### Execution Evidence
+
+- Slurm job: 7513539
+- Date: December 3, 2026
+- GPU: NVIDIA L40S
+- Status: COMPLETED (exit code 0:0)
+- Job duration: 10 minutes and 18 seconds
+- Total image evaluations: 130,000
+- Missing checkpoint keys: 0
+- Unexpected checkpoint keys: 0
+
+Results: results/assignment6/
+Execution evidence: logs/ (job 7513539)
+
+### Limitations and Future Work
+
+The first 10,000 validation rows may not represent the full
+dataset distribution. Comparisons use the subset baseline.
+
+Gaussian noise is synthetic and does not necessarily reflect
+physical sensor corruption. Only one seed and checkpoint
+were evaluated.
+
+Future work includes stratified sampling, multiple seeds,
+per-class analysis, realistic sensor corruption, and
+spectral channel dropout during fine-tuning.

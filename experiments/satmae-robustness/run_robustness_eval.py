@@ -114,24 +114,25 @@ class PerturbedSentinelDataset(SentinelIndividualImageDataset):
 
 
 def default_conditions():
-    """The experiment's fixed condition list (Task 4: baseline + >=2 perturbations).
-
-    3 spectral groups x (1 mask + 1 noise level) + baseline = 7 conditions.
-    All three spectral groups are covered by both perturbation types; this
-    drops the sigma=1.0/3.0 dose-response comparison (a nice-to-have, not
-    the core result) in favor of one clearly-perturbing noise level
-    (sigma_scale=3.0) per group, to keep the run small.
-    """
+    """Baseline and spectral noise severity experiments."""
     conditions = [{"name": "baseline", "type": "baseline"}]
-    for group in ["visible_nir", "red_edge", "swir"]:
-        conditions.append({"name": f"mask_{group}", "type": "mask", "group": group})
+
     for group in ["visible_nir", "red_edge", "swir"]:
         conditions.append({
-            "name": f"noise_{group}_s3",
-            "type": "noise",
+            "name": f"mask_{group}",
+            "type": "mask",
             "group": group,
-            "sigma_scale": 3.0,
         })
+
+    for group in ["visible_nir", "red_edge", "swir"]:
+        for scale in [1.0, 2.0, 3.0]:
+            conditions.append({
+                "name": f"noise_{group}_s{int(scale)}",
+                "type": "noise",
+                "group": group,
+                "sigma_scale": scale,
+            })
+
     return conditions
 
 

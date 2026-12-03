@@ -1,0 +1,2 @@
+/var/lib/slurm/slurmd/job7066507/slurm_script: line 58: conda: command not found
+/var/lib/slurm/slurmd/job7066507/slurm_script: line 58: /etc/profile.d/conda.sh: No such file or directory

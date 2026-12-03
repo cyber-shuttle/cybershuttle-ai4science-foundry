@@ -1,0 +1,92 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-03-2026 14:17:32
+Job ID:    7513539
+User ID:   dpatel878
+Account:   coc
+Job name:  satmae-robustness
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== job: satmae-robustness  job_id: 7513539  node: atl1-1-03-004-27-0.pace.gatech.edu ==
+Thu Dec  3 02:17:32 PM EST 2026
+DATA_ROOT=/home/hice1/dpatel878/scratch/satmae-reproducible-inference/data
+CSV_PATH=/home/hice1/dpatel878/scratch/satmae-reproducible-inference/data/val_prepared.csv
+CHECKPOINT_PATH=/home/hice1/dpatel878/scratch/satmae/weights/finetune-vit-base-e7.pth
+SATMAE_REPO=/home/hice1/dpatel878/scratch/satmae/SatMAE
+OUT_DIR=experiments/satmae-robustness/results/assignment6
+== nvidia-smi ==
+Thu Dec  3 14:17:32 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.71.09              KMD Version: 615.71.09     CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L40S                    On  |   00000000:A0:00.0 Off |                    0 |
+| N/A   39C    P8             34W /  350W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+== torch/CUDA versions ==
+torch 1.12.1
+cuda 11.3
+cuda_available True
+Missing keys (0): []
+Unexpected keys (0): []
+== running condition: baseline ==
+  n_images=10000 top1=66.48% top5=87.74% agreement=1.0000 mean_conf=0.6035 runtime=82.7s
+== running condition: mask_visible_nir ==
+  n_images=10000 top1=8.72% top5=48.75% agreement=0.1303 mean_conf=0.4845 runtime=33.6s
+== running condition: mask_red_edge ==
+  n_images=10000 top1=49.87% top5=73.15% agreement=0.5781 mean_conf=0.4281 runtime=33.7s
+== running condition: mask_swir ==
+  n_images=10000 top1=44.91% top5=70.20% agreement=0.5398 mean_conf=0.3890 runtime=33.8s
+== running condition: noise_visible_nir_s1 ==
+  n_images=10000 top1=18.87% top5=30.36% agreement=0.1952 mean_conf=0.4191 runtime=35.3s
+== running condition: noise_visible_nir_s2 ==
+  n_images=10000 top1=30.80% top5=48.79% agreement=0.3290 mean_conf=0.3388 runtime=35.2s
+== running condition: noise_visible_nir_s3 ==
+  n_images=10000 top1=37.02% top5=57.51% agreement=0.4028 mean_conf=0.3436 runtime=35.4s
+== running condition: noise_red_edge_s1 ==
+  n_images=10000 top1=60.98% top5=83.91% agreement=0.7379 mean_conf=0.5009 runtime=35.2s
+== running condition: noise_red_edge_s2 ==
+  n_images=10000 top1=62.32% top5=84.49% agreement=0.7540 mean_conf=0.5041 runtime=35.3s
+== running condition: noise_red_edge_s3 ==
+  n_images=10000 top1=62.26% top5=84.81% agreement=0.7552 mean_conf=0.5028 runtime=35.1s
+== running condition: noise_swir_s1 ==
+  n_images=10000 top1=53.41% top5=81.10% agreement=0.6760 mean_conf=0.4653 runtime=34.5s
+== running condition: noise_swir_s2 ==
+  n_images=10000 top1=51.37% top5=80.63% agreement=0.6432 mean_conf=0.4577 runtime=34.4s
+== running condition: noise_swir_s3 ==
+  n_images=10000 top1=50.57% top5=80.64% agreement=0.6318 mean_conf=0.4554 runtime=34.3s
+Wrote /home/hice1/dpatel878/cybershuttle-ai4science-foundry/experiments/satmae-robustness/results/assignment6/robustness_results.json
+Wrote /home/hice1/dpatel878/cybershuttle-ai4science-foundry/experiments/satmae-robustness/results/assignment6/robustness_summary.csv
+Wall time (s): 551
+== sacct ==
+JobID           JobName  Partition      State ExitCode    Elapsed     MaxRSS  MaxVMSize 
+------------ ---------- ---------- ---------- -------- ---------- ---------- ---------- 
+7513539      satmae-ro+    coc-gpu    RUNNING      0:0   00:10:18                       
+7513539.bat+      batch               RUNNING      0:0   00:10:18                       
+7513539.ext+     extern               RUNNING      0:0   00:10:18                       
+Thu Dec  3 02:27:49 PM EST 2026
+== done ==
+---------------------------------------
+Begin Slurm Epilog: Dec-03-2026 14:27:49
+Job ID:        7513539
+User ID:       dpatel878
+Account:       coc
+Job name:      satmae-robustness
+Resources:     cpu=8,gres/gpu:l40s=1,mem=96G,node=1
+Rsrc Used:     cput=01:22:24,vmem=0,walltime=00:10:18,mem=17403524K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-27-0
+---------------------------------------

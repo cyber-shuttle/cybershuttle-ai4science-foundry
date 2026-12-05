@@ -1,0 +1,223 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-05-2026 13:40:49
+Job ID:    7575145
+User ID:   sjin308
+Account:   coc
+Job name:  poc-clay-location
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== poc-clay-location  job=7575145  node=atl1-1-03-004-23-0.pace.gatech.edu  start=2026-12-05T13:40:49-05:00
+== commit 5b36a81  folder tree 6c72d6bbfc74c9593e78db1a09709425edcb0e42  uncommitted code changes: 0
+== GPU
+name, memory.total [MiB], driver_version, compute_cap
+NVIDIA L40S, 46068 MiB, 615.71.09, 8.9
+[lock] 106 pinned packages, 0 mismatched
+python                                             3.11.17
+platform                                           Linux-5.14.0-687.64.1.el9_8.x86_64-x86_64-with-glibc2.34
+lock_packages                                      106
+torch                                              2.4.0+cu121
+torchvision                                        0.19.0+cu121
+numpy                                              2.1.3
+timm                                               1.0.11
+lightning                                          2.4.0
+jsonargparse                                       4.34.0
+einops                                             0.7.0
+rasterio                                           1.4.2
+pyarrow                                            18.0.0
+shapely                                            2.0.6
+pyproj                                             3.7.0
+geopandas                                          1.0.1
+pystac-client                                      0.8.5
+planetary-computer                                 1.0.0
+huggingface-hub                                    0.26.2
+safetensors                                        0.4.5
+claymodel                                          1.5.0
+torch_cuda_build                                   12.1
+cudnn                                              90100
+gdal                                               3.9.3
+proj                                               9.4.1
+geos                                               3.11.4
+torch_arch_list                                    ['sm_50', 'sm_60', 'sm_70', 'sm_75', 'sm_80', 'sm_86', 'sm_90']
+float32_matmul_precision_after_claymodel_import    medium
+teacher                                            vit_large_patch14_reg4_dinov2.lvd142m
+teacher_num_features                               1024
+cuda_available                                     True
+gpu                                                NVIDIA L40S
+gpu_compute_capability                             8.9
+gpu_memory_gb                                      47.8
+gpu_matmul_ok                                      True
+ENV CHECK PASSED
+== Location of every image
+   located 5000 / 27000
+   located 10000 / 27000
+   located 15000 / 27000
+   located 20000 / 27000
+   located 25000 / 27000
+{
+  "n_images": 27000,
+  "coordinate_systems": {
+    "EPSG:32627": 50,
+    "EPSG:32628": 45,
+    "EPSG:32629": 988,
+    "EPSG:32630": 4975,
+    "EPSG:32631": 6318,
+    "EPSG:32632": 5620,
+    "EPSG:32633": 4391,
+    "EPSG:32634": 2284,
+    "EPSG:32635": 1905,
+    "EPSG:32636": 424
+  },
+  "lon_range": [
+    -20.9939,
+    33.529
+  ],
+  "lat_range": [
+    27.9671,
+    65.2378
+  ],
+  "pixel_size_m_range": [
+    9.924,
+    10.077
+  ],
+  "location_of_an_image": "center of its outline in lon/lat, as in the Clay inference recipe",
+  "first_image": {
+    "name": "Residential_2029.tif",
+    "lon": 14.39798,
+    "lat": 46.6352
+  }
+}
+LOCATE COMPLETED
+== Clay v1.5, location input: real
+== location input: real  {"latlon": "[sin lon, cos lon, sin lat, cos lat] of the image center (encode_latlon, inference recipe)", "locations_file": "/home/hice1/sjin308/scratch/clay/satmae-landcover/data/packed/locations.npz"}
+{
+  "model": "Clay v1.5",
+  "images": 27000,
+  "seconds": 49.0,
+  "gpu": "NVIDIA L40S",
+  "peak_gpu_memory_gb": 2.97,
+  "bands_file_indices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    12,
+    10,
+    11
+  ],
+  "band_layout": "torchgeo",
+  "gsd": 10.0,
+  "waves": [
+    0.493,
+    0.56,
+    0.665,
+    0.704,
+    0.74,
+    0.783,
+    0.842,
+    0.865,
+    1.61,
+    2.19
+  ],
+  "time_latlon": "time zeros (EuroSAT has no dates); location real",
+  "latlon_mode": "real",
+  "location_input": {
+    "latlon": "[sin lon, cos lon, sin lat, cos lat] of the image center (encode_latlon, inference recipe)",
+    "locations_file": "/home/hice1/sjin308/scratch/clay/satmae-landcover/data/packed/locations.npz"
+  },
+  "latlon_first_image": [
+    0.248656,
+    0.968592,
+    0.726997,
+    0.686641
+  ],
+  "loader": {
+    "teacher": "vit_large_patch14_reg4_dinov2.lvd142m",
+    "model_size": "large",
+    "mask_ratio": 0.0,
+    "checkpoint_load": "strict (no missing or unexpected keys)",
+    "float32_matmul_precision": "medium"
+  }
+}
+CLAY FEATURES COMPLETED
+== Clay v1.5, location input: shuffled
+== location input: shuffled  {"latlon": "[sin lon, cos lon, sin lat, cos lat] of the image center (encode_latlon, inference recipe)", "locations_file": "/home/hice1/sjin308/scratch/clay/satmae-landcover/data/packed/locations.npz", "shuffle_seed": 0, "images_with_own_location": 1, "shift_km_median": 1097.3, "shift_km_under_10": 34}
+{
+  "model": "Clay v1.5",
+  "images": 27000,
+  "seconds": 21.2,
+  "gpu": "NVIDIA L40S",
+  "peak_gpu_memory_gb": 2.97,
+  "bands_file_indices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    12,
+    10,
+    11
+  ],
+  "band_layout": "torchgeo",
+  "gsd": 10.0,
+  "waves": [
+    0.493,
+    0.56,
+    0.665,
+    0.704,
+    0.74,
+    0.783,
+    0.842,
+    0.865,
+    1.61,
+    2.19
+  ],
+  "time_latlon": "time zeros (EuroSAT has no dates); location shuffled",
+  "latlon_mode": "shuffled",
+  "location_input": {
+    "latlon": "[sin lon, cos lon, sin lat, cos lat] of the image center (encode_latlon, inference recipe)",
+    "locations_file": "/home/hice1/sjin308/scratch/clay/satmae-landcover/data/packed/locations.npz",
+    "shuffle_seed": 0,
+    "images_with_own_location": 1,
+    "shift_km_median": 1097.3,
+    "shift_km_under_10": 34
+  },
+  "latlon_first_image": [
+    0.256009,
+    0.966674,
+    0.776355,
+    0.630295
+  ],
+  "loader": {
+    "teacher": "vit_large_patch14_reg4_dinov2.lvd142m",
+    "model_size": "large",
+    "mask_ratio": 0.0,
+    "checkpoint_load": "strict (no missing or unexpected keys)",
+    "float32_matmul_precision": "medium"
+  }
+}
+CLAY FEATURES COMPLETED
+== Slurm accounting
+JobID           JobName  Partition                                AllocTRES      State    Elapsed     MaxRSS 
+------------ ---------- ---------- ---------------------------------------- ---------- ---------- ---------- 
+7575145      poc-clay-+    coc-gpu billing=4,cpu=4,gres/gpu:l40s=1,gres/gp+    RUNNING   00:15:55            
+7575145.bat+      batch            cpu=4,gres/gpu:l40s=1,gres/gpu=1,mem=32+    RUNNING   00:15:55            
+7575145.ext+     extern            billing=4,cpu=4,gres/gpu:l40s=1,gres/gp+    RUNNING   00:15:55            
+== CLAY LOCATION COMPLETED  end=2026-12-05T13:56:43-05:00
+---------------------------------------
+Begin Slurm Epilog: Dec-05-2026 13:56:43
+Job ID:        7575145
+User ID:       sjin308
+Account:       coc
+Job name:      poc-clay-location
+Resources:     cpu=4,gres/gpu:l40s=1,mem=32G,node=1
+Rsrc Used:     cput=01:03:40,vmem=0,walltime=00:15:55,mem=17737760K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-23-0
+---------------------------------------

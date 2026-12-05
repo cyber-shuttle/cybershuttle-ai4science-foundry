@@ -1,0 +1,52 @@
+{
+  "model": "Clay v1.5",
+  "images": 27000,
+  "seconds": 49.0,
+  "gpu": "NVIDIA L40S",
+  "peak_gpu_memory_gb": 2.97,
+  "bands_file_indices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    12,
+    10,
+    11
+  ],
+  "band_layout": "torchgeo",
+  "gsd": 10.0,
+  "waves": [
+    0.493,
+    0.56,
+    0.665,
+    0.704,
+    0.74,
+    0.783,
+    0.842,
+    0.865,
+    1.61,
+    2.19
+  ],
+  "time_latlon": "time zeros (EuroSAT has no dates); location real",
+  "latlon_mode": "real",
+  "location_input": {
+    "latlon": "[sin lon, cos lon, sin lat, cos lat] of the image center (encode_latlon, inference recipe)",
+    "locations_file": "/home/hice1/sjin308/scratch/clay/satmae-landcover/data/packed/locations.npz"
+  },
+  "latlon_first_image": [
+    0.248656,
+    0.968592,
+    0.726997,
+    0.686641
+  ],
+  "loader": {
+    "teacher": "vit_large_patch14_reg4_dinov2.lvd142m",
+    "model_size": "large",
+    "mask_ratio": 0.0,
+    "checkpoint_load": "strict (no missing or unexpected keys)",
+    "float32_matmul_precision": "medium"
+  }
+}

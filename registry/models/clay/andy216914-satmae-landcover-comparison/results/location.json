@@ -1,0 +1,172 @@
+{
+  "time_input": "zeros in every version (EuroSAT has no dates)",
+  "classifier": "as linear_probe.py",
+  "parallel_workers": 12,
+  "results": {
+    "clay": {
+      "description": "zeros for location (Assignment 5)",
+      "best_C": 0.01,
+      "validation_accuracy_by_C": {
+        "0.01": 0.9753703703703703,
+        "0.1": 0.9751851851851852,
+        "1.0": 0.9731481481481481,
+        "10.0": 0.9733333333333334
+      },
+      "test_accuracy": 0.9775925925925926,
+      "test_accuracy_ci95": [
+        0.9737037037037037,
+        0.9816666666666667
+      ],
+      "test_macro_f1": 0.9765455784012964,
+      "per_class_accuracy": {
+        "AnnualCrop": 0.9916107382550335,
+        "Forest": 0.9967105263157895,
+        "HerbaceousVegetation": 0.9668411867364747,
+        "Highway": 0.9455645161290323,
+        "Industrial": 0.9740518962075848,
+        "Pasture": 0.9545454545454546,
+        "PermanentCrop": 0.9591078066914498,
+        "Residential": 0.9945848375451264,
+        "River": 0.9773156899810964,
+        "SeaLake": 1.0
+      },
+      "converged": true,
+      "matches_job4": true
+    },
+    "clay_location": {
+      "description": "each image's own location",
+      "best_C": 0.1,
+      "validation_accuracy_by_C": {
+        "0.01": 0.9753703703703703,
+        "0.1": 0.9787037037037037,
+        "1.0": 0.9777777777777777,
+        "10.0": 0.9757407407407407
+      },
+      "test_accuracy": 0.9787037037037037,
+      "test_accuracy_ci95": [
+        0.9748148148148148,
+        0.9825925925925926
+      ],
+      "test_macro_f1": 0.9777209805755648,
+      "per_class_accuracy": {
+        "AnnualCrop": 0.9916107382550335,
+        "Forest": 0.9950657894736842,
+        "HerbaceousVegetation": 0.9703315881326352,
+        "Highway": 0.9516129032258065,
+        "Industrial": 0.9780439121756487,
+        "Pasture": 0.9545454545454546,
+        "PermanentCrop": 0.9591078066914498,
+        "Residential": 0.9945848375451264,
+        "River": 0.9792060491493384,
+        "SeaLake": 0.9983579638752053
+      },
+      "converged": true
+    },
+    "clay_location_shuffled": {
+      "description": "real locations given to the wrong images",
+      "best_C": 0.1,
+      "validation_accuracy_by_C": {
+        "0.01": 0.9751851851851852,
+        "0.1": 0.9761111111111112,
+        "1.0": 0.975925925925926,
+        "10.0": 0.9740740740740741
+      },
+      "test_accuracy": 0.9781481481481481,
+      "test_accuracy_ci95": [
+        0.9740740740740741,
+        0.982037037037037
+      ],
+      "test_macro_f1": 0.9771682650996354,
+      "per_class_accuracy": {
+        "AnnualCrop": 0.9848993288590604,
+        "Forest": 0.9950657894736842,
+        "HerbaceousVegetation": 0.9720767888307156,
+        "Highway": 0.9516129032258065,
+        "Industrial": 0.9760479041916168,
+        "Pasture": 0.9595959595959596,
+        "PermanentCrop": 0.9553903345724907,
+        "Residential": 0.9945848375451264,
+        "River": 0.9810964083175804,
+        "SeaLake": 0.9983579638752053
+      },
+      "converged": true
+    }
+  },
+  "paired_tests_mcnemar_exact": {
+    "clay_location vs clay": {
+      "a_right_b_wrong": 24,
+      "a_wrong_b_right": 18,
+      "p_value": 0.44079906734259566,
+      "p_bonferroni": 1.0
+    },
+    "clay_location_shuffled vs clay": {
+      "a_right_b_wrong": 22,
+      "a_wrong_b_right": 19,
+      "p_value": 0.755228657504631,
+      "p_bonferroni": 1.0
+    },
+    "clay_location vs clay_location_shuffled": {
+      "a_right_b_wrong": 14,
+      "a_wrong_b_right": 11,
+      "p_value": 0.6900379657745361,
+      "p_bonferroni": 1.0
+    }
+  },
+  "feature_change_cosine": {
+    "clay vs clay_location": {
+      "mean": 0.9897437691688538,
+      "median": 0.9908987879753113,
+      "min": 0.9296247363090515,
+      "p05": 0.97625732421875,
+      "max": 0.9999043941497803
+    },
+    "clay vs clay_location_shuffled": {
+      "mean": 0.9899368286132812,
+      "median": 0.9908881187438965,
+      "min": 0.9346479773521423,
+      "p05": 0.9771851897239685,
+      "max": 0.999907374382019
+    },
+    "clay_location vs clay_location_shuffled": {
+      "mean": 0.9981372952461243,
+      "median": 0.9992853403091431,
+      "min": 0.9520716071128845,
+      "p05": 0.9923191666603088,
+      "max": 1.0000001192092896
+    }
+  },
+  "location_only": {
+    "nearest_neighbors_on_map": {
+      "features": "image center on the unit sphere",
+      "k_grid": [
+        1,
+        5,
+        25,
+        100
+      ],
+      "validation_accuracy_by_k": {
+        "1": 0.7731481481481481,
+        "5": 0.7248148148148148,
+        "25": 0.655,
+        "100": 0.5625925925925926
+      },
+      "best_k": 1,
+      "test_accuracy": 0.7653703703703704,
+      "test_accuracy_ci95": [
+        0.7540694444444445,
+        0.776486111111111
+      ]
+    },
+    "distance_to_nearest_training_image_km": {
+      "mean": 2.1581331459760573,
+      "median": 1.1860378367670077,
+      "min": 0.010088819917723686,
+      "p05": 0.6476570453183963,
+      "max": 67.79031754973903,
+      "share_same_spot_under_10m": 0.0,
+      "share_under_1km": 0.47333333333333333,
+      "share_under_5km": 0.9068518518518518,
+      "share_under_50km": 0.9998148148148148
+    }
+  }
+}

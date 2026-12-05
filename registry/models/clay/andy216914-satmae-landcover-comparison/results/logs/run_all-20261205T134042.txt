@@ -1,0 +1,5 @@
+submitted 2026-12-05T13:40:42-05:00 by sjin308 from login-ice-gnr-2.pace.gatech.edu: bash run_all.sh 5
+commit 5b36a81  folder tree 6c72d6bbfc74c9593e78db1a09709425edcb0e42  uncommitted code changes: 0
+CLAY_WORKDIR /home/hice1/sjin308/scratch/clay
+clay setup jobs: reused 
+jobs 1-4: outputs on scratch reused clay_location=7575145 (gpu:l40s:1, coc-gpu) followup_probes=7575146

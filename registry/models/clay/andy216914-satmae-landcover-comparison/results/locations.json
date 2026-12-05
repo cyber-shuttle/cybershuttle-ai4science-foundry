@@ -1,0 +1,33 @@
+{
+  "n_images": 27000,
+  "coordinate_systems": {
+    "EPSG:32627": 50,
+    "EPSG:32628": 45,
+    "EPSG:32629": 988,
+    "EPSG:32630": 4975,
+    "EPSG:32631": 6318,
+    "EPSG:32632": 5620,
+    "EPSG:32633": 4391,
+    "EPSG:32634": 2284,
+    "EPSG:32635": 1905,
+    "EPSG:32636": 424
+  },
+  "lon_range": [
+    -20.9939,
+    33.529
+  ],
+  "lat_range": [
+    27.9671,
+    65.2378
+  ],
+  "pixel_size_m_range": [
+    9.924,
+    10.077
+  ],
+  "location_of_an_image": "center of its outline in lon/lat, as in the Clay inference recipe",
+  "first_image": {
+    "name": "Residential_2029.tif",
+    "lon": 14.39798,
+    "lat": 46.6352
+  }
+}

@@ -1,0 +1,11 @@
+--- Easy tier (6 distant species) ---
+=== easy_tier ===
+Silhouette score (higher = cleaner species clusters, range [-1, 1]):
+  HyenaDNA embeddings (dim=128): 0.5559
+  4-mer baseline      (dim=256): 0.6028
+
+--- Hard tier (3 Drosophila siblings) ---
+=== hard_tier ===
+Silhouette score (higher = cleaner species clusters, range [-1, 1]):
+  HyenaDNA embeddings (dim=128): 0.6924
+  4-mer baseline      (dim=256): 0.7266

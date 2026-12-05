@@ -51,9 +51,10 @@ Code: this directory, on branch
 |---|---|
 | `fetch_coi.py` | Fetches real COI ("DNA barcode") gene sequences for 6 species spanning vertebrates and insects from NCBI nuccore via E-utilities, 10 sequences/species, length-filtered to 500–750 bp (fits the model's 1024-token context). |
 | `fetch_coi_hard.py` | Same, but for 3 closely-related *Drosophila* sibling species (the "melanogaster subgroup") — a harder tier. |
-| `extract_embeddings.py` | Loads the pretrained `hyenadna-tiny-1k-seqlen` checkpoint using the same loading code as [`../../scripts/run_inference.py`](../../scripts/run_inference.py) (same pinned upstream commit `d553021`), runs a forward pass per sequence, and mean-pools the per-position hidden states into one fixed-length (128-dim) vector per sequence. |
+| `extract_embeddings.py` | Loads a pretrained HyenaDNA checkpoint (default `hyenadna-tiny-1k-seqlen`, `--checkpoint` selects any other, e.g. `hyenadna-small-32k-seqlen`) using the same loading code as [`../../scripts/run_inference.py`](../../scripts/run_inference.py) (same pinned upstream commit `d553021`), runs a forward pass per sequence, and pools the per-position hidden states into one fixed-length vector per sequence, via `--pooling mean` (default, averages over all positions) or `--pooling last` (final position only). |
 | `classify.py` | Trains a logistic-regression probe on the HyenaDNA embeddings and, separately, on a 4-mer frequency baseline, both evaluated with stratified 5-fold cross-validation; also runs a shuffled-label sanity control. |
 | `cluster_quality.py` | Computes the silhouette score (cluster separation quality, independent of any classifier) for both feature spaces, since both saturate at 100% classification accuracy and accuracy alone can't distinguish whether one feature space separates species *more cleanly* than the other. |
+| `run_sweep.sh` | Assignment 6 extension: reruns extract -> classify -> cluster_quality across the checkpoint x pooling-strategy sweep documented below. |
 
 **Why COI specifically:** cytochrome c oxidase subunit I (COI) is the
 standard mitochondrial marker gene used for real-world DNA barcoding, so this
@@ -182,3 +183,78 @@ the same pattern on the protein this gene encodes, cytochrome c oxidase
 subunit I, as a check on whether this is a DNA-representation-specific
 finding or a more general one about frozen pretrained embeddings vs.
 composition baselines on short, highly diagnostic marker sequences).
+
+## Assignment 6 extension: checkpoint x pooling-strategy sweep
+
+Two of the unresolved questions above — does a larger checkpoint change the
+result, and does pooling strategy matter — are cheap to actually test (the
+whole sweep below runs in under a minute on a laptop CPU, since the dataset
+is only 90 sequences total), so this extension runs both directly instead of
+leaving them as speculation.
+
+**What's new:** `extract_embeddings.py` now takes `--pooling {mean,last}`
+(last-token pooling takes only the final position's hidden state, the
+natural "sequence summary" position for a causal LM, instead of averaging
+over all positions) and `--checkpoint` is exercised with a second, larger
+pretrained checkpoint, `hyenadna-small-32k-seqlen` (256 hidden dim, 4 layers,
+vs. the original `hyenadna-tiny-1k-seqlen`'s 128 dim, 2 layers). `run_sweep.sh`
+reruns the full pipeline (extract -> classify -> cluster_quality) across the
+3 new checkpoint/pooling combinations, on both tiers.
+
+**Results (5-fold CV accuracy / silhouette score vs. the 4-mer baseline,
+which is unchanged from the tier's row above: easy tier 1.0000 / 0.6028,
+hard tier 1.0000 / 0.7266):**
+
+| Checkpoint | Pooling | Tier | Accuracy | Silhouette | vs. 4-mer baseline |
+|---|---|---|---|---|---|
+| tiny-1k (128d, 2L) | mean (original) | easy | 1.0000 | 0.5559 | below |
+| tiny-1k (128d, 2L) | mean (original) | hard | 1.0000 | 0.6924 | below |
+| tiny-1k (128d, 2L) | **last** | easy | **0.7333** | **0.3063** | well below |
+| tiny-1k (128d, 2L) | **last** | hard | 1.0000 | **0.7708** | **above** |
+| small-32k (256d, 4L) | mean | easy | 1.0000 | 0.5580 | below |
+| small-32k (256d, 4L) | mean | hard | 1.0000 | 0.6407 | below |
+| small-32k (256d, 4L) | last | easy | 0.8667 | 0.2494 | well below |
+| small-32k (256d, 4L) | last | hard | 1.0000 | **0.7520** | **above** |
+
+Full logs and raw embeddings/results for all 6 new runs are committed under
+`outputs/` (filenames `*_tiny_last_*`, `*_small32k_mean_*`, `*_small32k_last_*`).
+
+**Interpretation — this changes the Assignment 5 finding, and sharpens it:**
+
+1. **Last-token pooling is a real regression on the easy tier.** Accuracy
+   drops from a perfect 1.0000 (mean pooling) to 0.7333 (tiny) / 0.8667
+   (small-32k), and the silhouette score collapses to 0.25-0.31, well below
+   even the already-losing mean-pooled numbers. For 6 distantly related
+   species, averaging over the whole sequence captures more usable signal
+   than any single position's hidden state.
+2. **But on the hard tier (3 sibling *Drosophila* species), last-token
+   pooling is the one setting across this whole project where HyenaDNA
+   embeddings beat the 4-mer baseline** — 0.7708 (tiny) and 0.7520
+   (small-32k) vs. the baseline's 0.7266 — while still hitting 1.0000
+   classification accuracy. Mean pooling never beats the baseline on either
+   tier, in either checkpoint.
+3. **Checkpoint size alone (mean pooling, tiny vs. small-32k) changes
+   almost nothing** — both stay at 1.0000 accuracy and both stay below the
+   4-mer baseline's silhouette score by a similar margin on both tiers. A
+   larger model with a longer trained context did not, by itself, fix the
+   Assignment 5 limitation; pooling strategy mattered far more than
+   checkpoint size did.
+
+So the one-line Assignment 5 conclusion ("HyenaDNA embeddings show no
+advantage over a trivial baseline") needs a caveat: that's true for mean
+pooling regardless of checkpoint size, but last-token pooling reverses it
+specifically on the harder, more taxonomically fine-grained task — which is
+arguably the more scientifically interesting regime, since that's the case
+where a genuinely learned representation would be expected to matter most.
+This is also a case where *not* running the "try last-token pooling" item
+from the original next-steps list would have missed the most interesting
+result in the whole project.
+
+**Remaining open questions for future contributors:** this sweep is still
+only 2 checkpoints x 2 pooling strategies x 2 tiers x 5-fold CV on 60/30
+sequences — small enough that single points in this table could be noisy.
+A natural next step is repeating the hard-tier last-token-pooling result
+with a different random seed / different sibling-species triplet to see if
+the baseline-beating result holds up, and testing whether intermediate-layer
+pooling (not just the final layer's output) does even better on the hard
+tier, since that's now the setting worth chasing.

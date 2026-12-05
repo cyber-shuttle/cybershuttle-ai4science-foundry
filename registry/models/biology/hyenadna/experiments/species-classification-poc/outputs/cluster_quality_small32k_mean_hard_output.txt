@@ -1,0 +1,4 @@
+=== small32k_mean_hard ===
+Silhouette score (higher = cleaner species clusters, range [-1, 1]):
+  HyenaDNA embeddings (dim=256): 0.6407
+  4-mer baseline      (dim=256): 0.7266

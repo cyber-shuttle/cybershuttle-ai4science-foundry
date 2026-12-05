@@ -7,10 +7,13 @@ species without any task-specific training.
 
 Reuses the checkpoint-loading logic from
 registry/models/biology/hyenadna/scripts/run_inference.py (same upstream
-pinned commit), but instead of logits/log-likelihood, mean-pools each
-sequence's per-position hidden states into one fixed-length vector per
-sequence -- the standard way to turn a variable-length LM's hidden states
-into a fixed-size representation for a downstream classifier.
+pinned commit), but instead of logits/log-likelihood, pools each sequence's
+per-position hidden states into one fixed-length vector per sequence --
+either by averaging over all positions (--pooling mean) or by taking only
+the final position's hidden state (--pooling last), the natural "sequence
+summary" position for a causal LM. --checkpoint also accepts any other
+pretrained HyenaDNA checkpoint name (e.g. hyenadna-small-32k-seqlen) to test
+whether a larger model changes the result.
 """
 import argparse
 import json
@@ -90,6 +93,7 @@ def main():
     parser.add_argument("--checkpoints_dir", required=True)
     parser.add_argument("--output_npz", required=True)
     parser.add_argument("--device", default="cpu", choices=["cuda", "cpu"])
+    parser.add_argument("--pooling", default="mean", choices=["mean", "last"])
     args = parser.parse_args()
 
     device = args.device if (args.device == "cpu" or torch.cuda.is_available()) else "cpu"
@@ -127,7 +131,10 @@ def main():
             if torch.isnan(hidden_states).any():
                 print(f"SKIP (NaN output): {header}")
                 continue
-            pooled = hidden_states.mean(dim=1).squeeze(0).cpu().numpy()  # [d_model]
+            if args.pooling == "mean":
+                pooled = hidden_states.mean(dim=1).squeeze(0).cpu().numpy()  # [d_model]
+            else:
+                pooled = hidden_states[:, -1, :].squeeze(0).cpu().numpy()  # [d_model]
             labels.append(species_label)
             headers.append(header)
             mean_pooled.append(pooled)
@@ -142,6 +149,8 @@ def main():
         headers=np.array(headers),
         lengths=np.array(lengths),
         d_model=config["d_model"],
+        checkpoint=args.checkpoint,
+        pooling=args.pooling,
     )
     print(f"\nSaved {X.shape[0]} embeddings (dim={X.shape[1]}) to {args.output_npz}")
     from collections import Counter

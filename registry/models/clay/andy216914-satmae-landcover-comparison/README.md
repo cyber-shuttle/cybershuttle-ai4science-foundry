@@ -190,8 +190,8 @@ grep -A3 '"matches_job4"' results/label_efficiency.json results/location.json
 
 A job's `.err` log is empty when it succeeds. `matches_job4` compares the
 follow-up scripts with job 4: at 100% of the labels they rerun job 4's probe,
-and `true` means the same test accuracy. Clay always matches; SatMAE and the
-spectral statistics can differ by a few tenths of a point on another compute
+and `true` means the same test accuracy. Clay has matched in every run so
+far; SatMAE and the spectral statistics can differ by a few tenths of a point on another compute
 node (Section 6.5).
 
 ### 5.4 Copy the results to your computer
@@ -296,13 +296,13 @@ p = 0.002).
 
 5. Clay's lead grows as labels shrink: +3.0 points with all 16,200 labels,
    +6.1 with 10% and +13.8 with 1%. Clay won all 60 draws.
-6. Clay needs about a tenth of the labels for the same accuracy. With 1%
+6. Clay needs a tenth of the labels or fewer for the same accuracy. With 1%
    (162 images) it reaches 90.3%, as SatMAE does with 10% (89.7%). With 5%
    it matches SatMAE with all the labels (94.8% vs. 94.7%).
 7. SatMAE's advantage over the simple spectral statistics needs labels. With
    162 or 324 labels the two are not significantly different (+0.9 and
-   +1.5 points; sign test p = 0.34 and 0.11). Clay is 10–15 points above the
-   spectral statistics at every fraction.
+   +1.5 points; sign test p = 0.34 and 0.11). Clay is 9.7–14.6 points above
+   the spectral statistics at every fraction.
 8. With few labels, choosing C is itself uncertain: with 1% of the labels,
    SatMAE's chosen C ranged from 0.01 to 10 across the draws. This is part of
    the real cost of having few labels, and the reported spread includes it.
@@ -329,9 +329,11 @@ shuffled locations 0.998.
 The 27,000 images lie in 10 UTM zones, from 28° to 65° N and from 21° W to
 34° E (`results/locations.json`). The shuffled control moved a typical image
 1,097 km. For the test images, the nearest training image is 1.19 km away at
-the median; 47% have one within 1 km and 91% within 5 km. The most common
-distance is about 0.64 km, the width of one EuroSAT image: for many test
-images, the nearest training image is the tile right next to it.
+the median; 47% have one within 1 km and 91% within 5 km. The tallest bar of
+the histogram below (0.62–0.72 km) contains the width of one EuroSAT image
+(64 px × 10 m = 0.64 km), and the second tallest (0.84–0.97 km) contains its
+diagonal (0.90 km): for many test images, the nearest training image is an
+adjacent tile.
 
 ![Where the images were taken](results/figures/eurosat_locations.png)
 
@@ -340,14 +342,17 @@ images, the nearest training image is the tile right next to it.
 9. Clay hardly uses its location input for this task. The real location
    changes accuracy by +0.1 point, not significant, and the correct location
    does no better than a wrong one (14 vs. 11 images). The input changes the
-   features a little, but not in a way the classifier can use. So Clay's lead
-   in Q1 and Q3 comes from the pixels, and giving it zeros was fair.
+   features a little, but not in a way the classifier can use. Q1–Q3 gave
+   Clay no location at all, and the real location would not have changed its
+   accuracy, so the zeros did not handicap Clay in the comparison with SatMAE
+   (which has no location input).
 10. EuroSAT's random split leaks location. With no image at all, the class of
     the nearest training image on the map is right 76.5% of the time (the
-    majority class: 10.3%). Neighboring tiles of the same scene end up in
-    both training and test. Accuracies on this split, for any model, likely
-    overstate how well it would do in a new region. Clay could have used its
-    location input as a shortcut here, and it did not.
+    majority class: 10.3%), because neighboring tiles, often adjacent ones,
+    end up on both sides of the split. Accuracies on this split, for any
+    model, likely overstate how well it would do in a new region; this is not
+    tested here (Section 8.4). Clay's features with the real location did not
+    gain from this shortcut (real vs. shuffled: 14 vs. 11 images).
 
 ### 6.5 Run record and reproducibility
 
@@ -376,10 +381,10 @@ validation images apart (0.9519 vs. 0.9524). The spectral statistics kept
 C = 10 and differed by 2 test images. Job 6 ran on a different compute node
 from job 4, and the run record above already showed the same kind of drift
 between two runs, so the most likely cause is floating-point differences.
-They matter only for the weakly regularized fits (C = 10) and near-ties in
-validation; Clay's strongly regularized probe (C = 0.01) is stable. Clay's lead
-with all labels is therefore 3.0–3.4 points depending on the run. No
-conclusion changes.
+In every rerun so far, only the weakly regularized fits (C = 10) have
+drifted; Clay's strongly regularized probe (C = 0.01) has always matched.
+Clay's lead with all labels is therefore 3.0–3.4 points depending on the run.
+No conclusion changes.
 
 ## 7. Status and limitations
 

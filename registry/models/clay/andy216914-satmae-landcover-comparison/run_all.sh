@@ -11,8 +11,8 @@
 #    and uses the earliest for the GPU jobs. Set POC_GPU=l40s (or a100, v100)
 #    to choose yourself.
 # 3. Submits the jobs as a dependency chain and returns. Results arrive in
-#    results/: about 40-50 minutes of job time for jobs 1-6, about 15 minutes
-#    for jobs 5-6, plus any wait in the queue.
+#    results/: about 1 hour of job time for jobs 1-6 and about 20 minutes for
+#    jobs 5-6 in the reference runs, plus any wait in the queue.
 #
 # Different Slurm account or partitions: the same variables as the Clay recipe
 # (SBATCH_ACCOUNT, SBATCH_QOS, CLAY_CPU_PARTITION, CLAY_GPU_PARTITION).

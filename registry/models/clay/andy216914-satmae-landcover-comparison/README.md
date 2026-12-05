@@ -44,10 +44,10 @@ Short answers (details in Section 6):
    class, and joining the two adds nothing significant.
 2. TorchGeo's order is correct. SatMAE's code silently misassigns three bands,
    and its accuracy does not reveal the error.
-3. Clay's lead grows as labels shrink: +3 points with all labels, +14 with 1%.
+3. Clay's lead grows as labels shrink: +3.0 points with all labels, +13.8 with 1%.
    Clay with 5% of the labels matches SatMAE with all of them.
 4. No. The real location changes Clay's accuracy by 0.1 point (not
-   significant). But the location alone predicts 77% of the test labels,
+   significant). But the location alone predicts 76.5% of the test labels,
    because EuroSAT's random split puts test images next to training images.
 
 ## 2. Design
@@ -60,7 +60,7 @@ probe, so differences come from the features.
 | Element | Choice |
 |---|---|
 | Data | EuroSAT, all 13 Sentinel-2 bands: 27,000 images of 64 × 64 px, 10 classes. TorchGeo's copy, pinned revision, sha256-checked |
-| Split | The standard split files (train 16,200, validation 5,400, test 5,400), sha256-checked |
+| Split | The standard split files of Neumann et al. (2019), as distributed by TorchGeo (train 16,200, validation 5,400, test 5,400), sha256-checked. They assign tiles at random |
 | Band order | Measured from the data (`scripts/prepare_eurosat.py`): the cirrus band B10 is nearly zero, so its position identifies the layout; B8A's correlation with B08 confirms it. Written to `results/band_order.json` |
 | Shared input | All images packed into one array file that both models read |
 | Clay | v1.5 checkpoint, loaded with the inference recipe's `load_encoder`. Clay's own EuroSAT settings (commit `f14e698`): bands B02–B08, B8A, B11, B12; sentinel-2-l2a normalization; their wavelengths; 10 m; zeros for time and location; 64 × 64 input. Feature: class token |
@@ -183,7 +183,7 @@ job 6 for jobs 4 and 5.
 
 ```bash
 squeue -u $USER                                   # PD = waiting, R = running; empty when all are done
-tail -n 2 results/logs/poc-*-<jobid>.out          # each log ends with "... COMPLETED"
+grep "COMPLETED  end=" results/logs/poc-*-<jobid>.out   # a finished job prints "== ... COMPLETED  end=<time>"
 cat results/results_table.md results/label_efficiency.md results/location.md
 grep -A3 '"matches_job4"' results/label_efficiency.json results/location.json
 ```
@@ -191,8 +191,8 @@ grep -A3 '"matches_job4"' results/label_efficiency.json results/location.json
 A job's `.err` log is empty when it succeeds. `matches_job4` compares the
 follow-up scripts with job 4: at 100% of the labels they rerun job 4's probe,
 and `true` means the same test accuracy. Clay has matched in every run so
-far; SatMAE and the spectral statistics can differ by a few tenths of a point on another compute
-node (Section 6.5).
+far; SatMAE and the spectral statistics can differ by a few tenths of a point
+on another compute node (Section 6.5).
 
 ### 5.4 Copy the results to your computer
 
@@ -295,7 +295,7 @@ p = 0.002).
 ![Accuracy against the number of labels](results/figures/label_efficiency.png)
 
 5. Clay's lead grows as labels shrink: +3.0 points with all 16,200 labels,
-   +6.1 with 10% and +13.8 with 1%. Clay won all 60 draws.
+   +6.1 with 10% and +13.8 with 1%.
 6. Clay needs a tenth of the labels or fewer for the same accuracy. With 1%
    (162 images) it reaches 90.3%, as SatMAE does with 10% (89.7%). With 5%
    it matches SatMAE with all the labels (94.8% vs. 94.7%).
@@ -321,10 +321,10 @@ Test split, 5,400 images (`results/location.md`, `results/location.json`):
 Paired McNemar tests: real vs. zeros 24 vs. 18 images (p = 0.44); shuffled vs.
 zeros 22 vs. 19 (p = 0.76); real vs. shuffled 14 vs. 11 (p = 0.69); all
 p = 1.0 after the correction for three tests. With the real location, no
-class changes by more than 0.6 points. The location input does reach Clay's
-features: the same image's features with zeros and with its real location
-have a mean cosine similarity of 0.990 (lowest 0.930), and with real and
-shuffled locations 0.998.
+class gains or loses more than three tiles (highway, 0.6 points). The
+location input does reach Clay's features: the same image's features with
+zeros and with its real location have a mean cosine similarity of 0.990
+(lowest 0.930), and with real and shuffled locations 0.998.
 
 The 27,000 images lie in 10 UTM zones, from 28° to 65° N and from 21° W to
 34° E (`results/locations.json`). The shuffled control moved a typical image
@@ -332,27 +332,25 @@ The 27,000 images lie in 10 UTM zones, from 28° to 65° N and from 21° W to
 the median; 47% have one within 1 km and 91% within 5 km. The tallest bar of
 the histogram below (0.62–0.72 km) contains the width of one EuroSAT image
 (64 px × 10 m = 0.64 km), and the second tallest (0.84–0.97 km) contains its
-diagonal (0.90 km): for many test images, the nearest training image is an
+diagonal (0.91 km): for many test images, the nearest training image is an
 adjacent tile.
 
 ![Where the images were taken](results/figures/eurosat_locations.png)
 
 ![Distance from each test image to the nearest training image](results/figures/nearest_training_distance.png)
 
-9. Clay hardly uses its location input for this task. The real location
-   changes accuracy by +0.1 point, not significant, and the correct location
-   does no better than a wrong one (14 vs. 11 images). The input changes the
-   features a little, but not in a way the classifier can use. Q1–Q3 gave
-   Clay no location at all, and the real location would not have changed its
-   accuracy, so the zeros did not handicap Clay in the comparison with SatMAE
-   (which has no location input).
+9. Clay hardly uses its location input for this task. The input shifts the
+   features slightly, but the real location changes accuracy by only +0.1
+   point, and the correct location does no better than a wrong one; neither
+   difference is significant. So the zeros in Q1–Q3 did not handicap Clay in
+   the comparison with SatMAE (which has no location input).
 10. EuroSAT's random split leaks location. With no image at all, the class of
     the nearest training image on the map is right 76.5% of the time (the
     majority class: 10.3%), because neighboring tiles, often adjacent ones,
     end up on both sides of the split. Accuracies on this split, for any
     model, likely overstate how well it would do in a new region; this is not
-    tested here (Section 8.4). Clay's features with the real location did not
-    gain from this shortcut (real vs. shuffled: 14 vs. 11 images).
+    tested here (Section 8.4). Clay did not exploit this shortcut
+    (observation 9).
 
 ### 6.5 Run record and reproducibility
 
@@ -393,21 +391,23 @@ results and logs are committed. Verified along the way: the band layout
 (measured from the data), the SatMAE weight load (only the zero-initialized
 tensor missing), the Clay loader (it reproduced Clay's published embeddings
 in the inference recipe), and the follow-up scripts (they reproduce job 4 for
-Clay exactly). Not done: fine-tuning, a split that keeps regions apart, and
-any test of Clay's time input.
+Clay exactly). Not covered: fine-tuning, a split that keeps regions apart, and
+Clay's time input (Section 8.4).
 
 **Limitations.**
 
 - EuroSAT is Sentinel-2 Level-1C (top of atmosphere); Clay's normalization
   statistics are for Level-2A. This follows Clay's own EuroSAT code.
-- EuroSAT has no dates, so Clay's time input is always zero. The real
-  location was given with time zero, a mix Clay never saw in training; the
-  shuffled control has the same mix.
+- EuroSAT has no dates, so Clay's time input is always zero, including
+  when it receives the real location (Section 2).
 - SatMAE sees images resized from 64 to 109 px and center-cropped to 96 px
   (its evaluation transform); Clay sees them at 64 px.
 - Frozen features and a linear probe only. Fine-tuning could narrow the gap.
-- One split, and it is random: neighboring tiles fall on both sides
-  (Section 6.4). Every accuracy here, for both models, is on this split.
+- One split: the standard one, which assigns tiles at random, so
+  neighboring tiles fall on both sides (Section 6.4). Every accuracy here,
+  for both models, is on this split and describes performance in regions
+  represented in training. TorchGeo also distributes a longitude-based split
+  of EuroSAT (`EuroSATSpatial`), which was not used here (Section 8.4).
 - The probes with C = 10 reproduce only to a few tenths of a point across
   compute nodes (Section 6.5).
 - With few labels, C is chosen on few validation images (54 at 1%).
@@ -452,27 +452,39 @@ analysis only has to follow these formats:
   `encode_latlon()` from the recipe, as `embed_clay.py` does.
 - **SatMAE's environment.** timm 0.3.2 needs a one-line patch for
   torch ≥ 1.9 (job 2 applies it).
-- **Reproducibility of the probe.** Weakly regularized fits can differ
-  slightly between compute nodes (Section 6.5).
 - **`__pycache__`.** `config.sh` sets `PYTHONDONTWRITEBYTECODE=1`, because
   the repository does not ignore Python caches and the logs would otherwise
   count them as uncommitted changes.
 
-### 8.4 Next steps
+### 8.4 Directions for continued research
 
-1. **A split that keeps regions apart.** Group the images by region (for
-   example, 50 km cells), keep whole groups in training or test, and repeat
-   Q1 and Q3. This removes the leakage found in Section 6.4 and tests whether
-   Clay's lead holds in new places.
-2. **Fine-tuning.** Train both models end to end to see whether SatMAE
-   closes the gap.
-3. **Band ablations.** Remove or swap single bands to explain why SatMAE's
-   wrong band order costs nothing. DevP1130's research pull request (#56)
-   measures SatMAE's sensitivity to masked or noisy band groups on
-   fMoW-Sentinel and is a natural starting point.
-4. **A reusable band-order check** for Sentinel-2 recipes in the Foundry,
-   based on `prepare_eurosat.py`.
-5. **A dataset with dates,** to test Clay's time input as well.
+The study is complete within the limits listed in Section 7. Each direction
+below follows from one of those limits, and the pipeline already provides
+its starting point.
+
+1. **Regions absent from training.** TorchGeo's longitude-based split
+   (`eurosat-spatial-{train,val,test}.txt`, available at the dataset
+   revision pinned here, with the same split sizes) keeps training and test
+   regions apart. The saved features can be reused: the packed arrays follow
+   the standard split, but `names.txt` identifies every row, so a `split.npy`
+   built from the spatial files is all the probe scripts need. Repeating Q1
+   and Q3 on it would show whether Clay's lead, and its label efficiency,
+   hold in regions the classifier never saw.
+2. **Fine-tuning.** Whether SatMAE, which is usually fine-tuned before use,
+   closes the gap when both models are trained end to end. The packed data
+   and the splits can be reused; training code is not part of this folder.
+3. **Band ablations.** Why SatMAE's wrong band order costs nothing. Removing
+   or swapping single bands through the band mapping in `embed_satmae.py`
+   would show which bands the model relies on. DevP1130's research pull
+   request (#56) measures SatMAE's sensitivity to masked or noisy band groups
+   on fMoW-Sentinel and is a natural reference.
+4. **A band-order check for Sentinel-2 recipes.** The audit in
+   `prepare_eurosat.py` (position of the near-zero cirrus band, correlation
+   of B8A with B08) applies to 13-band Sentinel-2 Level-1C files and could
+   become a shared check in the Foundry.
+5. **Clay's time input.** EuroSAT has no dates; a land-cover dataset with
+   acquisition dates would test this input with controls like the ones used
+   here for location.
 
 ## 9. Credits and references
 
@@ -489,6 +501,10 @@ analysis only has to follow these formats:
   https://github.com/Clay-foundation/model (commit `f14e698`); location and
   time encoding from https://github.com/Clay-foundation/stacchip
   (`prechip.py`).
+- Standard EuroSAT split: M. Neumann, A. S. Pinto, X. Zhai, N. Houlsby,
+  "In-domain representation learning for remote sensing," arXiv:1911.06721,
+  2019. Spatial split (`EuroSATSpatial`) and the dataset copy: A. J. Stewart
+  et al., "TorchGeo: Deep Learning With Geospatial Data," ACM SIGSPATIAL 2022.
 - Linear probes with a fraction of the labels: Y. Wang et al., "SSL4EO-S12:
   A Large-Scale Multi-Modal, Multi-Temporal Dataset for Self-Supervised
   Learning in Earth Observation," arXiv:2211.07044, 2022.

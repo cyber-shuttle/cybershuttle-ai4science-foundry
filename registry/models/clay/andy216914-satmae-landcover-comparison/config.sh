@@ -14,6 +14,10 @@ POC_WORK="$CLAY_WORKDIR/satmae-landcover"
 POC_DATA="$POC_WORK/data"                  # EuroSAT download and the packed arrays
 POC_EMB="$POC_WORK/embeddings"             # one .npz of features per model
 RESULTS="results"                          # small outputs committed to the repository
+# label_efficiency.py and location_probe.py import linear_probe.py; without
+# this, Python writes scripts/__pycache__/ into the clone, which the logs
+# would then count as an uncommitted code change (poc_code_version).
+export PYTHONDONTWRITEBYTECODE=1
 
 # ---- EuroSAT: 27,000 Sentinel-2 images, 13 bands, 10 classes ---------------
 # TorchGeo's copy on Hugging Face, pinned to one revision; checksums from

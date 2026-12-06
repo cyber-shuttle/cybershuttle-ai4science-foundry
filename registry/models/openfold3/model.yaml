@@ -58,7 +58,7 @@ cybershuttle:
   enabled: false
 
 readiness:
-  registry_status: registered
+  registry_status: benchmarked
   nexus_validation: untested
   benchmark_status: complete
   optimization_status: not-started

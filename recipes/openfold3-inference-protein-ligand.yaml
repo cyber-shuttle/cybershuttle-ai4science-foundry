@@ -252,6 +252,17 @@ notes: >
   example's ligands are not 5FDR's, so its "5FDR context" is the protein
   only.
 
+  MSA mode trade-off, measured: MSA-free inference is fast (about 44 s per
+  prediction on small targets, V100) and suited to smoke and runtime
+  validation, but not to accuracy-critical predictions. In a
+  pre-registered three-target mini-benchmark (ubiquitin, T4 lysozyme +
+  toluene, single-chain MCL1) MSA-free mode folded ubiquitin well (lDDT
+  0.81) but failed its accuracy criteria on lysozyme and MCL1, while the
+  same MCL1 protein reaches per-chain lDDT 0.939 with real MSAs. Use
+  --use-msa-server=true for accuracy; note api.colabfold.com was
+  unreachable from SDSC Expanse on 2026-12-06 (verified from login and
+  compute nodes), so the MSA server depends on the site's egress policy.
+
   The benchmark record openfold3-expanse-v100-mcl1 carries the measured
   numbers for this recipe, including the corrected confidence-vs-pose
   correlation (-0.46 Pearson over the 19 measured predictions).

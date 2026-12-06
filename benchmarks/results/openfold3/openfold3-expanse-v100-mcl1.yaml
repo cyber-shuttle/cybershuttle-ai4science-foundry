@@ -128,6 +128,53 @@ reproduction_2026_12_05:
     0.5.1 (state-dict mismatch), and 0.4.5 does not run under
     pytorch-lightning 2.6.x. Details in the recipe notes.
 
+mini_benchmark_2026_12_06:
+  description: >
+    Pre-registered mini-benchmark: criteria declared and committed before
+    the run, with two dated amendments also committed before the run (a
+    shorter walltime request, then a switch to MSA-free with adjusted
+    criteria after the ColabFold MSA server proved unreachable from SDSC
+    Expanse on 2026-12-06, verified from login and compute nodes by probe
+    job 56278933). Three queries from the open openfold-3 example inputs
+    plus a single-chain MCL1 variant; seed 42, 5 diffusion samples each,
+    OpenBind-0, MSA-free, gpu-debug, Slurm job 56279088, 11 min walltime
+    for 15 predictions (about 44 s per prediction including model load).
+  targets:
+    ubiquitin:
+      reference: 1UBQ (exact sequence match, 76/76)
+      top_ranked_lddt_ca: 0.812
+      top_ranked_protein_rmsd_angstrom: 2.38
+      outcome: PASS
+    pdb_7l39_t4_lysozyme_toluene:
+      reference: 7L39 (gapped alignment; toluene is the crystal MBN, altlocs A and C)
+      top_ranked_lddt_ca: 0.388
+      top_ranked_protein_rmsd_angstrom: 18.30
+      top_ranked_toluene_rmsd_angstrom: 5.68
+      outcome: lDDT FAIL, toluene pose PASS (5.68 A against the amended < 10 A)
+    mcl1_single:
+      reference: 5FDR protein chain A (offset alignment, 155/155)
+      top_ranked_lddt_ca: 0.568
+      top_ranked_protein_rmsd_angstrom: 12.97
+      outcome: FAIL (0.568 against >= 0.60, within 0.05 of the MSA-free 4-copy median 0.652)
+  criteria_outcomes:
+    completion_15_of_15: PASS
+    protein_accuracy_2_of_3_targets: FAIL   # only ubiquitin reached 0.60
+    toluene_pose_under_10_angstrom: PASS
+    single_chain_mcl1_within_0p05_of_4copy: FAIL
+    walltime_under_90_min: PASS             # 11 min
+  score: 3 of 5 criteria pass
+  interpretation: >
+    Reported as pre-registered outcomes without reinterpretation. MSA-free
+    mode folds the small, ultra-stable ubiquitin well (lDDT 0.81, 2.4 A,
+    uniform across the five samples) but not lysozyme or single-chain MCL1;
+    the August real-MSA ensemble reaches per-chain lDDT 0.939 on the same
+    MCL1 protein, so the gap is the MSA source, not the model. MSA-free
+    mode suits runtime and smoke validation, not accuracy-critical
+    predictions. In the single-chain MCL1 set the top-ranked sample was
+    not the best fold (0.568 versus 0.736), so confidence ranking is not a
+    reliable fold selector in this regime at n=5.
+  analysis: analyze_miniset.py (in this repository and in zonca/openfold3-mcl1-expanse); per-prediction table miniset_metrics.csv in the companion repository; pre-registration with both amendments in analysis/miniset_preregistration.md there
+
 cost_and_energy:
   ensemble_gpu_hours: 0.40
   smoke_reproduction_gpu_hours: 0.14

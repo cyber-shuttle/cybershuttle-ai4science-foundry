@@ -107,9 +107,18 @@ reproduction_2026_12_05:
     0.5.1 (state-dict mismatch), and 0.4.5 does not run under
     pytorch-lightning 2.6.x. Details in the recipe notes.
 
+cost_and_energy:
+  ensemble_gpu_hours: 0.40
+  smoke_reproduction_gpu_hours: 0.14
+  notes: >
+    Expanse is an ACCESS-allocated resource with no per-hour charge, so no
+    USD cost is reported. The 2026-12-05 reproduction session, including
+    three instructive failed attempts, used about 0.3 GPU-hours in total.
+
 provenance:
   predictions_archive: https://doi.org/10.5281/zenodo.21926058
   archive_note: concept DOI, always the latest version; v1.1 is 10.5281/zenodo.24812128 (corrected analysis), v1.0 is 10.5281/zenodo.21926059 (original, kept for provenance)
+  per_prediction_table: mcl1_ensemble_metrics.csv (20 rows, one per prediction, in the Zenodo record and the HuggingFace dataset)
   huggingface_dataset: https://huggingface.co/datasets/zonca/openfold3-mcl1-expanse
   companion_repository: https://github.com/zonca/openfold3-mcl1-expanse
   documentation: "Blog post: Running AlphaFold3 and OpenFold3 protein-ligand structure prediction on SDSC Expanse (https://www.zonca.dev/posts/2026-08-13-alphafold3-openfold3-protein-ligand-expanse.html)"

@@ -93,6 +93,17 @@ environment:
     micromamba create -p <env> -c conda-forge python=3.13 pip -y;
     pip install --index-url https://download.pytorch.org/whl/cu126 torch;
     pip install openfold3
+  validated_versions:
+    openfold3: "0.5.1"
+    torch: "2.14.1+cu126"
+    pytorch_lightning: "2.6.6"
+    biotite: "2.0.0"
+    numpy: "2.5.5"
+    python: "3.13.18"
+  validated_versions_note: >
+    the validated combination of the 2026-12-05 reproduction; openfold3 pins
+    none of its dependencies, so install these versions or the full pip
+    freeze referenced in the benchmark record
   parameters: setup_openfold --non-interactive
   parameters_note: >
     downloads the parameter set matching the installed release (OpenBind-0,
@@ -145,7 +156,8 @@ steps:
       experiment_settings.seeds (validated with 4 seeds x 5 samples = 20
       predictions), model_update.presets [predict, low_mem] (low_mem is
       required at the 32 GB V100 floor), output_writer_settings.structure_format pdb
-      and write_full_confidence_scores true.
+      and write_full_confidence_scores true. Reference copies of the smoke
+      and 1-GPU runner configs are in registry/models/openfold3/configs/.
 
   - name: analyze_ensemble
     description: Optional; rank the ensemble by confidence and measure ligand-pose consistency
@@ -156,8 +168,9 @@ steps:
       statistics: its RMSD to itself is 0 by definition, not by measurement,
       and including it inflates the correlation. Report protein RMSD under
       the best chain assignment when the query contains repeated identical
-      chains. Reference implementation: analyze_ensemble.py in
-      zonca/openfold3-mcl1-expanse (corrected v1.1).
+      chains. Reference implementation:
+      registry/models/openfold3/scripts/analyze_ensemble.py (identical to
+      the corrected v1.1 in zonca/openfold3-mcl1-expanse).
 
 resource_requirements:
   inference:

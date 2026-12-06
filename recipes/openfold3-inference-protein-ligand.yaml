@@ -242,7 +242,12 @@ notes: >
   MCL1 example carries four identical MCL1 copies that permute across
   samples; under the best of the 24 chain assignments the median protein
   C-alpha RMSD drops from 25.2 to 14.3 Angstrom, and the effect is avoided
-  entirely with a single-chain query.
+  entirely with a single-chain query. Against the experimental 5FDR the
+  chains themselves fold accurately (intra-chain lDDT-C-alpha median
+  0.939) while the four-copy assembly does not reproduce the crystal
+  arrangement (best-assignment RMSD median 19.7 Angstrom); note that the
+  example's ligands are not 5FDR's, so its "5FDR context" is the protein
+  only.
 
   The benchmark record openfold3-expanse-v100-mcl1 carries the measured
   numbers for this recipe, including the corrected confidence-vs-pose

@@ -66,6 +66,27 @@ science_metrics:
       n: 19
       statistic: Pearson (recomputed -0.4582 from the archived per-prediction table)
       interpretation: higher-confidence predictions place the ligand more consistently, moderate effect
+  crystal_comparison_vs_5fdr:
+    description: >
+      Protein-only comparison against the experimental structure 5FDR,
+      measured for all 20 predictions (external reference, so there is no
+      by-definition point to exclude). The query's residues 2-156 match the
+      crystal's resolved 171-325 exactly by sequence alignment (155/155).
+      No ligand pose is compared and none can be: the example's ligands are
+      three ATPs and a 12-heavy-atom tropane acetate, while 5FDR's ligand
+      5X3 is a 44-atom sulfonamide. The "5FDR context" of the official
+      example is the protein, not the ligand set.
+    intra_chain_lddt_ca: "median 0.939, range 0.917-0.955 (n=20)"
+    protein_ca_rmsd_best_of_24_assignments_angstrom: "median 19.7, range 12.2-22.7 (n=20)"
+    interpretation: >
+      The individual MCL1 chains fold accurately (intra-chain lDDT-C-alpha
+      about 0.94, the same metric family as OpenFold's published CAMEO
+      lDDT-C-alpha of 0.9096), while the arrangement of the four identical
+      copies does not reproduce the crystal assembly and dominates the
+      RMSD, mirroring the internal best-permutation diagnostic.
+    corr_sample_ranking_score_vs_lddt_ca: -0.35
+    corr_sample_ranking_score_vs_protein_rmsd: -0.15
+    added: "2026-12-05, crystal mode of analyze_ensemble.py (5FDR.pdb from RCSB)"
   correction_note: >
     Version 1.0 of the analysis reported corr = -0.58 over 20 predictions:
     the superposition routine applied the Kabsch rotation transposed and

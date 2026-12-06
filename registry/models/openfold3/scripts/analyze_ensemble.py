@@ -26,6 +26,20 @@ Superposition: kabsch() returns the rotation R that maps the *centered*
 moving coordinates onto the centered reference; the full transform of any
 moving coordinate x is (x - qc) @ R + pc. R (never R.T) is applied to both
 the protein and the ligand coordinates.
+
+Crystal comparison (runs when 5FDR.pdb is present next to this script):
+- The official MCL1 example is the 5FDR protein: the query's residues
+  2-156 match the crystal's resolved 171-325 exactly (155/155, found by
+  sequence alignment, not hardcoded). For every prediction the protein
+  C-alpha RMSD to the crystal is computed under the best of the 24 chain
+  assignments (prot_rmsd_crystal), together with the superposition-free
+  intra-chain lDDT-C-alpha averaged over the four chains (lddt_ca_crystal).
+- All 20 predictions are measured against the crystal: there is no
+  by-definition point, unlike the internal-consistency reference.
+- NO ligand comparison to 5FDR is possible and none is attempted: the
+  example's ligands are three ATPs (F/G/H) and a 12-heavy-atom tropane
+  acetate (Z), while 5FDR's ligand 5X3 is a 44-atom sulfonamide with S
+  and Cl. Different molecules, no shared binding pose to compare.
 """
 import json, csv, glob, os, sys, itertools
 import numpy as np
@@ -34,6 +48,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "outputs", "mcl1")
 LIGAND_CHAINS = "FGHZ"      # F,G,H = ATP, Z = small-molecule inhibitor (MCL1 example)
 PERMUTE_CHAINS = "ABCD"     # the 4 identical MCL1 copies of the official example
+CRYSTAL = os.path.join(ROOT, "5FDR.pdb")   # optional; enables the crystal comparison
 
 def parse_pdb(path):
     """Return (ca, all_atoms) dicts keyed by (chain, resnum): coords and bfactor."""
@@ -96,6 +111,69 @@ def chain_assignment_rmsd(ca, ref_ca, assignment):
         return np.nan
     return kabsch(np.array(P), np.array(Q))[0]
 
+THREE2ONE = {'ALA':'A','ARG':'R','ASN':'N','ASP':'D','CYS':'C','GLN':'Q','GLU':'E',
+             'GLY':'G','HIS':'H','ILE':'I','LEU':'L','LYS':'K','MET':'M','PHE':'F',
+             'PRO':'P','SER':'S','THR':'T','TRP':'W','TYR':'Y','VAL':'V'}
+
+def parse_ca_sequence(path, chain):
+    """CA residue numbers and 1-letter sequence of one chain, in file order."""
+    resnums, seq, seen = [], [], set()
+    for line in open(path):
+        if line.startswith("ATOM") and line[21] == chain and line[12:16].strip() == "CA":
+            rn = int(line[22:26])
+            if rn not in seen:
+                seen.add(rn)
+                resnums.append(rn)
+                seq.append(THREE2ONE.get(line[17:20].strip(), "X"))
+    return resnums, "".join(seq)
+
+def crystal_residue_mapping(pred_path, cry_path, chain="A"):
+    """Best-offset alignment of the crystal's resolved CA sequence against the
+    prediction's; returns {pred_resnum: cry_resnum}. The two chains are the
+    same protein (exact 155/155 match for the MCL1 example), so an offset
+    search is sufficient; the offset is found, never assumed.
+    """
+    p_nums, p_seq = parse_ca_sequence(pred_path, chain)
+    c_nums, c_seq = parse_ca_sequence(cry_path, chain)
+    if not c_seq or len(c_seq) > len(p_seq):
+        return {}
+    best_off, best_m = 0, -1
+    for off in range(len(p_seq) - len(c_seq) + 1):
+        m = sum(1 for i, ch in enumerate(c_seq) if p_seq[off + i] == ch)
+        if m > best_m:
+            best_off, best_m = off, m
+    return {p_nums[best_off + i]: c_nums[i]
+            for i in range(len(c_seq)) if p_seq[best_off + i] == c_seq[i]}
+
+def crystal_protein_rmsd(ca_pred, ca_cry, mapping, assignment):
+    """Protein CA RMSD to the crystal under one chain assignment.
+    assignment[i] is the prediction chain matched to PERMUTE_CHAINS[i] of the
+    crystal. Returns (rmsd, transform).
+    """
+    P, Q = [], []
+    for i, c_cry in enumerate(PERMUTE_CHAINS):
+        c_pred = assignment[i]
+        for pr, cr in mapping.items():
+            if (c_cry, cr) in ca_cry and (c_pred, pr) in ca_pred:
+                P.append(ca_cry[(c_cry, cr)][0]); Q.append(ca_pred[(c_pred, pr)][0])
+    if len(P) < 50:
+        return np.nan, None
+    rmsd, R, qc, pc = kabsch(np.array(P), np.array(Q))
+    return rmsd, (R, qc, pc)
+
+def lddt_ca(P, Q, cutoff=15.0):
+    """Superposition-free intra-chain lDDT-C-alpha between matched CA sets.
+    P is the reference (crystal), Q the model, both (n,3) matched 1:1.
+    """
+    dP = np.linalg.norm(P[:, None, :] - P[None, :, :], axis=-1)
+    dQ = np.linalg.norm(Q[:, None, :] - Q[None, :, :], axis=-1)
+    iu = np.triu_indices(len(P), k=1)
+    sel = dP[iu] < cutoff
+    if not sel.any():
+        return np.nan
+    diff = np.abs(dQ[iu][sel] - dP[iu][sel])
+    return float(np.mean([(diff < t).mean() for t in (0.5, 1.0, 2.0, 4.0)]))
+
 def main():
     metrics = []
     pdb = glob.glob(os.path.join(OUT, "seed_*", "mcl1_*_model.pdb"))
@@ -116,6 +194,7 @@ def main():
             "n_lig_atoms": sum(len(v) for v in lig.values()),
             "lig_rmsd_ref": np.nan, "prot_rmsd_ref": np.nan,
             "prot_rmsd_bestperm": np.nan,
+            "prot_rmsd_crystal": np.nan, "lddt_ca_crystal": np.nan,
         }
         metrics.append((p, rec))
 
@@ -166,6 +245,39 @@ def main():
             if np.isfinite(best):
                 rec["prot_rmsd_bestperm"] = round(best, 3)
 
+    # ---- crystal comparison vs 5FDR (external reference; all 20 measured) ----
+    have_crystal = os.path.exists(CRYSTAL)
+    if have_crystal:
+        cry_ca, _ = parse_pdb(CRYSTAL)
+        mapping = crystal_residue_mapping(metrics[0][0], CRYSTAL, chain="A")
+        if len(mapping) < 50:
+            have_crystal = False
+            print(f"WARNING: could not align {CRYSTAL} to the predictions, "
+                  "crystal comparison skipped")
+    if have_crystal:
+        for p, rec in metrics:
+            ca, _ = parse_pdb(p)
+            best_rmsd, best_assign = np.inf, None
+            for assignment in itertools.permutations(PERMUTE_CHAINS):
+                v, _tr = crystal_protein_rmsd(ca, cry_ca, mapping, assignment)
+                if np.isfinite(v) and v < best_rmsd:
+                    best_rmsd, best_assign = v, assignment
+            if best_assign is None:
+                continue
+            rec["prot_rmsd_crystal"] = round(float(best_rmsd), 3)
+            lddts = []
+            for i, c_cry in enumerate(PERMUTE_CHAINS):
+                c_pred = best_assign[i]
+                prs = [pr for pr, cr in mapping.items()
+                       if (c_cry, cr) in cry_ca and (c_pred, pr) in ca]
+                if len(prs) < 20:
+                    continue
+                P = np.array([cry_ca[(c_cry, mapping[pr])][0] for pr in prs])
+                Q = np.array([ca[(c_pred, pr)][0] for pr in prs])
+                lddts.append(lddt_ca(P, Q))
+            if lddts:
+                rec["lddt_ca_crystal"] = round(float(np.mean(lddts)), 4)
+
     rows = [r for _, r in metrics]
 
     with open(os.path.join(ROOT, "mcl1_ensemble_metrics.csv"), "w", newline="") as fh:
@@ -201,6 +313,26 @@ def main():
         corr = np.corrcoef([r["sample_ranking_score"] for r in measured], ligr)[0,1]
         print(f"corr(sample_ranking_score, ligand RMSD) = {corr:+.3f} over n={len(measured)} "
               f"(negative = higher confidence -> more consistent ligand pose)")
+    if have_crystal:
+        cry = [r for r in rows if np.isfinite(r.get("prot_rmsd_crystal", np.nan))]
+        print("-"*74)
+        print("crystal comparison vs 5FDR (protein only; the example's ATP and")
+        print("tropane ligands are NOT 5FDR's 5X3, so no ligand pose is compared):")
+        if cry:
+            pr = np.array([r["prot_rmsd_crystal"] for r in cry])
+            ld = np.array([r["lddt_ca_crystal"] for r in cry
+                           if np.isfinite(r["lddt_ca_crystal"])])
+            print(f"protein CA RMSD to crystal (best of 24 assignments): "
+                  f"median {np.median(pr):.2f} A, range {pr.min():.2f}-{pr.max():.2f} A, n={len(cry)}")
+            if len(ld):
+                print(f"intra-chain lDDT-CA vs crystal: "
+                      f"median {np.median(ld):.3f}, range {ld.min():.3f}-{ld.max():.3f}")
+            if len(cry) >= 3:
+                c1 = np.corrcoef([r["sample_ranking_score"] for r in cry], pr)[0,1]
+                print(f"corr(sample_ranking_score, protein RMSD to crystal) = {c1:+.3f}")
+                if len(ld) == len(cry):
+                    c2 = np.corrcoef([r["sample_ranking_score"] for r in cry], ld)[0,1]
+                    print(f"corr(sample_ranking_score, lDDT-CA vs crystal)    = {c2:+.3f}")
     print("Wrote mcl1_ensemble_metrics.csv / .json")
 
 if __name__ == "__main__":

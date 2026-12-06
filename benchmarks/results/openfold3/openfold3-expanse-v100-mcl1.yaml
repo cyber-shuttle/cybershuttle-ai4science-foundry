@@ -88,6 +88,7 @@ science_metrics:
       diagnostic.
     corr_sample_ranking_score_vs_lddt_ca: -0.35
     corr_sample_ranking_score_vs_protein_rmsd: -0.15
+    correlation_statistic: "Pearson; both computed over all 20 predictions (external reference, no exclusion)"
     added: "2026-12-05, crystal mode of analyze_ensemble.py (5FDR.pdb from RCSB)"
   correction_note: >
     Version 1.0 of the analysis reported corr = -0.58 over 20 predictions:

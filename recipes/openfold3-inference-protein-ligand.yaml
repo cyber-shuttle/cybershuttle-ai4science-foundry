@@ -29,9 +29,10 @@ input:
     sequences), nucleic acids, ligands as SMILES, ions. Multiple chains and
     complex types can be combined in one query.
   example: the official MCL1 protein-ligand example (4 protein chains A-D,
-    ATP ligands F/G/H, small molecule inhibitor Z, PDB 5FDR context),
-    distributed with OpenFold3
-    (https://huggingface.co/OpenFold/OpenFold3/tree/main/examples/common_examples/mcl1)
+    ATP ligands F/G/H, small molecule inhibitor Z, PDB 5FDR protein
+    context), from the open example inputs of the openfold-3 repository
+    (https://github.com/aqlaboratory/openfold-3/blob/main/examples/example_inference_inputs/query_protein_ligand.json;
+    the same file is data/query_mcl1.json in zonca/openfold3-mcl1-expanse)
   parameters:
     - name: query_json
       type: FILE

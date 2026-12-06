@@ -86,3 +86,10 @@ notes: >
   (of3-p2-155k.pt); release 0.4.5 requires that older checkpoint but does
   not run against pytorch-lightning 2.6.x. Pin the environment and use
   setup_openfold to fetch the parameters matching the installed release.
+
+  Access note: the model parameters are openly downloadable from the
+  project's S3 bucket (verified with an unauthenticated download), which is
+  what the recipe uses; the HuggingFace model repository
+  (OpenFold/OpenFold3), which also hosts the official example queries,
+  requires access approval, so the recipe links the same examples from the
+  open GitHub repository instead.

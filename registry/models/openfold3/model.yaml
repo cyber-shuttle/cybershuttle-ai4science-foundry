@@ -32,12 +32,14 @@ tasks:
 upstream:
   github: https://github.com/aqlaboratory/openfold-3
   huggingface: OpenFold/OpenFold3
-  paper: https://openbind.uk/news/blog-openbind-0-advancing-open-molecular-structure-prediction/
+  paper: https://portal.openfold.omsf.io/reports/of3p2_technical_report.pdf
   other:
+    - "The OpenFold3 Team. OpenFold3-preview. Zenodo. https://doi.org/10.5281/zenodo.19001000 (the software citation requested upstream)"
+    - "Abramson et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature 630, 493-500 (2024). https://doi.org/10.1038/s41586-024-07487-w (upstream requests that any work citing OpenFold3 also cites AlphaFold 3)"
+    - "OpenBind-0 announcement, the default parameters since 0.5.0: https://openbind.uk/news/blog-openbind-0-advancing-open-molecular-structure-prediction/"
     - https://openfold-3.readthedocs.io/en/latest/
     - https://openfold-3.readthedocs.io/en/latest/parameters_reference.html
     - https://portal.openfold.omsf.io
-    - https://portal.openfold.omsf.io/reports/of3p2_technical_report.pdf
 
 lifecycle:
   supported_stages:

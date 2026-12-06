@@ -80,10 +80,12 @@ science_metrics:
     protein_ca_rmsd_best_of_24_assignments_angstrom: "median 19.7, range 12.2-22.7 (n=20)"
     interpretation: >
       The individual MCL1 chains fold accurately (intra-chain lDDT-C-alpha
-      about 0.94, the same metric family as OpenFold's published CAMEO
-      lDDT-C-alpha of 0.9096), while the arrangement of the four identical
-      copies does not reproduce the crystal assembly and dominates the
-      RMSD, mirroring the internal best-permutation diagnostic.
+      about 0.94, the same metric family as the published OpenFold CAMEO
+      evaluation; Ahdritz et al., Nature Methods 21, 1514-1524, 2024,
+      doi 10.1038/s41592-024-02272-z), while the arrangement of the four
+      identical copies does not reproduce the crystal assembly and
+      dominates the RMSD, mirroring the internal best-permutation
+      diagnostic.
     corr_sample_ranking_score_vs_lddt_ca: -0.35
     corr_sample_ranking_score_vs_protein_rmsd: -0.15
     added: "2026-12-05, crystal mode of analyze_ensemble.py (5FDR.pdb from RCSB)"

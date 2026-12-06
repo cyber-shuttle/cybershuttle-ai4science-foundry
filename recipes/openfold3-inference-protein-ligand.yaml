@@ -170,8 +170,10 @@ steps:
       and including it inflates the correlation. Report protein RMSD under
       the best chain assignment when the query contains repeated identical
       chains. Reference implementation:
-      registry/models/openfold3/scripts/analyze_ensemble.py (identical to
-      the corrected v1.1 in zonca/openfold3-mcl1-expanse).
+      registry/models/openfold3/scripts/analyze_ensemble.py, byte-identical
+      to the copy in zonca/openfold3-mcl1-expanse (includes the crystal
+      comparison mode; the internal-consistency columns are unchanged from
+      the corrected v1.1 analysis).
 
 resource_requirements:
   inference:

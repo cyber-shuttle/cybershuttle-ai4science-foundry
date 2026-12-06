@@ -47,8 +47,6 @@ lifecycle:
 datasets:
   recommended:
     - openfold3-mcl1-official-example
-  supported:
-    - cameo
 
 resource_profiles:
   recommended:

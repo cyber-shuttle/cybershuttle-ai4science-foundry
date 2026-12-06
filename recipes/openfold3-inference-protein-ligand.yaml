@@ -1,0 +1,268 @@
+# yaml-language-server: $schema=../schemas/execution_recipe.schema.json
+
+id: openfold3-inference-protein-ligand
+name: "OpenFold 3: protein-ligand ensemble structure prediction"
+model: openfold3
+task: inference
+description: >
+  Ensemble structure prediction for protein-ligand complexes with OpenFold 3:
+  N seeds x M diffusion samples of independent predictions for one FoldInput
+  JSON query, confidence-ranked with OpenFold 3's own sample_ranking_score,
+  with an optional consistency analysis of the ligand pose across the
+  ensemble. Validated on SDSC Expanse (1x V100 32 GB, MSA-free and
+  ColabFold-server MSA modes) with the official MCL1 protein-ligand example.
+
+prerequisites:
+  - Python 3.13 environment with torch cu126 wheels and openfold3
+    (native kernels only on V100 sm_70, do NOT install the
+    openfold3[cuequivariance] or openfold3[deepspeed] extras, their kernels
+    require newer GPUs)
+  - OpenFold3 model parameters for the installed release, fetched with
+    setup_openfold (see the version pairing warning in notes)
+  - Optional, outbound access to the ColabFold MSA server for real MSAs
+    (MSA-free mode uses a dummy MSA and gives markedly lower confidence)
+
+input:
+  format: FoldInput JSON (AlphaFold 3 dialect, version 2)
+  description: >
+    JSON describing the molecular system: protein chains (amino acid
+    sequences), nucleic acids, ligands as SMILES, ions. Multiple chains and
+    complex types can be combined in one query.
+  example: the official MCL1 protein-ligand example (4 protein chains A-D,
+    ATP ligands F/G/H, small molecule inhibitor Z, PDB 5FDR protein
+    context), from the open example inputs of the openfold-3 repository
+    (https://github.com/aqlaboratory/openfold-3/blob/main/examples/example_inference_inputs/query_protein_ligand.json;
+    the same file is data/query_mcl1.json in zonca/openfold3-mcl1-expanse)
+  parameters:
+    - name: query_json
+      type: FILE
+      required: true
+      description: FoldInput JSON query file
+    - name: runner_yaml
+      type: FILE
+      required: false
+      default: a runner config setting pl_trainer_args.devices, seeds, presets and output settings
+      description: Runner configuration (seeds x samples, low_mem preset, output format)
+    - name: output_dir
+      type: DIRECTORY
+      required: true
+      description: Directory receiving per-seed subdirectories with structures and confidences
+    - name: use_msa_server
+      type: BOOLEAN
+      required: false
+      default: false
+      description: true queries the ColabFold MSA server; false runs MSA-free with a dummy MSA
+    - name: devices
+      type: INTEGER
+      required: false
+      default: 1
+      description: GPUs used as independent inference workers (multi-query jobs distribute across them)
+
+output:
+  per_prediction:
+    - <query>_seed_<n>_sample_<k>_model.pdb: predicted structure
+    - <query>_seed_<n>_sample_<k>_confidences.json: full per-residue confidence data
+    - <query>_seed_<n>_sample_<k>_confidences_aggregated.json: avg_plddt, ptm, iptm, bespoke_iptm, sample_ranking_score, has_clash
+  per_seed:
+    - timing.json: wall-clock runtime of the seed's predictions
+  directory_structure: |
+    <output_dir>/
+    └── <query>/
+        └── seed_<n>/
+            ├── <query>_seed_<n>_sample_<k>_model.pdb
+            ├── <query>_seed_<n>_sample_<k>_confidences.json
+            ├── <query>_seed_<n>_sample_<k>_confidences_aggregated.json
+            └── timing.json
+  parameters:
+    - name: structures
+      type: FILE_LIST
+      description: predicted structures, one PDB per seed x sample
+    - name: confidences
+      type: FILE_LIST
+      description: per-prediction confidence JSON files (per-residue and aggregated)
+    - name: timing
+      type: FILE_LIST
+      description: per-seed runtime records
+    - name: ensemble_metrics
+      type: FILE
+      required: false
+      description: optional per-prediction table adding ligand/protein RMSD to the top-ranked prediction and the confidence-vs-pose-consistency correlation
+
+environment:
+  container: none (micromamba env, python 3.13)
+  setup: >
+    micromamba create -p <env> -c conda-forge python=3.13 pip -y;
+    pip install --index-url https://download.pytorch.org/whl/cu126 torch;
+    pip install openfold3
+  validated_versions:
+    openfold3: "0.5.1"
+    torch: "2.14.1+cu126"
+    pytorch_lightning: "2.6.6"
+    biotite: "2.0.0"
+    numpy: "2.5.5"
+    python: "3.13.18"
+  validated_versions_note: >
+    the validated combination of the 2026-12-05 reproduction; openfold3 pins
+    none of its dependencies, so install these versions or the full pip
+    freeze referenced in the benchmark record
+  parameters: setup_openfold --non-interactive
+  parameters_note: >
+    downloads the parameter set matching the installed release (OpenBind-0,
+    of3-ob-2025-06-30-174k.pt, for 0.5.x) into the OpenFold3 cache; point
+    OPENFOLD_CACHE at the cache directory and keep its ckpt_root file so
+    run_openfold resolves the checkpoint without prompting
+
+steps:
+  - name: setup_environment
+    description: Create the micromamba env and install torch cu126 plus openfold3 (native kernels)
+    commands:
+      - micromamba create -p "$BASE/env" -c conda-forge python=3.13 pip -y
+      - micromamba run -p "$BASE/env" pip install --index-url https://download.pytorch.org/whl/cu126 torch
+      - micromamba run -p "$BASE/env" pip install openfold3
+
+  - name: download_model_parameters
+    description: Fetch the model parameters matching the installed release into the cache
+    commands:
+      - export OPENFOLD_CACHE="$BASE/checkpoints" && mkdir -p "$OPENFOLD_CACHE" && echo "$OPENFOLD_CACHE" > "$OPENFOLD_CACHE/ckpt_root"
+      - micromamba run -p "$BASE/env" setup_openfold --non-interactive
+    notes: >
+      setup_openfold downloads to ~/.openfold3 by default; move the checkpoint
+      into OPENFOLD_CACHE or point OPENFOLD_CACHE at its directory. The
+      download must not be the interactive default in batch jobs.
+
+  - name: prepare_input
+    description: Provide the FoldInput JSON query (the worked example is the official MCL1 protein-ligand complex)
+
+  - name: msa_generation
+    description: Optional; either query the ColabFold MSA server or run MSA-free
+    commands:
+      - run_openfold predict --use-msa-server=true   # real MSAs, needs outbound access
+      - run_openfold predict --use-msa-server=false  # MSA-free, dummy MSA, markedly lower confidence
+    notes: >
+      Measured on the MCL1 example: avg_plddt about 47 MSA-free versus 75 to
+      77 with ColabFold-server MSAs (OpenFold3-preview2 weights); MSA-free
+      OpenBind-0 gave 56 to 63.
+
+  - name: inference_ensemble
+    description: Run the seeds x samples ensemble on one GPU (or N GPUs as independent workers)
+    commands:
+      - |
+        run_openfold predict \
+          --query-json "$BASE/data/query_mcl1.json" \
+          --output-dir "$BASE/outputs" \
+          --runner-yaml "$BASE/config/mcl1_runner_1gpu.yml" \
+          --use-msa-server=false
+    notes: >
+      Runner config keys: pl_trainer_args.devices (1 or 4),
+      experiment_settings.seeds (validated with 4 seeds x 5 samples = 20
+      predictions), model_update.presets [predict, low_mem] (low_mem is
+      required at the 32 GB V100 floor), output_writer_settings.structure_format pdb
+      and write_full_confidence_scores true. Reference copies of the smoke
+      and 1-GPU runner configs are in registry/models/openfold3/configs/.
+
+  - name: analyze_ensemble
+    description: Optional; rank the ensemble by confidence and measure ligand-pose consistency
+    notes: >
+      Superpose each prediction onto the top-ranked one (protein C-alpha,
+      Kabsch), measure ligand RMSD, and correlate with
+      sample_ranking_score. Exclude the reference prediction from the
+      statistics: its RMSD to itself is 0 by definition, not by measurement,
+      and including it inflates the correlation. Report protein RMSD under
+      the best chain assignment when the query contains repeated identical
+      chains. Reference implementation:
+      registry/models/openfold3/scripts/analyze_ensemble.py, byte-identical
+      to the copy in zonca/openfold3-mcl1-expanse (includes the crystal
+      comparison mode; the internal-consistency columns are unchanged from
+      the corrected v1.1 analysis).
+
+resource_requirements:
+  inference:
+    gpu: true
+    gpu_model: NVIDIA V100 32 GB (sm_70) validated; 48 GB RTX 6000 Ada and 80 GB+ A100/H100/B200 expected compatible
+    gpu_memory_gb: 32
+    gpu_count: 1
+    cpu_cores: 10
+    ram_gb: 64
+    compute_capability_minimum: "7.0"
+    estimated_runtime: "207 s for a 5-sample MSA-free smoke test; 24 min 13 s for a 20-prediction ensemble (4 seeds x 5 samples) with real MSAs on 1x V100"
+  storage:
+    model_parameters_gb: ~2.3
+    output_per_prediction_gb: "<0.1"
+
+compatible_resource_profiles:
+  - resource-profiles/access/expanse-v100.yaml
+  - resource-profiles/nexus/nexus-rtx6000.yaml
+  - resource-profiles/nexus/nexus-b200.yaml
+
+slurm_example: |
+  #!/bin/bash
+  #SBATCH --job-name=of3_mcl1
+  #SBATCH --partition=gpu-shared
+  #SBATCH --account=<allocation>
+  #SBATCH --qos=gpu-shared-normal
+  #SBATCH --nodes=1
+  #SBATCH --ntasks-per-node=1
+  #SBATCH --cpus-per-task=10
+  #SBATCH --gpus=1
+  #SBATCH --mem=64G
+  #SBATCH --time=04:00:00
+
+  BASE=/expanse/lustre/scratch/$USER/temp_project/openfold3_mcl1
+  export OPENFOLD_CACHE="$BASE/checkpoints"
+  export PATH="$BASE/micromamba/bin:$PATH"
+  eval "$(micromamba shell hook --shell bash)"
+  micromamba activate "$BASE/env"
+  cd "$BASE"
+
+  run_openfold predict \
+    --query-json "$BASE/data/query_mcl1.json" \
+    --output-dir "$BASE/outputs" \
+    --runner-yaml "$BASE/config/mcl1_runner_1gpu.yml" \
+    --use-msa-server=false
+
+notes: >
+  Version and checkpoint pairing (the single most important gotcha):
+  openfold3 declares its dependencies unpinned and each parameter set is
+  compatible only with a specific range of releases, so a plain
+  `pip install openfold3` at different times yields environments that fail
+  differently. Concretely, verified 2026-12-05 on Expanse: release 0.5.1
+  defaults to OpenBind-0 (of3-ob-2025-06-30-174k.pt) and cannot load the
+  older OpenFold3-preview2 checkpoint (of3-p2-155k.pt, state-dict mismatch);
+  release 0.4.5 loads preview2 but crashes under pytorch-lightning 2.6.x
+  when the MSA batch containing a biotite AtomArrayStack is moved to the
+  device. Pin the environment (freeze the pip environment of a validated
+  run) and fetch parameters with setup_openfold, which resolves the pairing
+  for the installed release.
+
+  Expanse specifics: request GPUs with --gpus=N, not --gres=gpu:N; do not
+  `module load cuda` on compute nodes (the cuda modules are login-node only
+  and the torch cu126 wheels bundle their own runtime); the gpu-debug
+  partition (30 min walltime, 1 GPU) suits smoke tests; /expanse/lustre/scratch
+  is subject to idle purge, so the env, micromamba and checkpoints can
+  disappear between runs and need re-provisioning from this recipe.
+
+  Query design: prefer a single protein chain plus ligand query. The official
+  MCL1 example carries four identical MCL1 copies that permute across
+  samples; under the best of the 24 chain assignments the median protein
+  C-alpha RMSD drops from 25.2 to 14.3 Angstrom, and the effect is avoided
+  entirely with a single-chain query. Against the experimental 5FDR the
+  chains themselves fold accurately (intra-chain lDDT-C-alpha median
+  0.939) while the four-copy assembly does not reproduce the crystal
+  arrangement (best-assignment RMSD median 19.7 Angstrom); note that the
+  example's ligands are not 5FDR's, so its "5FDR context" is the protein
+  only.
+
+  MSA mode trade-off, measured: MSA-free inference is fast (about 44 s per
+  prediction on small targets, V100) and suited to smoke and runtime
+  validation, but not to accuracy-critical predictions. In a
+  pre-registered three-target mini-benchmark (ubiquitin, T4 lysozyme +
+  toluene, single-chain MCL1) MSA-free mode folded ubiquitin well (lDDT
+  0.81) but failed its accuracy criteria on lysozyme and MCL1, while the
+  same MCL1 protein reaches per-chain lDDT 0.939 with real MSAs. Use
+  --use-msa-server=true for accuracy; note api.colabfold.com was
+  unreachable from SDSC Expanse on 2026-12-06 (verified from login and
+  compute nodes), so the MSA server depends on the site's egress policy.
+
+  The benchmark record openfold3-expanse-v100-mcl1 carries the measured
+  numbers for this recipe, including the corrected confidence-vs-pose
+  correlation (-0.46 Pearson over the 19 measured predictions).

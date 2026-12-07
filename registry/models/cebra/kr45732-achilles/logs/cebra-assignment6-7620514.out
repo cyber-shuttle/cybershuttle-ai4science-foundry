@@ -1,0 +1,51 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-07-2026 14:32:36
+Job ID:    7620514
+User ID:   kranjan7
+Account:   coc
+Job name:  cebra-assignment6
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+GPU 0: NVIDIA L40S (UUID: GPU-247674ee-fc32-9e85-9948-5a4ca693289e)
+Python 3.12.5
+2.14.1+cu130 True
+cebra 0.6.1
+torch 2.14.1+cu130
+neural shape (10178, 120)
+split train 8142 test 2036
+fitting model for 5000 iterations on cuda
+{
+  "baseline": {
+    "r2_position": 0.8181444406509399,
+    "median_absolute_error_position": 0.07286820560693741,
+    "median_absolute_error_position_cm": 7.286820411682129
+  },
+  "paired_difference": {
+    "r2_position": {
+      "mean": -0.2702473163604736,
+      "sd": 0.15623994090689555
+    },
+    "median_absolute_error_position": {
+      "mean": 0.047837838530540466,
+      "sd": 0.014912006400975163
+    },
+    "median_absolute_error_position_cm": {
+      "mean": 4.78378381729126,
+      "sd": 1.4912004541977677
+    }
+  }
+}
+ASSIGNMENT 6 PASS: /storage/ice1/8/3/kranjan7/cebra-achilles/results/assignment6-7620514/metrics.json
+---------------------------------------
+Begin Slurm Epilog: Dec-07-2026 14:36:37
+Job ID:        7620514
+User ID:       kranjan7
+Account:       coc
+Job name:      cebra-assignment6
+Resources:     cpu=2,gres/gpu:l40s=1,mem=32G,node=1
+Rsrc Used:     cput=00:08:04,vmem=0,walltime=00:04:02,mem=2820856K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-27-0
+---------------------------------------

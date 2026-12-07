@@ -9,7 +9,7 @@
 #SBATCH --output=logs/astropt_a6_%j.out
 #SBATCH --error=logs/astropt_a6_%j.err
 
-set -euo pipefail
+set -eo pipefail
 
 module load miniforge/24.3.0-0
 eval "$(conda shell.bash hook)"
@@ -18,6 +18,7 @@ export PYTHONNOUSERSITE=1
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJ="${SLURM_SUBMIT_DIR:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 conda activate "$PROJ/env"
+set -u
 cd "$PROJ"
 
 EMBEDDINGS_FILE="${EMBEDDINGS_FILE:-outputs/multitask_embeddings.npz}"

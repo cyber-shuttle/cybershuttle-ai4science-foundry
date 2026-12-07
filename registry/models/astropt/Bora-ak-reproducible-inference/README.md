@@ -264,15 +264,34 @@ cd registry/models/astropt/Bora-ak-reproducible-inference
 # If needed, set A5_EMBEDDINGS_NPZ to the original ICE archive, then copy it:
 # cp "$A5_EMBEDDINGS_NPZ" outputs/multitask_embeddings.npz
 test -f outputs/multitask_embeddings.npz
+test -f outputs/multitask_results.json
 conda deactivate  # only if a Conda environment such as (base) is active
 JOB_ID=$(sbatch --parsable slurm/astropt_assignment6.slurm)
 echo "Submitted job: $JOB_ID"
 squeue -j "$JOB_ID"
 ```
 
-The A6 job uses the existing locked environment on an ICE CPU node; no H100 is needed because it reads embeddings from disk. Submit from the recipe directory so `SLURM_SUBMIT_DIR` and the relative `logs/` paths resolve correctly. After completion, inspect `sacct -j "$JOB_ID" --format=JobID,State,ExitCode,Elapsed,MaxRSS` and `logs/astropt_a6_${JOB_ID}.out` / `.err`. To use an archive at another path, set `EMBEDDINGS_FILE=/absolute/path/to/multitask_embeddings.npz` when submitting.
+The A6 job uses the existing locked environment on an ICE CPU node; no additional H100 inference is needed because it reads the saved embeddings from disk. Its corrected SLURM setup loads Miniforge, initializes the Conda shell hook, activates `$PROJ/env` with `set -eo pipefail`, and only then enables `set -u`. This order avoids Conda activation failing on an unset shell variable while retaining strict error handling for the experiment. It also sets `PYTHONNOUSERSITE=1` so user-site packages cannot override the locked environment. Submit from the recipe directory so `SLURM_SUBMIT_DIR` and the relative `logs/` paths resolve correctly. After completion, inspect `sacct -j "$JOB_ID" --format=JobID,State,ExitCode,Elapsed,MaxRSS` and `logs/astropt_a6_${JOB_ID}.out` / `.err`. To use an archive at another path, set `EMBEDDINGS_FILE=/absolute/path/to/multitask_embeddings.npz` when submitting.
 
-Expected new files are `outputs/a6_results.json`, `outputs/a6_stellar_mass_mse_by_seed.png`, `outputs/a6_split_stability.png`, and `logs/astropt_a6_<jobid>.out` / `.err`. The JSON contains per-seed metrics, mean and standard deviation, Ridge tuning details, source provenance, and runtime. These Assignment 6 results have **not yet been produced**; no improvement is assumed in advance.
+### Results — ICE job 7601032
+
+The run reused the saved **3,000 × 768** AstroPT embeddings for seeds **42, 123, 456, 789, and 2026**. It ran on an ICE CPU allocation with **4 CPUs and 16 GB RAM**; no second GPU embedding pass was needed. SLURM accounting reported **COMPLETED** with exit code **0:0**. The retained stdout shows both completion markers and **00:01:16 (76 seconds)** of SLURM walltime. The Python experiment itself took 16.51 seconds according to the JSON. Stellar mass had **209 usable labels**.
+
+The table reports **mean ± sample standard deviation** across the five outer splits. Redshift and stellar-mass probes are linear regressions; the morphology probe is logistic regression.
+
+| Task and metric | Existing probe | Tuned Ridge | Baseline |
+| --- | ---: | ---: | ---: |
+| Redshift R² | 0.453774 ± 0.052099 | — | -0.002396 ± 0.001648 |
+| Stellar-mass R² | 0.029460 ± 0.205960 | 0.331120 ± 0.210212 | -0.012054 ± 0.010303 |
+| Stellar-mass MSE | 0.303631 ± 0.040944 | 0.209419 ± 0.049822 | 0.323020 ± 0.042955 |
+| Morphology balanced accuracy | 0.802897 ± 0.049084 | — | 0.500000 ± 0.000000 |
+| Morphology ROC-AUC | 0.950101 ± 0.022849 | — | — |
+
+**Interpretation.** Redshift stayed above its mean baseline across all five splits. Morphology remained informative despite the strongly imbalanced classes: its mean balanced accuracy exceeded the majority baseline, and its mean ROC-AUC was 0.950101. Ridge lowered held-out stellar-mass MSE relative to ordinary linear regression on **all five splits**, with a higher mean R² and lower mean MSE. This supports regularization for high-dimensional embeddings when labels are scarce, while the stellar-mass scores still vary noticeably by split.
+
+**Limitations.** Only 209 galaxies had usable stellar-mass labels. The five splits are repeated partitions of the same 3,000 galaxies, not five independent datasets. Ridge hyperparameters were chosen using training-only cross-validation, avoiding test-set tuning; four splits selected `alpha=100` and one selected `alpha=10`, so a finer or broader hyperparameter study may be useful. No second astronomy representation or model was integrated.
+
+**Evidence.** The [A6 results JSON](outputs/a6_results.json) contains every seed, selected alpha, aggregate statistic, and the source archive SHA-256. The [stellar-mass MSE comparison](outputs/a6_stellar_mass_mse_by_seed.png) and [split-stability plot](outputs/a6_split_stability.png) show the per-seed patterns. The [successful SLURM stdout log](logs/astropt_a6_7601032.out) records the run and CPU allocation. The explicit `COMPLETED` state and `0:0` exit code came from SLURM accounting supplied with this run; those two fields are not printed in the preserved stdout log.
 
 ## Troubleshooting
 

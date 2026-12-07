@@ -139,9 +139,11 @@ mini_benchmark_2026_12_06:
     criteria after the ColabFold MSA server proved unreachable from SDSC
     Expanse on 2026-12-06, verified from login and compute nodes by probe
     job 56278933). Three queries from the open openfold-3 example inputs
-    plus a single-chain MCL1 variant; seed 42, 5 diffusion samples each,
-    OpenBind-0, MSA-free, gpu-debug, Slurm job 56279088, 11 min walltime
-    for 15 predictions (about 44 s per prediction including model load).
+    plus a single-chain MCL1 variant (exact query definitions in
+    miniset_queries.json, next to this record); seed 42, 5 diffusion
+    samples each, OpenBind-0, MSA-free, gpu-debug, Slurm job 56279088,
+    11 min walltime for 15 predictions (about 44 s per prediction
+    including model load).
   targets:
     ubiquitin:
       reference: 1UBQ (exact sequence match, 76/76)
@@ -190,6 +192,7 @@ provenance:
   predictions_archive: https://doi.org/10.5281/zenodo.21926058
   archive_note: concept DOI, always the latest version; v1.2 is 10.5281/zenodo.24918147 (adds the mini-benchmark predictions, pre-registration, verification script, reference structures and job logs), v1.1 is 10.5281/zenodo.24812128 (corrected analysis), v1.0 is 10.5281/zenodo.21926059 (original, kept for provenance)
   per_prediction_table: mcl1_ensemble_metrics.csv (20 rows, one per prediction, in the Zenodo record and the HuggingFace dataset)
+  verification: "every reported metric is re-derived and matched by registry/models/openfold3/scripts/verify_results.py in this repository (independent implementations: biotite superposition, Hungarian-assignment ligand RMSD, Kabsch known-rotation recovery, lDDT cross-implementation against scipy cdist)"
   huggingface_dataset: https://huggingface.co/datasets/zonca/openfold3-mcl1-expanse
   companion_repository: https://github.com/zonca/openfold3-mcl1-expanse
   documentation: "Blog post: Running AlphaFold3 and OpenFold3 protein-ligand structure prediction on SDSC Expanse (https://www.zonca.dev/posts/2026-08-13-alphafold3-openfold3-protein-ligand-expanse.html)"

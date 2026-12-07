@@ -12,7 +12,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
-with open(ROOT / "config.assignment6.yaml") as f:
+with open(ROOT / "config.paired_dropout.yaml") as f:
     config = yaml.safe_load(f)
 
 data_dir = (ROOT / config["dataset"]["data_dir"]).resolve()
@@ -93,7 +93,8 @@ baseline = position_scores(pos_decoder, model.transform(neural_test), labels_tes
 runs = []
 for mask_seed in dropout_seeds:
     pair = []
-    for fraction, dropped in zip(fractions, nested_masks(neural_test.shape[1], fractions, mask_seed)):
+    masks = nested_masks(neural_test.shape[1], fractions, mask_seed)
+    for fraction, dropped in zip(fractions, masks):
         masked = neural_test.copy()
         masked[:, dropped] = 0
         scores = position_scores(pos_decoder, model.transform(masked), labels_test, decoder)

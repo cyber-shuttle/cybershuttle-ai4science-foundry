@@ -95,18 +95,19 @@ The error goes up as the test input gets worse. At 50% zeroed the R² is a bit h
 scancel JOBID
 rm -rf "$HOME/scratch/cebra-venv" "$HOME/scratch/cebra-achilles"
 ```
+
 ## Paired neuron dropout
 
-Assignment 6 tests whether position decoding changes when an additional 30 channels are removed from the same 25% dropout mask. The script trains CEBRA once on the original clean 80/20 split and fits one 36-neighbor position decoder. For each of ten seeds, one permutation of the 120 neuron channels defines nested masks of 30 and 60 channels. Each mask is applied across all test bins.
+In the first run, I picked the neurons for 25% and 50% dropout separately. For the follow-up, I wanted to see what happens when I drop 30 more neurons from the same starting set. I trained CEBRA and fit the 36-neighbor decoder once on the clean training data. For each of ten seeds, I shuffled the 120 neurons, zeroed the first 30 for the 25% test, then zeroed the first 60 for the 50% test. I used the same selected neurons across all test bins within each condition.
 
 After setting up the dataset and ICE environment as described above, submit from the CEBRA recipe directory:
 
 ```bash
 mkdir -p logs
-sbatch --gres=gpu:l40s:1 --cpus-per-task=2 scripts/assignment6_job.sbatch
+sbatch --gres=gpu:l40s:1 --cpus-per-task=2 scripts/paired_dropout_job.sbatch
 ```
 
-Use `config.assignment6.yaml` to reproduce the fit and dropout seeds. The job writes `results/assignment6-<job ID>/metrics.json` with the baseline, each mask and its scores, and the paired differences.
+Use `config.paired_dropout.yaml` to reproduce the fit and dropout seeds. The job writes `results/assignment6-<job ID>/metrics.json` with the baseline, each mask and its scores, and the paired differences.
 
 ICE job 7620514 completed in 4 minutes 2 seconds on one L40S. See the [per-seed metrics](results/assignment6-7620514/metrics.json) and [execution log](logs/cebra-assignment6-7620514.out).
 

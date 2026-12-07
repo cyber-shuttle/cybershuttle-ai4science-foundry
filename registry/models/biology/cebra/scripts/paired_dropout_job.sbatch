@@ -31,4 +31,4 @@ source "${VENV_PATH}/bin/activate"
 nvidia-smi -L
 python -V
 python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'
-python scripts/assignment6.py
+python scripts/paired_dropout.py

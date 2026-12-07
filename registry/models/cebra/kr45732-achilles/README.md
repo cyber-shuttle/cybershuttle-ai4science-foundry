@@ -33,7 +33,7 @@ git checkout cebra-model
 ### 2. Copy the recipe to ICE and install dependencies
 
 ```bash
-rsync -av registry/models/biology/cebra/ GT_USERNAME@login-ice.pace.gatech.edu:scratch/cebra-achilles/
+rsync -av registry/models/cebra/kr45732-achilles/ GT_USERNAME@login-ice.pace.gatech.edu:scratch/cebra-achilles/
 ssh GT_USERNAME@login-ice.pace.gatech.edu
 module load python/3.12.5
 cd ~/scratch/cebra-achilles

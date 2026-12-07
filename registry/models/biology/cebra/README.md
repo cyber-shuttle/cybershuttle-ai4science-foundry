@@ -95,3 +95,26 @@ The error goes up as the test input gets worse. At 50% zeroed the R² is a bit h
 scancel JOBID
 rm -rf "$HOME/scratch/cebra-venv" "$HOME/scratch/cebra-achilles"
 ```
+## Paired neuron dropout
+
+Assignment 6 tests whether position decoding changes when an additional 30 channels are removed from the same 25% dropout mask. The script trains CEBRA once on the original clean 80/20 split and fits one 36-neighbor position decoder. For each of ten seeds, one permutation of the 120 neuron channels defines nested masks of 30 and 60 channels. Each mask is applied across all test bins.
+
+After setting up the dataset and ICE environment as described above, submit from the CEBRA recipe directory:
+
+```bash
+mkdir -p logs
+sbatch --gres=gpu:l40s:1 --cpus-per-task=2 scripts/assignment6_job.sbatch
+```
+
+Use `config.assignment6.yaml` to reproduce the fit and dropout seeds. The job writes `results/assignment6-<job ID>/metrics.json` with the baseline, each mask and its scores, and the paired differences.
+
+ICE job 7620514 completed in 4 minutes 2 seconds on one L40S. See the [per-seed metrics](results/assignment6-7620514/metrics.json) and [execution log](logs/cebra-assignment6-7620514.out).
+
+| Condition | Median absolute position error (cm) | Position R² |
+| --- | ---: | ---: |
+| Clean baseline | 7.29 | 0.818 |
+| 25% dropout, mean ± sample SD | 8.94 ± 1.03 | 0.719 ± 0.071 |
+| 50% dropout, mean ± sample SD | 13.72 ± 1.87 | 0.449 ± 0.164 |
+| Paired difference (50% minus 25%), mean ± sample SD | +4.78 ± 1.49 | −0.270 ± 0.156 |
+
+Median absolute error increased in all ten pairs. Position R² fell in nine pairs. The ten masks characterize channel-selection variability on one recording, one temporal split, and one fitted model. Testing across animals or sessions would require additional recordings.

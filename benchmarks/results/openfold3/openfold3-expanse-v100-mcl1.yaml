@@ -190,7 +190,7 @@ cost_and_energy:
 
 provenance:
   predictions_archive: https://doi.org/10.5281/zenodo.21926058
-  archive_note: concept DOI, always the latest version; v1.2 is 10.5281/zenodo.24918147 (adds the mini-benchmark predictions, pre-registration, verification script, reference structures and job logs), v1.1 is 10.5281/zenodo.24812128 (corrected analysis), v1.0 is 10.5281/zenodo.21926059 (original, kept for provenance)
+  archive_note: concept DOI, always the latest version; v1.3 is 10.5281/zenodo.24946206 (adds the ColabFold MSA archive msas_colabfold_2026-12-07.tar.gz for offline use, and documents that analysis_and_msas.tar.gz never contained MSA files), v1.2 is 10.5281/zenodo.24918147 (adds the mini-benchmark predictions, pre-registration, verification script, reference structures and job logs), v1.1 is 10.5281/zenodo.24812128 (corrected analysis), v1.0 is 10.5281/zenodo.21926059 (original, kept for provenance)
   per_prediction_table: mcl1_ensemble_metrics.csv (20 rows, one per prediction, in the Zenodo record and the HuggingFace dataset)
   verification: "every reported metric is re-derived and matched by registry/models/openfold3/scripts/verify_results.py in this repository (independent implementations: biotite superposition, Hungarian-assignment ligand RMSD, Kabsch known-rotation recovery, lDDT cross-implementation against scipy cdist)"
   huggingface_dataset: https://huggingface.co/datasets/zonca/openfold3-mcl1-expanse

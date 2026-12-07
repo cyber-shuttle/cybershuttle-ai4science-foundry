@@ -134,14 +134,22 @@ steps:
     description: Provide the FoldInput JSON query (the worked example is the official MCL1 protein-ligand complex)
 
   - name: msa_generation
-    description: Optional; either query the ColabFold MSA server or run MSA-free
+    description: Optional; query the ColabFold MSA server, run MSA-free, or pre-fetch MSAs with the two-stage flow
     commands:
       - run_openfold predict --use-msa-server=true   # real MSAs, needs outbound access
       - run_openfold predict --use-msa-server=false  # MSA-free, dummy MSA, markedly lower confidence
+      - run_openfold align-msa-server --query-json <query.json> --output-dir <msa_dir>  # two-stage: pre-fetch on a machine with egress
+      - run_openfold predict --query-json <msa_dir>/query_msa.json                     # then predict offline, no server access needed
     notes: >
       Measured on the MCL1 example: avg_plddt about 47 MSA-free versus 75 to
       77 with ColabFold-server MSAs (OpenFold3-preview2 weights); MSA-free
-      OpenBind-0 gave 56 to 63.
+      OpenBind-0 gave 56 to 63. The two-stage flow (align-msa-server writes
+      the alignments plus a query_msa.json whose relative paths point at
+      them) runs the accuracy path on clusters without egress: run predict
+      from the directory containing the msa_dir. A ready-made MSA archive
+      for the MCL1 example, fetched 2026-12-07, is in the Zenodo record
+      (msas_colabfold_2026-12-07.tar.gz; the 2026-08-13 benchmark run's own
+      MSAs were never archived and no longer exist).
 
   - name: inference_ensemble
     description: Run the seeds x samples ensemble on one GPU (or N GPUs as independent workers)
@@ -262,6 +270,9 @@ notes: >
   --use-msa-server=true for accuracy; note api.colabfold.com was
   unreachable from SDSC Expanse on 2026-12-06 (verified from login and
   compute nodes), so the MSA server depends on the site's egress policy.
+  The two-stage flow in the msa_generation step, or the ready-made MSA
+  archive in the Zenodo record (msas_colabfold_2026-12-07.tar.gz), covers
+  the no-egress case.
 
   The benchmark record openfold3-expanse-v100-mcl1 carries the measured
   numbers for this recipe, including the corrected confidence-vs-pose

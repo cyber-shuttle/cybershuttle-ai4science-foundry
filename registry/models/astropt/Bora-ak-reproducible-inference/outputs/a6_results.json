@@ -1,0 +1,505 @@
+{
+  "experiment": "Assignment 6 frozen AstroPT multi-split probes and stellar-mass Ridge comparison",
+  "source": {
+    "embeddings_path": "outputs/multitask_embeddings.npz",
+    "embeddings_sha256": "aefec688e452ce9cc09f6825b128ba459b9f7c7fd74b2b3c527b13be68d227e6",
+    "assignment5_results_path": "outputs/multitask_results.json",
+    "model": "Smith42/astroPT_v2.0",
+    "checkpoint": "astropt/095M",
+    "dataset": "Smith42/galaxies",
+    "dataset_revision": "v2.0",
+    "split": "test",
+    "num_examples": 3000,
+    "embedding_dimension": 768,
+    "morphology_threshold": 0.7,
+    "morphology_class_counts": {
+      "smooth": 1977,
+      "featured_or_disk": 127,
+      "ambiguous_excluded": 896,
+      "invalid_vote_fractions_excluded": 0
+    },
+    "redshift_usable_examples": 2789,
+    "stellar_mass_usable_examples": 209
+  },
+  "methods": {
+    "outer_split_seeds": [
+      42,
+      123,
+      456,
+      789,
+      2026
+    ],
+    "outer_test_fraction": 0.25,
+    "regression_target_filter": "finite and > 0",
+    "morphology_split": "stratified on labels from Assignment 5 threshold",
+    "scaling": "StandardScaler fit on outer training data only; inside each Ridge CV fold",
+    "ridge_alpha_candidates": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "ridge_inner_cv_folds": 5,
+    "ridge_inner_cv": "shuffled KFold on outer training rows only, seeded per outer split",
+    "ridge_selection_metric": "negative mean squared error",
+    "summary_std": "sample standard deviation across five outer splits (ddof=1)"
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "redshift": {
+        "usable_examples": 2789,
+        "train_examples": 2091,
+        "test_examples": 698,
+        "linear_probe": {
+          "mse": 0.003527324170489575,
+          "mae": 0.04664997883257891,
+          "r2": 0.44911656306470615
+        },
+        "mean_baseline": {
+          "value": 0.17510751430793922,
+          "mse": 0.006422300444504643,
+          "mae": 0.06576246565669372,
+          "r2": -0.0030092985212457624
+        }
+      },
+      "stellar_mass": {
+        "usable_examples": 209,
+        "train_examples": 156,
+        "test_examples": 53,
+        "linear_probe": {
+          "mse": 0.30963258674956656,
+          "mae": 0.4256537095555719,
+          "r2": -0.010884085304763147
+        },
+        "mean_baseline": {
+          "value": 10.076523469044613,
+          "mse": 0.3066944508672475,
+          "mae": 0.4347973274734783,
+          "r2": -0.00129170087559638
+        },
+        "ridge_probe": {
+          "alpha": 100.0,
+          "inner_cv_mse": 0.21462483600152713,
+          "mse": 0.17518395415142018,
+          "mae": 0.31667739940139483,
+          "r2": 0.4280619068184113
+        }
+      },
+      "morphology": {
+        "usable_examples": 2104,
+        "train_examples": 1578,
+        "test_examples": 526,
+        "train_class_counts": {
+          "smooth": 1483,
+          "featured_or_disk": 95
+        },
+        "test_class_counts": {
+          "smooth": 494,
+          "featured_or_disk": 32
+        },
+        "logistic_probe": {
+          "accuracy": 0.9600760456273765,
+          "balanced_accuracy": 0.7887778340080971,
+          "f1_featured_or_disk": 0.6440677966101694,
+          "roc_auc": 0.9437626518218623
+        },
+        "majority_baseline": {
+          "class": "smooth",
+          "accuracy": 0.9391634980988594,
+          "balanced_accuracy": 0.5,
+          "f1_featured_or_disk": 0.0
+        }
+      }
+    },
+    {
+      "seed": 123,
+      "redshift": {
+        "usable_examples": 2789,
+        "train_examples": 2091,
+        "test_examples": 698,
+        "linear_probe": {
+          "mse": 0.003761958722835466,
+          "mae": 0.04660853044320947,
+          "r2": 0.43986754564948105
+        },
+        "mean_baseline": {
+          "value": 0.1746614074379969,
+          "mse": 0.006722991826424614,
+          "mae": 0.06584733641625426,
+          "r2": -0.0010120231928971712
+        }
+      },
+      "stellar_mass": {
+        "usable_examples": 209,
+        "train_examples": 156,
+        "test_examples": 53,
+        "linear_probe": {
+          "mse": 0.2341956580674309,
+          "mae": 0.38630177839747015,
+          "r2": 0.3607475339846351
+        },
+        "mean_baseline": {
+          "value": 10.084138968052008,
+          "mse": 0.36646145157443144,
+          "mae": 0.4663182827488605,
+          "r2": -0.0002806565742379252
+        },
+        "ridge_probe": {
+          "alpha": 100.0,
+          "inner_cv_mse": 0.18537061314355383,
+          "mse": 0.21006267281643645,
+          "mae": 0.37160947187891546,
+          "r2": 0.4266201059243283
+        }
+      },
+      "morphology": {
+        "usable_examples": 2104,
+        "train_examples": 1578,
+        "test_examples": 526,
+        "train_class_counts": {
+          "smooth": 1483,
+          "featured_or_disk": 95
+        },
+        "test_class_counts": {
+          "smooth": 494,
+          "featured_or_disk": 32
+        },
+        "logistic_probe": {
+          "accuracy": 0.9581749049429658,
+          "balanced_accuracy": 0.7293142712550607,
+          "f1_featured_or_disk": 0.5769230769230769,
+          "roc_auc": 0.9154225708502024
+        },
+        "majority_baseline": {
+          "class": "smooth",
+          "accuracy": 0.9391634980988594,
+          "balanced_accuracy": 0.5,
+          "f1_featured_or_disk": 0.0
+        }
+      }
+    },
+    {
+      "seed": 456,
+      "redshift": {
+        "usable_examples": 2789,
+        "train_examples": 2091,
+        "test_examples": 698,
+        "linear_probe": {
+          "mse": 0.003670180931092664,
+          "mae": 0.04681111782749893,
+          "r2": 0.469334632221453
+        },
+        "mean_baseline": {
+          "value": 0.17462988617658246,
+          "mse": 0.006922343107984548,
+          "mae": 0.06633987456162739,
+          "r2": -0.0008900978607269128
+        }
+      },
+      "stellar_mass": {
+        "usable_examples": 209,
+        "train_examples": 156,
+        "test_examples": 53,
+        "linear_probe": {
+          "mse": 0.3244461224489467,
+          "mae": 0.42270129581667343,
+          "r2": -0.041501073155312485
+        },
+        "mean_baseline": {
+          "value": 10.10174221258897,
+          "mse": 0.31784705764506826,
+          "mae": 0.4476075182805387,
+          "r2": -0.020317484881292147
+        },
+        "ridge_probe": {
+          "alpha": 100.0,
+          "inner_cv_mse": 0.2196997620656433,
+          "mse": 0.1458879208382983,
+          "mae": 0.294323759258918,
+          "r2": 0.53168672515914
+        }
+      },
+      "morphology": {
+        "usable_examples": 2104,
+        "train_examples": 1578,
+        "test_examples": 526,
+        "train_class_counts": {
+          "smooth": 1483,
+          "featured_or_disk": 95
+        },
+        "test_class_counts": {
+          "smooth": 494,
+          "featured_or_disk": 32
+        },
+        "logistic_probe": {
+          "accuracy": 0.9809885931558935,
+          "balanced_accuracy": 0.8583628542510122,
+          "f1_featured_or_disk": 0.8214285714285714,
+          "roc_auc": 0.977289979757085
+        },
+        "majority_baseline": {
+          "class": "smooth",
+          "accuracy": 0.9391634980988594,
+          "balanced_accuracy": 0.5,
+          "f1_featured_or_disk": 0.0
+        }
+      }
+    },
+    {
+      "seed": 789,
+      "redshift": {
+        "usable_examples": 2789,
+        "train_examples": 2091,
+        "test_examples": 698,
+        "linear_probe": {
+          "mse": 0.0041490608545493995,
+          "mae": 0.047312858762317375,
+          "r2": 0.3831806283579521
+        },
+        "mean_baseline": {
+          "value": 0.17544526420829026,
+          "mse": 0.006759478979256319,
+          "mae": 0.06728534692825473,
+          "r2": -0.004896703802460989
+        }
+      },
+      "stellar_mass": {
+        "usable_examples": 209,
+        "train_examples": 156,
+        "test_examples": 53,
+        "linear_probe": {
+          "mse": 0.34086164489306026,
+          "mae": 0.4512931715767339,
+          "r2": 0.04002504190240608
+        },
+        "mean_baseline": {
+          "value": 10.102435295398418,
+          "mse": 0.3618450761510137,
+          "mae": 0.47136538537389483,
+          "r2": -0.01907098384410255
+        },
+        "ridge_probe": {
+          "alpha": 100.0,
+          "inner_cv_mse": 0.1769154120071573,
+          "mse": 0.2565717199201898,
+          "mae": 0.3711274524904647,
+          "r2": 0.27741231737385663
+        }
+      },
+      "morphology": {
+        "usable_examples": 2104,
+        "train_examples": 1578,
+        "test_examples": 526,
+        "train_class_counts": {
+          "smooth": 1483,
+          "featured_or_disk": 95
+        },
+        "test_class_counts": {
+          "smooth": 494,
+          "featured_or_disk": 32
+        },
+        "logistic_probe": {
+          "accuracy": 0.9619771863117871,
+          "balanced_accuracy": 0.8336285425101215,
+          "f1_featured_or_disk": 0.6875,
+          "roc_auc": 0.9547064777327935
+        },
+        "majority_baseline": {
+          "class": "smooth",
+          "accuracy": 0.9391634980988594,
+          "balanced_accuracy": 0.5,
+          "f1_featured_or_disk": 0.0
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "redshift": {
+        "usable_examples": 2789,
+        "train_examples": 2091,
+        "test_examples": 698,
+        "linear_probe": {
+          "mse": 0.0032860016672824253,
+          "mae": 0.04537323500441528,
+          "r2": 0.5273728472839798
+        },
+        "mean_baseline": {
+          "value": 0.1749814372390666,
+          "mse": 0.006967729630301046,
+          "mae": 0.06763260488746531,
+          "r2": -0.0021718031530115756
+        }
+      },
+      "stellar_mass": {
+        "usable_examples": 209,
+        "train_examples": 156,
+        "test_examples": 53,
+        "linear_probe": {
+          "mse": 0.30901908863515415,
+          "mae": 0.41578120105671434,
+          "r2": -0.2010876174140066
+        },
+        "mean_baseline": {
+          "value": 10.063692942643778,
+          "mse": 0.26225109619197917,
+          "mae": 0.4272519695510827,
+          "r2": -0.01931096127633425
+        },
+        "ridge_probe": {
+          "alpha": 10.0,
+          "inner_cv_mse": 0.2178210237125579,
+          "mse": 0.25938800338195195,
+          "mae": 0.3758994588312113,
+          "r2": -0.00818276419045505
+        }
+      },
+      "morphology": {
+        "usable_examples": 2104,
+        "train_examples": 1578,
+        "test_examples": 526,
+        "train_class_counts": {
+          "smooth": 1483,
+          "featured_or_disk": 95
+        },
+        "test_class_counts": {
+          "smooth": 494,
+          "featured_or_disk": 32
+        },
+        "logistic_probe": {
+          "accuracy": 0.9619771863117871,
+          "balanced_accuracy": 0.8044028340080971,
+          "f1_featured_or_disk": 0.6666666666666666,
+          "roc_auc": 0.9593243927125505
+        },
+        "majority_baseline": {
+          "class": "smooth",
+          "accuracy": 0.9391634980988594,
+          "balanced_accuracy": 0.5,
+          "f1_featured_or_disk": 0.0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "redshift": {
+      "linear_probe": {
+        "mse": {
+          "mean": 0.003678905269249906,
+          "std": 0.0003183434994457598
+        },
+        "mae": {
+          "mean": 0.046551144174003994,
+          "std": 0.000715598857599537
+        },
+        "r2": {
+          "mean": 0.45377444331551436,
+          "std": 0.05209949353612006
+        }
+      },
+      "mean_baseline": {
+        "mse": {
+          "mean": 0.006758968797694234,
+          "std": 0.00021500722852957634
+        },
+        "mae": {
+          "mean": 0.06657352569005907,
+          "std": 0.0008467733330789013
+        },
+        "r2": {
+          "mean": -0.002395985306068482,
+          "std": 0.0016479572100475547
+        }
+      }
+    },
+    "stellar_mass": {
+      "linear_probe": {
+        "mse": {
+          "mean": 0.3036310201588317,
+          "std": 0.04094419218174113
+        },
+        "mae": {
+          "mean": 0.42034623128063275,
+          "std": 0.023298567774422754
+        },
+        "r2": {
+          "mean": 0.029459960002591788,
+          "std": 0.205960174124586
+        }
+      },
+      "ridge_probe": {
+        "mse": {
+          "mean": 0.20941885422165935,
+          "std": 0.04982201068089916
+        },
+        "mae": {
+          "mean": 0.34592750837218084,
+          "std": 0.037787015113633554
+        },
+        "r2": {
+          "mean": 0.33111965821705625,
+          "std": 0.210211735953288
+        }
+      },
+      "mean_baseline": {
+        "mse": {
+          "mean": 0.32301982648594796,
+          "std": 0.04295546766709973
+        },
+        "mae": {
+          "mean": 0.449468096685571,
+          "std": 0.019207222264025953
+        },
+        "r2": {
+          "mean": -0.01205435749031265,
+          "std": 0.010303220720277619
+        }
+      },
+      "ridge_vs_linear": {
+        "seeds_with_lower_ridge_mse": 5,
+        "mean_mse_difference_ridge_minus_linear": -0.09421216593717238
+      }
+    },
+    "morphology": {
+      "logistic_probe": {
+        "accuracy": {
+          "mean": 0.964638783269962,
+          "std": 0.009274761154106794
+        },
+        "balanced_accuracy": {
+          "mean": 0.8028972672064777,
+          "std": 0.04908392060137187
+        },
+        "f1_featured_or_disk": {
+          "mean": 0.6793172223256968,
+          "std": 0.0896517051968279
+        },
+        "roc_auc": {
+          "mean": 0.9501012145748987,
+          "std": 0.02284890656138159
+        }
+      },
+      "majority_baseline": {
+        "accuracy": {
+          "mean": 0.9391634980988594,
+          "std": 0.0
+        },
+        "balanced_accuracy": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "f1_featured_or_disk": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    }
+  },
+  "plots": [
+    "outputs/a6_stellar_mass_mse_by_seed.png",
+    "outputs/a6_split_stability.png"
+  ],
+  "runtime_seconds": 16.512184322346002
+}

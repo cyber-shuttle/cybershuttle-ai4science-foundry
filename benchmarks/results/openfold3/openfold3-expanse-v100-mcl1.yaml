@@ -120,10 +120,10 @@ reproduction_2026_12_05:
     runtime_delta_vs_august_smoke: "+5.9% (207.4 s versus 195.9 s)"
     msa_free_avg_plddt: "55.7-63.0 (versus about 47 with OpenFold3-preview2)"
   environment_freeze: >
-    Full pip freeze of the validated environment (100 packages) captured as
-    env_freeze_2026-12-05.txt in zonca/openfold3-mcl1-expanse; openfold3
-    declares its dependencies unpinned, so the freeze is the reproducible
-    artifact.
+    Full pip freeze of the validated environment (100 packages) in this
+    repository as env_freeze_2026-12-05.txt, next to this record (byte-identical
+    copy in zonca/openfold3-mcl1-expanse); openfold3 declares its dependencies
+    unpinned, so the freeze is the reproducible artifact.
   findings: >
     The documented setup path needed one change for the current release:
     setup_openfold --non-interactive fetches the OpenBind-0 default, while
@@ -176,7 +176,7 @@ mini_benchmark_2026_12_06:
     predictions. In the single-chain MCL1 set the top-ranked sample was
     not the best fold (0.568 versus 0.736), so confidence ranking is not a
     reliable fold selector in this regime at n=5.
-  analysis: analyze_miniset.py (in this repository and in zonca/openfold3-mcl1-expanse); per-prediction table miniset_metrics.csv in the companion repository; pre-registration with both amendments in analysis/miniset_preregistration.md there
+  analysis: analyze_miniset.py (in this repository and in zonca/openfold3-mcl1-expanse); per-prediction table miniset_metrics.csv in the companion repository; pre-registration with both amendments in analysis/miniset_preregistration.md there; all of these are also in the Zenodo v1.2 archive
 
 cost_and_energy:
   ensemble_gpu_hours: 0.40
@@ -188,7 +188,7 @@ cost_and_energy:
 
 provenance:
   predictions_archive: https://doi.org/10.5281/zenodo.21926058
-  archive_note: concept DOI, always the latest version; v1.1 is 10.5281/zenodo.24812128 (corrected analysis), v1.0 is 10.5281/zenodo.21926059 (original, kept for provenance)
+  archive_note: concept DOI, always the latest version; v1.2 is 10.5281/zenodo.24918147 (adds the mini-benchmark predictions, pre-registration, verification script, reference structures and job logs), v1.1 is 10.5281/zenodo.24812128 (corrected analysis), v1.0 is 10.5281/zenodo.21926059 (original, kept for provenance)
   per_prediction_table: mcl1_ensemble_metrics.csv (20 rows, one per prediction, in the Zenodo record and the HuggingFace dataset)
   huggingface_dataset: https://huggingface.co/datasets/zonca/openfold3-mcl1-expanse
   companion_repository: https://github.com/zonca/openfold3-mcl1-expanse

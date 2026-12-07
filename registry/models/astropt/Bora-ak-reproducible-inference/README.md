@@ -245,6 +245,35 @@ Morphology used threshold **0.7**. Of the 3,000 galaxies, **1,977** were labeled
 
 **Next steps.** Use larger labeled samples, test nonlinear probes, try class balancing or weighting for morphology, probe additional galaxy properties, and compare against another astronomy representation or model.
 
+## Assignment 6 — Split Stability and Stellar-Mass Ridge Probe
+
+Assignment 6 tests whether the Assignment 5 conclusions hold across five random train/test splits and whether regularization helps the 209 labeled stellar-mass examples. `scripts/validate_assignment6.py` uses the **same saved 3,000 frozen AstroPT embeddings** for seeds **42, 123, 456, 789, and 2026**. It does not load AstroPT, download images, or run GPU inference.
+
+For each seed, redshift and stellar mass use the Assignment 5 finite, positive target filter, independent 75/25 splits, training-only standardization, ordinary least squares, and a training-mean baseline. Morphology reuses the Assignment 5 confidence threshold from `outputs/multitask_results.json` (0.7 in job `7180725`), excludes the same ambiguous rows, and uses a stratified 75/25 split with the same scaled logistic probe and majority baseline. The script reports each seed's metrics and their **mean ± sample standard deviation** across the five splits; these are repeated partitions of one fixed 3,000-galaxy sample, not independent datasets.
+
+The stellar-mass comparison fits OLS and Ridge on **identical outer train/test rows** for every seed. Ridge selects `alpha` from `0.01, 0.1, 1, 10, 100, 1000` by five-fold shuffled cross-validation using only the outer training rows and negative MSE. `StandardScaler` sits inside the Ridge pipeline, so each inner fold fits its scaler only on that fold's training rows. The held-out outer test rows are used once, after alpha selection. The JSON records chosen alphas, inner-CV MSE, held-out metrics, and how many splits have lower Ridge MSE than OLS.
+
+### Reproduce on Georgia Tech ICE
+
+The A5 archive `outputs/multitask_embeddings.npz` is intentionally ignored by Git and is **not included in a fresh clone**. In the same ICE workspace where A5 ran, it should already exist. Otherwise, copy that exact file from the original A5 ICE run into the recipe's `outputs/` directory before submitting. The A6 script checks its shape, target counts, and morphology counts against `outputs/multitask_results.json` and records its SHA-256 hash; the A5 JSON did not record a hash, so the original ICE file is the authoritative cache.
+
+From the repository root, with the validated `env/` already installed:
+
+```bash
+cd registry/models/astropt/Bora-ak-reproducible-inference
+# If needed, set A5_EMBEDDINGS_NPZ to the original ICE archive, then copy it:
+# cp "$A5_EMBEDDINGS_NPZ" outputs/multitask_embeddings.npz
+test -f outputs/multitask_embeddings.npz
+conda deactivate  # only if a Conda environment such as (base) is active
+JOB_ID=$(sbatch --parsable slurm/astropt_assignment6.slurm)
+echo "Submitted job: $JOB_ID"
+squeue -j "$JOB_ID"
+```
+
+The A6 job uses the existing locked environment on an ICE CPU node; no H100 is needed because it reads embeddings from disk. Submit from the recipe directory so `SLURM_SUBMIT_DIR` and the relative `logs/` paths resolve correctly. After completion, inspect `sacct -j "$JOB_ID" --format=JobID,State,ExitCode,Elapsed,MaxRSS` and `logs/astropt_a6_${JOB_ID}.out` / `.err`. To use an archive at another path, set `EMBEDDINGS_FILE=/absolute/path/to/multitask_embeddings.npz` when submitting.
+
+Expected new files are `outputs/a6_results.json`, `outputs/a6_stellar_mass_mse_by_seed.png`, `outputs/a6_split_stability.png`, and `logs/astropt_a6_<jobid>.out` / `.err`. The JSON contains per-seed metrics, mean and standard deviation, Ridge tuning details, source provenance, and runtime. These Assignment 6 results have **not yet been produced**; no improvement is assumed in advance.
+
 ## Troubleshooting
 
 - `CUBLAS_STATUS_ARCH_MISMATCH` or a compute-capability warning: verify `nvidia-smi` reports an H100 and that the job used `--gres=gpu:h100:1`. Do not treat a successful checkpoint load as a successful inference; the V100 failure occurred on the first GPU linear operation.

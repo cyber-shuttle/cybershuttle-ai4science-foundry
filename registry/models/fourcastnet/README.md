@@ -2,7 +2,7 @@
 
 Runs [FourCastNet](https://github.com/NVlabs/FourCastNet) ([Pathak et al. 2022](https://arxiv.org/abs/2202.11214)) on PACE ICE (`coc-gpu`): original NVlabs code and paper weights, 5-day forecasts from ERA5 in 2018 (the paper's test year), scored against ERA5. The model predicts 20 variables 6 hours ahead on a 0.25° grid. `z500` is geopotential at 500 hPa, `t850` temperature at 850 hPa.
 
-Model metadata: [`model.yaml`](model.yaml) · Recipe: [`recipes/fourcastnet-inference-era5.yaml`](../../../../recipes/fourcastnet-inference-era5.yaml) · Resource profile: [`resource-profiles/pace-ice/coc-gpu-a100.yaml`](../../../../resource-profiles/pace-ice/coc-gpu-a100.yaml) · Run evidence: [`evidence/`](evidence/)
+Model metadata: [`model.yaml`](model.yaml) · Recipe: [`recipes/fourcastnet-inference-era5.yaml`](../../../recipes/fourcastnet-inference-era5.yaml) · Resource profile: [`resource-profiles/pace-ice/coc-gpu-a100.yaml`](../../../resource-profiles/pace-ice/coc-gpu-a100.yaml) · Run evidence: [`evidence/`](evidence/)
 
 ## Setup
 

@@ -15,7 +15,7 @@ input:
 
 output:
   forecasts: HDF5 per init time in $WORK_DIR/runs/<jobid>/ (about 3.5 GB each, not committed)
-  validation: validation.txt, rmse_vs_lead.png, z500_map.png in registry/models/climate/fourcastnet/evidence/<jobid>/
+  validation: validation.txt, rmse_vs_lead.png, z500_map.png in registry/models/fourcastnet/evidence/<jobid>/
 
 environment:
   python: "3.11"

@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../schemas/model.schema.json
+# yaml-language-server: $schema=../../../schemas/model.schema.json
 
 id: fourcastnet
 name: FourCastNet
@@ -111,4 +111,4 @@ maintainers:
 notes: >
   NVlabs stats for t500 are 0.8x real values; the model was trained with
   them, so real t500 is used unchanged. Setup and results:
-  registry/models/climate/fourcastnet/README.md.
+  registry/models/fourcastnet/README.md.

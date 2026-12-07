@@ -3,7 +3,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=00:30:00
-#SBATCH --output=registry/models/climate/fourcastnet/evidence/%x-%j.out
+#SBATCH --output=registry/models/fourcastnet/evidence/%x-%j.out
 # Partition, account, QOS and GPU come from the SBATCH_* variables in the config.
 # Usage, from the repo root:  source scripts/fourcastnet_config.env && sbatch scripts/fourcastnet_forecast.sbatch [nsteps]
 set -eo pipefail

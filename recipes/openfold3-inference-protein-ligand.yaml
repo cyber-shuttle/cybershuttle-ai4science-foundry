@@ -149,7 +149,10 @@ steps:
       from the directory containing the msa_dir. A ready-made MSA archive
       for the MCL1 example, fetched 2026-12-07, is in the Zenodo record
       (msas_colabfold_2026-12-07.tar.gz; the 2026-08-13 benchmark run's own
-      MSAs were never archived and no longer exist).
+      MSAs were never archived and no longer exist). Verified on Expanse
+      (job 56309625): predict from the archive with the MSA server
+      unreachable from the compute node completed 5/5 predictions at
+      avg_plddt 73.6-74.7 (OpenBind-0), versus 55.7-63.0 MSA-free.
 
   - name: inference_ensemble
     description: Run the seeds x samples ensemble on one GPU (or N GPUs as independent workers)

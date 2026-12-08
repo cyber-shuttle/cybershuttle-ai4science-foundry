@@ -180,6 +180,34 @@ mini_benchmark_2026_12_06:
     reliable fold selector in this regime at n=5.
   analysis: analyze_miniset.py (in this repository and in zonca/openfold3-mcl1-expanse); per-prediction table miniset_metrics.csv in the companion repository; pre-registration with both amendments in analysis/miniset_preregistration.md there; all of these are also in the Zenodo v1.2 archive
 
+offline_msa_test_2026_12_07:
+  purpose: demonstrate the two-stage offline MSA path on a cluster without egress
+  job: 56309625
+  partition: gpu-debug
+  node: exp-7-59
+  msa_source: >
+    local archive msas_colabfold_2026-12-07.tar.gz (Zenodo v1.3), fetched
+    2026-12-07 from the ColabFold server with run_openfold align-msa-server
+  egress_check: api.colabfold.com unreachable from the compute node (HTTP 000, checked inside the job)
+  software:
+    openfold3_version: "0.5.1"
+    parameters: of3-ob-2025-06-30-174k.pt (OpenBind-0)
+  result:
+    completed_predictions: 5
+    failed_queries: 0
+    prediction_runtime_s: 185.0
+    total_walltime: "18 min 55 s (the delta versus the 8 min 40 s MSA-free run is CPU-side featurization of the 1324-sequence alignment)"
+    avg_plddt: "73.56-74.71"
+  finding: >
+    First OpenBind-0 + real-MSA measurement: the archived MSAs lift avg_plddt
+    from the MSA-free 55.7-63.0 into the 73.6-74.7 range, matching the August
+    server-MSA quality (75-77 with OpenFold3-preview2). The accuracy path of
+    the recipe therefore runs on clusters without outbound access to the MSA
+    server. Same node, env and runner config as reproduction_2026_12_05, so
+    the values are directly comparable. Run script and Slurm logs in
+    zonca/openfold3-mcl1-expanse (scripts/run_msa_offline.slurm,
+    analysis/joblogs/msa_offline_56309625.out/.err).
+
 cost_and_energy:
   ensemble_gpu_hours: 0.40
   smoke_reproduction_gpu_hours: 0.14

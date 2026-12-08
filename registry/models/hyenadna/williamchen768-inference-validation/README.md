@@ -28,7 +28,7 @@ Do this once, on a login node.
 
 3. Build the environment:
 
-        cd registry/models/biology/hyenadna-small-32k
+        cd registry/models/hyenadna/williamchen768-inference-validation
         bash setup_env.sh
 
 **What `setup_env.sh` does**
@@ -42,7 +42,7 @@ To put the env somewhere else, set `SCRATCH_DIR` and `ENV_PREFIX` when you run `
 
 ## Run
 
-Run these from the `registry/models/biology/hyenadna-small-32k` folder.
+Run these from the `registry/models/hyenadna/williamchen768-inference-validation` folder.
 
 1. Set your Slurm account and a GPU partition you can use. To find them, run:
 

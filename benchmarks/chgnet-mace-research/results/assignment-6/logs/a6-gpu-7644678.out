@@ -1,0 +1,68 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-08-2026 15:08:15
+Job ID:    7644678
+User ID:   sdandibhotla3
+Account:   coc
+Job name:  a6-potentials
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+/home/hice1/sdandibhotla3/scratch/chgnet-mace-assignment5-20261127/weights/2023-12-03-mace-128-L1_epoch-199.model: OK
+/home/hice1/sdandibhotla3/scratch/conda-envs/chgnet-repro/lib/python3.11/site-packages/chgnet/pretrained/0.3.0/chgnet_0.3.0_e29f68s314m37.pth.tar: OK
+Environment snapshot: results/assignment-6/core-7644678/chgnet
+Environment snapshot: results/assignment-6/core-7644678/mace
+inputs/mptrj_subset.json: OK
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cuda
+chgnet/bond-sweep 16/16 successful
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Default dtype float32 does not match model dtype float64, converting models to float32.
+mace/bond-sweep 16/16 successful
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Default dtype float32 does not match model dtype float64, converting models to float32.
+mace/benchmark 24/24 successful
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cuda
+chgnet/benchmark 24/24 successful
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cuda
+chgnet/benchmark 24/24 successful
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Default dtype float32 does not match model dtype float64, converting models to float32.
+mace/benchmark 24/24 successful
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Default dtype float32 does not match model dtype float64, converting models to float32.
+mace/benchmark 24/24 successful
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cuda
+chgnet/benchmark 24/24 successful
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cuda
+chgnet/benchmark 24/24 successful
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Default dtype float32 does not match model dtype float64, converting models to float32.
+mace/benchmark 24/24 successful
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Default dtype float32 does not match model dtype float64, converting models to float32.
+mace/benchmark 24/24 successful
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cuda
+chgnet/benchmark 24/24 successful
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cuda
+chgnet/benchmark 24/24 successful
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Default dtype float32 does not match model dtype float64, converting models to float32.
+mace/benchmark 24/24 successful
+---------------------------------------
+Begin Slurm Epilog: Dec-08-2026 15:14:22
+Job ID:        7644678
+User ID:       sdandibhotla3
+Account:       coc
+Job name:      a6-potentials
+Resources:     cpu=4,gres/gpu:rtx_6000=1,mem=16G,node=1
+Rsrc Used:     cput=00:24:28,vmem=0,walltime=00:06:07,mem=220320K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-5-0
+---------------------------------------

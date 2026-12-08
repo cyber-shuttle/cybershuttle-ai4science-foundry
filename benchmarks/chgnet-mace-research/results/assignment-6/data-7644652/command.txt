@@ -1,0 +1,1 @@
+/home/hice1/sdandibhotla3/scratch/conda-envs/chgnet-repro/bin/python scripts/make_subset.py --input /home/hice1/sdandibhotla3/scratch/chgnet-mptrj/mptrj_source --output results/assignment-6/data-7644652/mptrj-200.json --count 200 --seed 42 --min-atoms 2 --max-atoms 64 

@@ -9,7 +9,8 @@ a random silicon displacement experiment. Assignment 6 controls a single
 periodic bond length, tests whether force disagreement tracks DFT force error,
 and repeats the original timing workload in both model orders.
 
-The original Foundry contribution is [PR #50](https://github.com/cyber-shuttle/cybershuttle-ai4science-foundry/pull/50).
+The Foundry contributions are [original inference PR #50](https://github.com/cyber-shuttle/cybershuttle-ai4science-foundry/pull/50)
+and [research PR #65](https://github.com/cyber-shuttle/cybershuttle-ai4science-foundry/pull/65).
 Assignment 5 measurements and method are in [EXPERIMENT_REPORT.md](EXPERIMENT_REPORT.md).
 Assignment 6 results and interpretation are in [ASSIGNMENT6_SUMMARY.md](ASSIGNMENT6_SUMMARY.md).
 
@@ -24,6 +25,16 @@ Assignment 6 results and interpretation are in [ASSIGNMENT6_SUMMARY.md](ASSIGNME
 | `tests/` | Sampler, units, adapter, geometry, correlation and timing tests |
 | `results/assignment-5/` | Preserved Assignment 5 execution and outputs |
 | `results/assignment-6/` | Assignment 6 job directories, commands, checksums, Slurm evidence, predictions and analysis |
+
+The completed ICE allocation IDs were 7644652 (archive sampling), 7644678
+(silicon and timing), 7644679 (expanded inference), and 7644711 (tests and
+analysis). See the [Slurm accounting](results/assignment-6/slurm_accounting.txt),
+[stdout and stderr](results/assignment-6/logs/), and
+[analysis output](results/assignment-6/analysis-7644711/).
+The public PR includes prediction records, derived force comparisons, and
+the recorded input checksums. The handoff contains the expanded labeled
+subset and its serialized model input. You can regenerate the sampled
+records using the archive and commands below.
 
 ## Models and measurement conventions
 
@@ -91,19 +102,19 @@ run.
 ARCHIVE=/absolute/shared/scratch/mptrj_source
 "$CHGNET_PYTHON" scripts/download_mptrj.py --output "$ARCHIVE"
 
-# The standalone Assignment 2–4 contribution stores the exact original subset.
-# Alternatively, regenerate it from the same archive with the command below.
+# The standalone Assignment 2–4 repository stores the exact original subset.
 BASELINE=https://raw.githubusercontent.com/SreeDan/chgnet-ice-repro/3d4f1e1826cbb07277418da84742e1abdb1f6d1b
 curl -fL "$BASELINE/inputs/mptrj_subset.json" -o inputs/mptrj_subset.json
 sha256sum -c inputs/mptrj_subset.sha256
-# "$CHGNET_PYTHON" scripts/make_subset.py --input "$ARCHIVE" \
-#   --count 24 --seed 42 --min-atoms 2 --max-atoms 64 --output inputs/mptrj_subset.json
 ```
 
 The sampler takes the lexicographically first eligible frame per material
 with 2–64 atoms, ranks materials by SHA-256 of `42:<material_id>`, and
 retains the 200 lowest ranks. The preparation job verifies the archive hash
 and confirms the original 24 frame records are the first 24 expanded records.
+The original subset file hash also binds it to the historical timings. Running
+the sampler again retains the same records, while local download timestamps
+and paths in the embedded manifest can change a newly serialized file's hash.
 
 ```bash
 MACE_PYTHON="$MACE_ENV/bin/python"
@@ -143,6 +154,12 @@ P90 across 24 frames. Initialization includes backend import and checkpoint
 loading after CUDA context initialization. Peak allocated memory includes live
 weights and excludes the CUDA context, non-PyTorch allocations and the
 initialization peak.
+
+For an Assignment 5 replay, download the historical smoke geometry to
+`results/slurm-6150476/smoke_predictions.json` from the same pinned standalone
+repository used for the original subset. The `jobs/unified_gpu.sbatch`
+script accepts the two Python executables and MACE checkpoint used above.
+Its outputs can be evaluated with `scripts/unified_evaluate.py --run <run-directory>`.
 
 ## Continue the research
 

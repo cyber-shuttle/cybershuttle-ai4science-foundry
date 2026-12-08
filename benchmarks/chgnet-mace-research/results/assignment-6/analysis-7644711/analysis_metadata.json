@@ -1,0 +1,42 @@
+{
+  "command": [
+    "scripts/assignment6_analyze.py",
+    "--core",
+    "results/assignment-6/core-7644678",
+    "--expanded",
+    "results/assignment-6/expanded-7644679",
+    "--subset",
+    "results/assignment-6/data-7644652/mptrj-200.json",
+    "--original-subset",
+    "inputs/mptrj_subset.json",
+    "--assignment5",
+    "results/assignment-5/unified-7389684",
+    "--output",
+    "results/assignment-6/analysis-7644711"
+  ],
+  "python": "3.11.17",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "bootstrap": {
+    "seed": 42,
+    "resamples": 2000,
+    "unit": "paired material rows"
+  },
+  "input_artifacts": {
+    "results/assignment-6/data-7644652/mptrj-200.json": "0f8eba968d1e43c1c35fe9541152a0cc282916fb5b848bc6d151fed87e6a1777",
+    "inputs/mptrj_subset.json": "074b888bee51ee86e1a588ce4a87da43bbd0c91e77653858952abaf9f5769a87",
+    "results/assignment-6/core-7644678/artifact_checksums.sha256": "2806ffbf437f2bca1d826cbecebb3fbb8f986bff0febfc2e7fe4682dfd39b3b0",
+    "results/assignment-6/expanded-7644679/artifact_checksums.sha256": "069b09451159a0b8d3afaa576c4b5a9ec4d342d9b940e9f178d6dfb0e7f6667a"
+  },
+  "analysis_source_sha256": "f6d3032c3f4e5f2590b236b87fe23b31e2c1ac3c428e3e3522542d341c6fe880",
+  "cases": {
+    "expanded-200": 200,
+    "nested-24": 24,
+    "historical-a5-24": 24
+  },
+  "silicon_cases": 16,
+  "new_paired_gpu_trials": 6
+}

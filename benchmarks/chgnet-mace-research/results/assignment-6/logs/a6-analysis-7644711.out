@@ -1,0 +1,67 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-08-2026 15:15:53
+Job ID:    7644711
+User ID:   sdandibhotla3
+Account:   coc
+Job name:  a6-analysis
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+results/assignment-6/data-7644652/mptrj-200.json: OK
+results/assignment-6/core-7644678/chgnet/bond_sweep.json: OK
+results/assignment-6/core-7644678/chgnet/environment.json: OK
+results/assignment-6/core-7644678/chgnet/nvidia_smi.txt: OK
+results/assignment-6/core-7644678/chgnet/pip_freeze.txt: OK
+results/assignment-6/core-7644678/chgnet/slurm_job_info.txt: OK
+results/assignment-6/core-7644678/chgnet/trial-1.json: OK
+results/assignment-6/core-7644678/chgnet/trial-2.json: OK
+results/assignment-6/core-7644678/chgnet/trial-3.json: OK
+results/assignment-6/core-7644678/chgnet/trial-4.json: OK
+results/assignment-6/core-7644678/chgnet/trial-5.json: OK
+results/assignment-6/core-7644678/chgnet/trial-6.json: OK
+results/assignment-6/core-7644678/commands.txt: OK
+results/assignment-6/core-7644678/inputs/benchmark.json: OK
+results/assignment-6/core-7644678/inputs/bond_sweep.json: OK
+results/assignment-6/core-7644678/mace/bond_sweep.json: OK
+results/assignment-6/core-7644678/mace/environment.json: OK
+results/assignment-6/core-7644678/mace/nvidia_smi.txt: OK
+results/assignment-6/core-7644678/mace/pip_freeze.txt: OK
+results/assignment-6/core-7644678/mace/slurm_job_info.txt: OK
+results/assignment-6/core-7644678/mace/trial-1.json: OK
+results/assignment-6/core-7644678/mace/trial-2.json: OK
+results/assignment-6/core-7644678/mace/trial-3.json: OK
+results/assignment-6/core-7644678/mace/trial-4.json: OK
+results/assignment-6/core-7644678/mace/trial-5.json: OK
+results/assignment-6/core-7644678/mace/trial-6.json: OK
+results/assignment-6/core-7644678/source_checksums.sha256: OK
+results/assignment-6/core-7644678/trial_order.csv: OK
+results/assignment-6/expanded-7644679/chgnet/environment.json: OK
+results/assignment-6/expanded-7644679/chgnet/expanded.json: OK
+results/assignment-6/expanded-7644679/chgnet/nvidia_smi.txt: OK
+results/assignment-6/expanded-7644679/chgnet/pip_freeze.txt: OK
+results/assignment-6/expanded-7644679/chgnet/slurm_job_info.txt: OK
+results/assignment-6/expanded-7644679/commands.txt: OK
+results/assignment-6/expanded-7644679/inputs/expanded.json: OK
+results/assignment-6/expanded-7644679/mace/environment.json: OK
+results/assignment-6/expanded-7644679/mace/expanded.json: OK
+results/assignment-6/expanded-7644679/mace/nvidia_smi.txt: OK
+results/assignment-6/expanded-7644679/mace/pip_freeze.txt: OK
+results/assignment-6/expanded-7644679/mace/slurm_job_info.txt: OK
+results/assignment-6/expanded-7644679/source_checksums.sha256: OK
+inputs/mptrj_subset.json: OK
+Environment snapshot: results/assignment-6/analysis-7644711
+...................                                                      [100%]
+19 passed in 30.40s
+Analyzed 16 silicon cases, 200 MPtrj frames, and six paired GPU trials
+---------------------------------------
+Begin Slurm Epilog: Dec-08-2026 15:16:50
+Job ID:        7644711
+User ID:       sdandibhotla3
+Account:       coc
+Job name:      a6-analysis
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:01:54,vmem=0,walltime=00:00:57,mem=634244K,energy_used=0
+Partition:     coc-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-1-1
+---------------------------------------

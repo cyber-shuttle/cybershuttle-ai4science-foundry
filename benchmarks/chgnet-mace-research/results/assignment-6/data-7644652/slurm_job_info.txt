@@ -1,0 +1,30 @@
+JobId=7644652 JobName=a6-mptrj
+   UserId=sdandibhotla3(3299879) GroupId=gtperson(2626) MCS_label=N/A
+   Priority=583339 Nice=0 Account=coc QOS=coc-ice
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:19 TimeLimit=01:00:00 TimeMin=N/A
+   SubmitTime=2026-12-08T15:02:15 EligibleTime=2026-12-08T15:02:15
+   AccrueTime=2026-12-08T15:02:16
+   StartTime=2026-12-08T15:02:38 EndTime=2026-12-08T16:02:39 Deadline=N/A
+   PreemptEligibleTime=2026-12-08T15:32:38 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-08T15:02:38 Scheduler=Backfill
+   Partition=coc-cpu AllocNode:Sid=login-ice-gnr-1.pace.gatech.edu:2971641
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=atl1-1-01-005-1-1
+   BatchHost=atl1-1-01-005-1-1
+   NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=2 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=2,mem=8G,node=1,billing=2
+   AllocTRES=cpu=2,mem=8G,node=1,billing=2
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=2 MinMemoryNode=8G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=NO Exclusive=NO Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/storage/ice1/7/9/sdandibhotla3/chgnet-mace-assignment6-20261208/jobs/assignment6_data.sbatch
+   SubmitLine=sbatch --parsable -p coc-cpu --qos=coc-ice jobs/assignment6_data.sbatch /home/hice1/sdandibhotla3/scratch/conda-envs/chgnet-repro/bin/python /home/hice1/sdandibhotla3/scratch/chgnet-mptrj/mptrj_source
+   WorkDir=/storage/ice1/7/9/sdandibhotla3/chgnet-mace-assignment6-20261208
+   StdErr=/storage/ice1/7/9/sdandibhotla3/chgnet-mace-assignment6-20261208/logs/a6-data-7644652.err
+   StdIn=/dev/null
+   StdOut=/storage/ice1/7/9/sdandibhotla3/chgnet-mace-assignment6-20261208/logs/a6-data-7644652.out
+   TresPerTask=cpu=2
+

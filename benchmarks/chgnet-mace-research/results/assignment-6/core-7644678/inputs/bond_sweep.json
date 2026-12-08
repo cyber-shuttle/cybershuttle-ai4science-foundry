@@ -1,0 +1,3296 @@
+{
+  "site_indices": [
+    0,
+    1
+  ],
+  "second_site_image": [
+    0,
+    0,
+    0
+  ],
+  "movement": "symmetric about the original minimum-image bond midpoint",
+  "geometry_tolerance_angstrom": 1e-08,
+  "records": [
+    {
+      "id": "si-00",
+      "target_angstrom": 2.351258971274751,
+      "pair_distance_angstrom": 2.351258971274751,
+      "min_distance_angstrom": 2.3512589712747496,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.0,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              0.0,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.25,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              1.3575,
+              1.3575
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-01",
+      "target_angstrom": 2.3011750398564343,
+      "pair_distance_angstrom": 2.3011750398564343,
+      "min_distance_angstrom": 2.3011750398564343,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.497337387542685,
+              0.002662612457314901,
+              0.497337387542685
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.7005420143567798,
+              0.014457985643219913,
+              2.7005420143567798
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25266261245731486,
+              0.24733738754268508,
+              0.25266261245731486
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3719579856432196,
+              1.3430420143567798,
+              1.3719579856432196
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-02",
+      "target_angstrom": 2.2510911084381173,
+      "pair_distance_angstrom": 2.251091108438117,
+      "min_distance_angstrom": 2.251091108438117,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.49467477508537017,
+              0.005325224914629827,
+              0.49467477508537017
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.6860840287135597,
+              0.028915971286439957,
+              2.6860840287135597
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25532522491462983,
+              0.24467477508537017,
+              0.25532522491462983
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.38641597128644,
+              1.32858402871356,
+              1.38641597128644
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-03",
+      "target_angstrom": 2.2010071770198008,
+      "pair_distance_angstrom": 2.201007177019801,
+      "min_distance_angstrom": 2.201007177019801,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.49201216262805525,
+              0.007987837371944728,
+              0.49201216262805525
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.67162604307034,
+              0.04337395692965987,
+              2.67162604307034
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.2579878373719447,
+              0.24201216262805528,
+              0.2579878373719447
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.4008739569296595,
+              1.31412604307034,
+              1.4008739569296595
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-04",
+      "target_angstrom": 2.150923245601484,
+      "pair_distance_angstrom": 2.150923245601484,
+      "min_distance_angstrom": 2.1509232456014837,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.48934955017074033,
+              0.010650449829259629,
+              0.48934955017074033
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.65716805742712,
+              0.05783194257287978,
+              2.65716805742712
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.2606504498292596,
+              0.23934955017074036,
+              0.2606504498292596
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.4153319425728796,
+              1.29966805742712,
+              1.4153319425728796
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-05",
+      "target_angstrom": 2.100839314183167,
+      "pair_distance_angstrom": 2.1008393141831667,
+      "min_distance_angstrom": 2.1008393141831667,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.48668693771342536,
+              0.013313062286574553,
+              0.48668693771342536
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.6427100717838994,
+              0.07228992821609982,
+              2.6427100717838994
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.26331306228657453,
+              0.23668693771342544,
+              0.26331306228657453
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.4297899282160995,
+              1.2852100717839001,
+              1.4297899282160995
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-06",
+      "target_angstrom": 2.0507553827648506,
+      "pair_distance_angstrom": 2.0507553827648506,
+      "min_distance_angstrom": 2.0507553827648506,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.48402432525611055,
+              0.015975674743889456,
+              0.48402432525611055
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.62825208614068,
+              0.08674791385931974,
+              2.62825208614068
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.26597567474388945,
+              0.23402432525611055,
+              0.26597567474388945
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.4442479138593196,
+              1.2707520861406802,
+              1.4442479138593196
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-07",
+      "target_angstrom": 2.000671451346534,
+      "pair_distance_angstrom": 2.000671451346534,
+      "min_distance_angstrom": 2.000671451346534,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.4813617127987956,
+              0.018638287201204355,
+              0.4813617127987956
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.61379410049746,
+              0.10120589950253964,
+              2.61379410049746
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.2686382872012043,
+              0.23136171279879564,
+              0.2686382872012043
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.4587058995025393,
+              1.2562941004974602,
+              1.4587058995025393
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-08",
+      "target_angstrom": 1.9505875199282172,
+      "pair_distance_angstrom": 1.9505875199282168,
+      "min_distance_angstrom": 1.9505875199282168,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.4786991003414807,
+              0.02130089965851927,
+              0.4786991003414807
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.59933611485424,
+              0.11566388514575962,
+              2.59933611485424
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.2713008996585193,
+              0.22869910034148072,
+              0.2713008996585193
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.4731638851457596,
+              1.2418361148542403,
+              1.4731638851457596
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-09",
+      "target_angstrom": 1.9005035885099004,
+      "pair_distance_angstrom": 1.9005035885099009,
+      "min_distance_angstrom": 1.9005035885099009,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.4760364878841658,
+              0.023963512115834182,
+              0.4760364878841658
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.5848781292110203,
+              0.1301218707889796,
+              2.5848781292110203
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.27396351211583414,
+              0.22603648788416583,
+              0.27396351211583414
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.4876218707889792,
+              1.2273781292110204,
+              1.4876218707889792
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-10",
+      "target_angstrom": 1.8504196570915838,
+      "pair_distance_angstrom": 1.8504196570915834,
+      "min_distance_angstrom": 1.8504196570915834,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.4733738754268509,
+              0.026626124573149085,
+              0.4733738754268509
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.5704201435678002,
+              0.14457985643219953,
+              2.5704201435678002
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.2766261245731491,
+              0.2233738754268509,
+              0.2766261245731491
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.5020798564321995,
+              1.2129201435678003,
+              1.5020798564321995
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-11",
+      "target_angstrom": 1.800335725673267,
+      "pair_distance_angstrom": 1.8003357256732666,
+      "min_distance_angstrom": 1.8003357256732666,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.4707112629695359,
+              0.029288737030463995,
+              0.4707112629695359
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.5559621579245797,
+              0.1590378420754195,
+              2.5559621579245797
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.279288737030464,
+              0.220711262969536,
+              0.279288737030464
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.5165378420754192,
+              1.1984621579245804,
+              1.5165378420754192
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-12",
+      "target_angstrom": 1.7502517942549503,
+      "pair_distance_angstrom": 1.7502517942549507,
+      "min_distance_angstrom": 1.7502517942549503,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.4680486505122211,
+              0.03195134948777891,
+              0.4680486505122211
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.5415041722813605,
+              0.17349582771863947,
+              2.5415041722813605
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.2819513494877789,
+              0.2180486505122211,
+              0.2819513494877789
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.5309958277186393,
+              1.1840041722813606,
+              1.5309958277186393
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-13",
+      "target_angstrom": 1.7001678628366337,
+      "pair_distance_angstrom": 1.7001678628366335,
+      "min_distance_angstrom": 1.700167862836633,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.46538603805490614,
+              0.034613961945093814,
+              0.46538603805490614
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.5270461866381404,
+              0.1879538133618594,
+              2.5270461866381404
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.2846139619450938,
+              0.21538603805490616,
+              0.2846139619450938
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.5454538133618594,
+              1.1695461866381405,
+              1.5454538133618594
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-14",
+      "target_angstrom": 1.6500839314183169,
+      "pair_distance_angstrom": 1.6500839314183169,
+      "min_distance_angstrom": 1.6500839314183169,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.4627234255975912,
+              0.037276574402408724,
+              0.4627234255975912
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.5125882009949203,
+              0.20241179900507936,
+              2.5125882009949203
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.2872765744024087,
+              0.21272342559759128,
+              0.2872765744024087
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.5599117990050793,
+              1.1550882009949206,
+              1.5599117990050793
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-15",
+      "target_angstrom": 1.6,
+      "pair_distance_angstrom": 1.6,
+      "min_distance_angstrom": 1.5999999999999999,
+      "structure": {
+        "@module": "pymatgen.core.structure",
+        "@class": "Structure",
+        "charge": 0,
+        "lattice": {
+          "matrix": [
+            [
+              5.43,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.43,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.43
+            ]
+          ],
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "a": 5.43,
+          "b": 5.43,
+          "c": 5.43,
+          "alpha": 90.0,
+          "beta": 90.0,
+          "gamma": 90.0,
+          "volume": 160.10300699999996
+        },
+        "properties": {},
+        "sites": [
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.46006081314027636,
+              0.039939186859723634,
+              0.46006081314027636
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.4981302153517007,
+              0.2168697846482993,
+              2.4981302153517007
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.28993918685972364,
+              0.21006081314027633,
+              0.28993918685972364
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.5743697846482994,
+              1.1406302153517005,
+              1.5743697846482994
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.25,
+              0.75,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              1.3575,
+              4.0725,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.25,
+              0.75
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              1.3575,
+              4.0725
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              0.0,
+              2.715,
+              2.715
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.5,
+              0.5,
+              0.0
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              2.715,
+              2.715,
+              0.0
+            ]
+          },
+          {
+            "species": [
+              {
+                "element": "Si",
+                "occu": 1
+              }
+            ],
+            "abc": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "properties": {},
+            "label": "Si",
+            "xyz": [
+              4.0725,
+              4.0725,
+              1.3575
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "source_sha256": "2ebd7f47677c111113a7307a1aad2c600347a590451ae66492115f417bf526c2"
+}

@@ -1,0 +1,27 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-08-2026 15:02:39
+Job ID:    7644652
+User ID:   sdandibhotla3
+Account:   coc
+Job name:  a6-mptrj
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+inputs/mptrj_subset.json: OK
+Environment snapshot: results/assignment-6/data-7644652
+Selected 200 structures from 145923 materials (131483 eligible) -> results/assignment-6/data-7644652/mptrj-200.json
+Subset SHA256: 0f8eba968d1e43c1c35fe9541152a0cc282916fb5b848bc6d151fed87e6a1777
+WARNING: This is not the published held-out test split.
+Verified archive hash and exact preservation of the first 24 records
+---------------------------------------
+Begin Slurm Epilog: Dec-08-2026 15:10:34
+Job ID:        7644652
+User ID:       sdandibhotla3
+Account:       coc
+Job name:      a6-mptrj
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:15:52,vmem=0,walltime=00:07:56,mem=537400K,energy_used=0
+Partition:     coc-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-1-1
+---------------------------------------

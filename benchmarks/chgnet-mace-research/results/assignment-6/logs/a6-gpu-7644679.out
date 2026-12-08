@@ -1,0 +1,32 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-08-2026 15:14:50
+Job ID:    7644679
+User ID:   sdandibhotla3
+Account:   coc
+Job name:  a6-potentials
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+/home/hice1/sdandibhotla3/scratch/chgnet-mace-assignment5-20261127/weights/2023-12-03-mace-128-L1_epoch-199.model: OK
+/home/hice1/sdandibhotla3/scratch/conda-envs/chgnet-repro/lib/python3.11/site-packages/chgnet/pretrained/0.3.0/chgnet_0.3.0_e29f68s314m37.pth.tar: OK
+Environment snapshot: results/assignment-6/expanded-7644679/chgnet
+Environment snapshot: results/assignment-6/expanded-7644679/mace
+results/assignment-6/data-7644652/mptrj-200.json: OK
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cuda
+chgnet/disagreement 200/200 successful
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Default dtype float32 does not match model dtype float64, converting models to float32.
+mace/disagreement 200/200 successful
+---------------------------------------
+Begin Slurm Epilog: Dec-08-2026 15:15:31
+Job ID:        7644679
+User ID:       sdandibhotla3
+Account:       coc
+Job name:      a6-potentials
+Resources:     cpu=4,gres/gpu:rtx_6000=1,mem=16G,node=1
+Rsrc Used:     cput=00:02:48,vmem=0,walltime=00:00:42,mem=70400K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-5-0
+---------------------------------------

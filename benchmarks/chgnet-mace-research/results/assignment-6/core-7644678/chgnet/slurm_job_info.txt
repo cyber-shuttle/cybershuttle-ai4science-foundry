@@ -1,0 +1,31 @@
+JobId=7644678 JobName=a6-potentials
+   UserId=sdandibhotla3(3299879) GroupId=gtperson(2626) MCS_label=N/A
+   Priority=583333 Nice=0 Account=coc QOS=coc-ice
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:03 TimeLimit=00:30:00 TimeMin=N/A
+   SubmitTime=2026-12-08T15:03:48 EligibleTime=2026-12-08T15:03:48
+   AccrueTime=2026-12-08T15:03:49
+   StartTime=2026-12-08T15:08:14 EndTime=2026-12-08T15:38:14 Deadline=N/A
+   PreemptEligibleTime=2026-12-08T15:38:14 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-08T15:08:14 Scheduler=Backfill
+   Partition=coc-gpu AllocNode:Sid=login-ice-gnr-1.pace.gatech.edu:2981128
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=atl1-1-01-005-5-0
+   BatchHost=atl1-1-01-005-5-0
+   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=4,mem=16G,node=1,billing=4,gres/gpu=1,gres/gpu:rtx_6000=1
+   AllocTRES=cpu=4,mem=16G,node=1,billing=4,gres/gpu=1,gres/gpu:rtx_6000=1
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=4 MinMemoryNode=16G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=NO Exclusive=NO Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/storage/ice1/7/9/sdandibhotla3/chgnet-mace-assignment6-20261208/jobs/assignment6_gpu.sbatch
+   SubmitLine=sbatch --parsable -p coc-gpu --qos=coc-ice --gres=gpu:rtx_6000:1 jobs/assignment6_gpu.sbatch core /home/hice1/sdandibhotla3/scratch/conda-envs/chgnet-repro/bin/python /home/hice1/sdandibhotla3/scratch/chgnet-mace-assignment5-20261127/mace-env/bin/python /home/hice1/sdandibhotla3/scratch/chgnet-mace-assignment5-20261127/weights/2023-12-03-mace-128-L1_epoch-199.model
+   WorkDir=/storage/ice1/7/9/sdandibhotla3/chgnet-mace-assignment6-20261208
+   StdErr=/storage/ice1/7/9/sdandibhotla3/chgnet-mace-assignment6-20261208/logs/a6-gpu-7644678.err
+   StdIn=/dev/null
+   StdOut=/storage/ice1/7/9/sdandibhotla3/chgnet-mace-assignment6-20261208/logs/a6-gpu-7644678.out
+   TresPerNode=gres/gpu:rtx_6000:1
+   TresPerTask=cpu=4
+

@@ -120,3 +120,68 @@ validation accuracy. These results are specific to the chosen
 GUE task and training configuration.
 
 Future work could investigate additional learning rates, random seeds, training epochs, and GPU efficiency. Since five-step smoke tests succeeded on both NVIDIA V100 and A100 GPUs, a future experiment could compare their training speed and resource utilization over longer runs.
+
+
+
+
+## Baseline Comparison
+
+### Research Objective
+
+Investigate whether fine-tuned DNABERT-2 outperforms a simpler DNA classifier and how training-data availability affects baseline performance.
+
+### Implementation
+
+Implemented a 4-mer logistic regression baseline (`baseline_kmer.py`) using the GUE `prom_300_all` dataset.
+
+- DNA sequences represented using 256 possible character-level 4-mer count features.
+- Logistic regression classifier trained with scikit-learn.
+- Evaluated training subsets of 10%, 25%, and 100%.
+- Used random seed 42 and the same validation and test splits as DNABERT-2.
+- Measured accuracy, macro F1, MCC, precision, and recall.
+
+### Experimental Results
+
+| Training Data | Samples | Validation Accuracy | MCC |
+|---|---:|---:|---:|
+| 10% | 4,735 | 85.63% | 0.7125 |
+| 25% | 11,839 | 86.71% | 0.7341 |
+| 100% | 47,356 | 87.30% | 0.7460 |
+
+**Held-out test comparison:**
+
+| Model | Test Accuracy | F1 | MCC |
+|---|---:|---:|---:|
+| Fine-tuned DNABERT-2 | 91.28% | 0.9128 | 0.8260 |
+| 4-mer logistic regression | 86.30% | 0.8630 | 0.7260 |
+
+DNABERT-2 achieved 4.98 percentage points higher test accuracy than the baseline.
+
+### Reproduction
+
+From the `finetuning` directory, with the GUE dataset downloaded and Python dependencies installed:
+
+```bash
+sbatch baseline_kmer.sbatch
+```
+
+The job uses the `coc-cpu` partition, two CPU cores, and 8 GB of memory. Adjust the Slurm account, partition, and QoS for other environments.
+
+The baseline requires Python, pandas, and scikit-learn. It reads `GUE/prom/prom_300_all/{train,dev,test}.csv`.
+
+### Execution Evidence
+
+- `baseline_kmer.py` – Baseline implementation
+- `baseline_kmer.sbatch` – CPU execution configuration
+- `evidence/baseline_results.json` – Data-fraction experiments and test metrics
+- `evidence/model_comparison.json` – DNABERT-2 versus baseline
+- `logs/baseline-7646465.out` – Successful execution log
+- `logs/baseline-7646465.err` – Error log (empty)
+
+Slurm job `7646465` completed successfully with exit code `0:0`.
+
+### Limitations & Future Work
+
+The comparison uses one dataset, one random seed, and one baseline architecture. Although DNABERT-2 outperformed the baseline, the difference cannot be attributed solely to pretraining because the models also differ in architecture and optimization.
+
+The smaller training subsets were tested only with the baseline, not DNABERT-2. Future work could compare both models under identical data constraints, investigate HyenaDNA, and evaluate additional genomic classification tasks.

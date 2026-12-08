@@ -1,0 +1,5 @@
+Run 'mamba init' to be able to run mamba activate/deactivate
+and start a new shell session. Or use conda to activate/deactivate.
+
+Loading weights:   0%|          | 0/108 [00:00<?, ?it/s]Loading weights:   4%|▎         | 4/108 [00:00<00:02, 38.89it/s]Loading weights:  15%|█▍        | 16/108 [00:00<00:01, 85.86it/s]Loading weights:  25%|██▌       | 27/108 [00:00<00:00, 93.64it/s]Loading weights:  38%|███▊      | 41/108 [00:00<00:00, 92.42it/s]Loading weights: 100%|██████████| 108/108 [00:00<00:00, 219.14it/s]
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!

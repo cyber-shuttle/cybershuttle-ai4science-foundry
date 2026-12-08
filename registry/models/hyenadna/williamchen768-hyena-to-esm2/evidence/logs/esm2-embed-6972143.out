@@ -1,0 +1,60 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-11-2026 21:30:46
+Job ID:    6972143
+User ID:   wchen768
+Account:   coc
+Job name:  esm2-embed
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+Job ID:  6972143
+Node:    atl1-1-01-005-7-0.pace.gatech.edu
+Started: Wed Nov 11 09:30:51 PM EST 2026
+Wed Nov 11 21:30:51 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Quadro RTX 6000                On  |   00000000:D8:00.0 Off |                    0 |
+| N/A   27C    P8             13W /  250W |       0MiB /  23040MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+torch: 2.5.1+cu121
+transformers: 5.17.0
+Device: cuda Quadro RTX 6000
+Model: facebook/esm2_t6_8M_UR50D
+Model revision (commit SHA): c731040fcd8d73dceaa04b0a8e6329b345b0f5df
+Read 500 proteins from data/genes_protein.fasta
+embedded 500 proteins in 9.4s
+lm_head check: max diff over all proteins = 0.0
+d_model = 320
+Cosine similarity between mean embeddings: min 0.0584, mean 0.8336, max 1.000000
+Smallest distance between two different proteins: 0.003906
+PASS  lm_head reproduces logits from last_hidden_state
+PASS  repeat run gives the same embedding
+PASS  different proteins give different embeddings
+Saved outputs/run_6972143/esm2_embeddings.pt and outputs/run_6972143/esm2_embeddings_meta.json
+Finished: Wed Nov 11 09:31:17 PM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Nov-11-2026 21:31:17
+Job ID:        6972143
+User ID:       wchen768
+Account:       coc
+Job name:      esm2-embed
+Resources:     cpu=4,gres/gpu:rtx_6000=1,mem=32G,node=1
+Rsrc Used:     cput=00:02:04,vmem=0,walltime=00:00:31,mem=1445092K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-7-0
+---------------------------------------

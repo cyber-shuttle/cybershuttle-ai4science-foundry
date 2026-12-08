@@ -1,0 +1,21 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-18-2026 19:24:49
+Job ID:    7164016
+User ID:   wchen768
+Account:   coc
+Job name:  fit-2000
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+---------------------------------------
+Begin Slurm Epilog: Nov-18-2026 19:54:55
+Job ID:        7164016
+User ID:       wchen768
+Account:       coc
+Job name:      fit-2000
+Resources:     cpu=4,gres/gpu:v100=1,mem=32G,node=1
+Rsrc Used:     cput=02:00:16,vmem=0,walltime=00:30:04,mem=528572K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-010-31-0
+---------------------------------------

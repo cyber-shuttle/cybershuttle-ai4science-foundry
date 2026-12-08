@@ -1,0 +1,24 @@
+{
+  "model": "facebook/esm2_t30_150M_UR50D",
+  "revision_requested": null,
+  "revision_resolved": "a695f6045e2e32885fa60af20c13cb35398ce30c",
+  "fasta": "/storage/ice1/4/4/wchen768/hyena-exp/experiments/hyena-to-esm2/data2000/genes_protein.fasta",
+  "n_sequences": 2000,
+  "d_model": 640,
+  "lm_head_maxdiff_max": 0.0,
+  "repeat_maxdiff": 0.0,
+  "per_residue_saved": false,
+  "per_residue_dtype": "float16",
+  "mean_offdiag_cosine": 0.8876360654830933,
+  "max_offdiag_cosine": 1.0000003576278687,
+  "min_pairwise_distance": 0.0033829116728156805,
+  "checks": {
+    "lm_head reproduces logits from last_hidden_state": true,
+    "repeat run gives the same embedding": true,
+    "different proteins give different embeddings": true
+  },
+  "seconds": 62.256035566329956,
+  "torch": "2.5.1+cu121",
+  "transformers": "5.17.0",
+  "gpu": "NVIDIA H100 80GB HBM3"
+}

@@ -1,0 +1,559 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-10-2026 18:50:11
+Job ID:    6943155
+User ID:   wchen768
+Account:   coc
+Job name:  hyena-embed
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+Job ID:  6943155
+Node:    atl1-1-02-010-31-0.pace.gatech.edu
+Started: Tue Nov 10 06:50:18 PM EST 2026
+Tue Nov 10 18:50:18 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla V100-PCIE-16GB           On  |   00000000:3B:00.0 Off |                    0 |
+| N/A   46C    P0             32W /  250W |       0MiB /  16384MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+torch: 2.5.1+cu121
+transformers: 5.17.0
+Device: cuda Tesla V100-PCIE-16GB
+Model: LongSafari/hyenadna-small-32k-seqlen-hf
+Model revision (commit SHA): 8fe770c78eb13fe33bf81501612faeddf4d6f331
+Read 500 sequences from data/genes_cds.fasta
+ENSG00000129680.16|ENST00000316077.14|MAP7D3: 2628 bases -> per-base (2628, 256), lm_head check maxdiff=0.0
+ENSG00000105929.16|ENST00000310018.7|ATP6V0A4: 2520 bases -> per-base (2520, 256), lm_head check maxdiff=0.0
+ENSG00000214819.2|ENST00000399044.1|CDRT15L2: 843 bases -> per-base (843, 256), lm_head check maxdiff=0.0
+ENSG00000134597.17|ENST00000305536.11|RBMX2: 966 bases -> per-base (966, 256), lm_head check maxdiff=0.0
+ENSG00000121446.20|ENST00000443996.6|RGSL1: 2952 bases -> per-base (2952, 256), lm_head check maxdiff=0.0
+ENSG00000088179.9|ENST00000263708.7|PTPN4: 2778 bases -> per-base (2778, 256), lm_head check maxdiff=0.0
+ENSG00000175336.10|ENST00000398189.4|APOF: 978 bases -> per-base (978, 256), lm_head check maxdiff=0.0
+ENSG00000157654.19|ENST00000434623.6|PALM2AKAP2: 2883 bases -> per-base (2883, 256), lm_head check maxdiff=0.0
+ENSG00000111404.7|ENST00000229002.6|RERGL: 615 bases -> per-base (615, 256), lm_head check maxdiff=0.0
+ENSG00000148606.15|ENST00000698734.1|POLR3A: 2631 bases -> per-base (2631, 256), lm_head check maxdiff=0.0
+ENSG00000203877.9|ENST00000369689.6|RIPPLY2: 384 bases -> per-base (384, 256), lm_head check maxdiff=0.0
+ENSG00000166510.14|ENST00000591504.6|CCDC68: 1005 bases -> per-base (1005, 256), lm_head check maxdiff=0.0
+ENSG00000250374.5|ENST00000503032.3|TRIM75: 1404 bases -> per-base (1404, 256), lm_head check maxdiff=0.0
+ENSG00000205439.10|ENST00000397907.1|KRTAP12-3: 288 bases -> per-base (288, 256), lm_head check maxdiff=0.0
+ENSG00000100292.18|ENST00000216117.9|HMOX1: 864 bases -> per-base (864, 256), lm_head check maxdiff=0.0
+ENSG00000181374.8|ENST00000225844.7|CCL13: 294 bases -> per-base (294, 256), lm_head check maxdiff=0.0
+ENSG00000272886.6|ENST00000610213.6|DCP1A: 1746 bases -> per-base (1746, 256), lm_head check maxdiff=0.0
+ENSG00000066651.20|ENST00000334379.11|TRMT11: 1389 bases -> per-base (1389, 256), lm_head check maxdiff=0.0
+ENSG00000288611.1|ENST00000674939.1|NPBWR1: 984 bases -> per-base (984, 256), lm_head check maxdiff=0.0
+ENSG00000185664.15|ENST00000449260.6|PMEL: 2004 bases -> per-base (2004, 256), lm_head check maxdiff=0.0
+ENSG00000116726.5|ENST00000357726.5|PRAMEF12: 1449 bases -> per-base (1449, 256), lm_head check maxdiff=0.0
+ENSG00000105467.9|ENST00000344846.7|SYNGR4: 702 bases -> per-base (702, 256), lm_head check maxdiff=0.0
+ENSG00000221968.9|ENST00000278829.7|FADS3: 1335 bases -> per-base (1335, 256), lm_head check maxdiff=0.0
+ENSG00000108641.20|ENST00000663089.1|B9D1: 612 bases -> per-base (612, 256), lm_head check maxdiff=0.0
+ENSG00000117154.12|ENST00000251296.4|IGSF21: 1401 bases -> per-base (1401, 256), lm_head check maxdiff=0.0
+ENSG00000203970.4|ENST00000371148.3|DEFB110: 201 bases -> per-base (201, 256), lm_head check maxdiff=0.0
+ENSG00000118292.9|ENST00000369102.5|C1orf54: 393 bases -> per-base (393, 256), lm_head check maxdiff=0.0
+ENSG00000072364.13|ENST00000378595.7|AFF4: 2700 bases -> per-base (2700, 256), lm_head check maxdiff=0.0
+ENSG00000166292.12|ENST00000424486.3|TMEM100: 402 bases -> per-base (402, 256), lm_head check maxdiff=0.0
+ENSG00000197416.5|ENST00000360464.6|FABP12: 420 bases -> per-base (420, 256), lm_head check maxdiff=0.0
+ENSG00000137707.14|ENST00000692032.1|BTG4: 687 bases -> per-base (687, 256), lm_head check maxdiff=0.0
+ENSG00000176393.11|ENST00000295640.9|RNPEP: 1950 bases -> per-base (1950, 256), lm_head check maxdiff=0.0
+ENSG00000147145.14|ENST00000614823.5|LPAR4: 1110 bases -> per-base (1110, 256), lm_head check maxdiff=0.0
+ENSG00000234829.4|ENST00000413767.2|IFNA17: 567 bases -> per-base (567, 256), lm_head check maxdiff=0.0
+ENSG00000037749.13|ENST00000522782.6|MFAP3: 1086 bases -> per-base (1086, 256), lm_head check maxdiff=0.0
+ENSG00000092529.26|ENST00000397163.8|CAPN3: 2463 bases -> per-base (2463, 256), lm_head check maxdiff=0.0
+ENSG00000164970.15|ENST00000651358.1|FAM219A: 555 bases -> per-base (555, 256), lm_head check maxdiff=0.0
+ENSG00000102007.11|ENST00000376327.6|PLP2: 456 bases -> per-base (456, 256), lm_head check maxdiff=0.0
+ENSG00000184205.14|ENST00000375442.8|TSPYL2: 2079 bases -> per-base (2079, 256), lm_head check maxdiff=0.0
+ENSG00000284917.1|ENST00000402825.7|EEF1AKMT4-ECE2: 2649 bases -> per-base (2649, 256), lm_head check maxdiff=0.0
+ENSG00000083812.13|ENST00000536459.6|ZNF324: 1659 bases -> per-base (1659, 256), lm_head check maxdiff=0.0
+ENSG00000149743.14|ENST00000394546.6|TRPT1: 765 bases -> per-base (765, 256), lm_head check maxdiff=0.0
+ENSG00000226288.3|ENST00000641896.1|OR52I2: 972 bases -> per-base (972, 256), lm_head check maxdiff=0.0
+ENSG00000182885.17|ENST00000333493.9|ADGRG3: 1647 bases -> per-base (1647, 256), lm_head check maxdiff=0.0
+ENSG00000074266.23|ENST00000351625.10|EED: 1398 bases -> per-base (1398, 256), lm_head check maxdiff=0.0
+ENSG00000155530.4|ENST00000285928.3|LRGUK: 2475 bases -> per-base (2475, 256), lm_head check maxdiff=0.0
+ENSG00000004779.10|ENST00000007516.8|NDUFAB1: 468 bases -> per-base (468, 256), lm_head check maxdiff=0.0
+ENSG00000122733.12|ENST00000242315.4|PHF24: 1200 bases -> per-base (1200, 256), lm_head check maxdiff=0.0
+ENSG00000257093.7|ENST00000536163.6|DENND11: 1365 bases -> per-base (1365, 256), lm_head check maxdiff=0.0
+ENSG00000132170.24|ENST00000287820.10|PPARG: 1515 bases -> per-base (1515, 256), lm_head check maxdiff=0.0
+ENSG00000072506.14|ENST00000168216.11|HSD17B10: 783 bases -> per-base (783, 256), lm_head check maxdiff=0.0
+ENSG00000143443.10|ENST00000368926.6|C1orf56: 1023 bases -> per-base (1023, 256), lm_head check maxdiff=0.0
+ENSG00000189182.10|ENST00000341809.8|KRT77: 1734 bases -> per-base (1734, 256), lm_head check maxdiff=0.0
+ENSG00000145879.11|ENST00000274565.5|SPINK7: 255 bases -> per-base (255, 256), lm_head check maxdiff=0.0
+ENSG00000105939.14|ENST00000242351.10|ZC3HAV1: 2706 bases -> per-base (2706, 256), lm_head check maxdiff=0.0
+ENSG00000107789.16|ENST00000371996.9|MINPP1: 1461 bases -> per-base (1461, 256), lm_head check maxdiff=0.0
+ENSG00000111445.14|ENST00000454402.7|RFC5: 1020 bases -> per-base (1020, 256), lm_head check maxdiff=0.0
+ENSG00000169239.14|ENST00000318636.8|CA5B: 951 bases -> per-base (951, 256), lm_head check maxdiff=0.0
+ENSG00000262481.5|ENST00000573331.5|TMEM256-PLSCR3: 204 bases -> per-base (204, 256), lm_head check maxdiff=0.0
+ENSG00000153944.12|ENST00000284073.7|MSI2: 984 bases -> per-base (984, 256), lm_head check maxdiff=0.0
+ENSG00000117016.10|ENST00000372684.8|RIMS3: 924 bases -> per-base (924, 256), lm_head check maxdiff=0.0
+ENSG00000141524.19|ENST00000590602.6|TMC6: 2415 bases -> per-base (2415, 256), lm_head check maxdiff=0.0
+ENSG00000229314.6|ENST00000259396.9|ORM1: 603 bases -> per-base (603, 256), lm_head check maxdiff=0.0
+ENSG00000263513.6|ENST00000584486.6|FAM72C: 447 bases -> per-base (447, 256), lm_head check maxdiff=0.0
+ENSG00000088367.23|ENST00000338074.7|EPB41L1: 2643 bases -> per-base (2643, 256), lm_head check maxdiff=0.0
+ENSG00000117245.13|ENST00000375044.5|KIF17: 2787 bases -> per-base (2787, 256), lm_head check maxdiff=0.0
+ENSG00000279782.3|ENST00000581138.4|PPIAL4F: 492 bases -> per-base (492, 256), lm_head check maxdiff=0.0
+ENSG00000173894.11|ENST00000310942.9|CBX2: 1596 bases -> per-base (1596, 256), lm_head check maxdiff=0.0
+ENSG00000162761.14|ENST00000342310.7|LMX1A: 1146 bases -> per-base (1146, 256), lm_head check maxdiff=0.0
+ENSG00000198954.9|ENST00000638119.2|KIFBP: 1938 bases -> per-base (1938, 256), lm_head check maxdiff=0.0
+ENSG00000124209.4|ENST00000244040.4|RAB22A: 582 bases -> per-base (582, 256), lm_head check maxdiff=0.0
+ENSG00000091583.11|ENST00000205948.11|APOH: 1035 bases -> per-base (1035, 256), lm_head check maxdiff=0.0
+ENSG00000142920.18|ENST00000373441.1|AZIN2: 1440 bases -> per-base (1440, 256), lm_head check maxdiff=0.0
+ENSG00000089009.16|ENST00000202773.14|RPL6: 864 bases -> per-base (864, 256), lm_head check maxdiff=0.0
+ENSG00000102595.22|ENST00000397618.7|UGGT2: 1116 bases -> per-base (1116, 256), lm_head check maxdiff=0.0
+ENSG00000187922.14|ENST00000497771.6|LCN10: 600 bases -> per-base (600, 256), lm_head check maxdiff=0.0
+ENSG00000134207.17|ENST00000369547.6|SYT6: 1584 bases -> per-base (1584, 256), lm_head check maxdiff=0.0
+ENSG00000111269.3|ENST00000228865.3|CREBL2: 360 bases -> per-base (360, 256), lm_head check maxdiff=0.0
+ENSG00000171596.7|ENST00000305141.5|NMUR1: 1278 bases -> per-base (1278, 256), lm_head check maxdiff=0.0
+ENSG00000103356.18|ENST00000563232.1|EARS2: 1602 bases -> per-base (1602, 256), lm_head check maxdiff=0.0
+ENSG00000162244.12|ENST00000648640.1|RPL29: 501 bases -> per-base (501, 256), lm_head check maxdiff=0.0
+ENSG00000263353.4|ENST00000577856.3|PPIAL4A: 492 bases -> per-base (492, 256), lm_head check maxdiff=0.0
+ENSG00000198610.11|ENST00000380448.5|AKR1C4: 969 bases -> per-base (969, 256), lm_head check maxdiff=0.0
+ENSG00000113263.14|ENST00000422843.8|ITK: 1860 bases -> per-base (1860, 256), lm_head check maxdiff=0.0
+ENSG00000170606.16|ENST00000304858.7|HSPA4: 2520 bases -> per-base (2520, 256), lm_head check maxdiff=0.0
+ENSG00000182652.4|ENST00000642117.2|OR4Q3: 963 bases -> per-base (963, 256), lm_head check maxdiff=0.0
+ENSG00000101017.15|ENST00000372285.8|CD40: 831 bases -> per-base (831, 256), lm_head check maxdiff=0.0
+ENSG00000141756.20|ENST00000321562.9|FKBP10: 1746 bases -> per-base (1746, 256), lm_head check maxdiff=0.0
+ENSG00000154760.14|ENST00000285013.11|SLFN13: 2691 bases -> per-base (2691, 256), lm_head check maxdiff=0.0
+ENSG00000022567.10|ENST00000517878.6|SLC45A4: 2424 bases -> per-base (2424, 256), lm_head check maxdiff=0.0
+ENSG00000204427.12|ENST00000395952.8|ABHD16A: 1674 bases -> per-base (1674, 256), lm_head check maxdiff=0.0
+ENSG00000140939.15|ENST00000568146.1|NOL3: 657 bases -> per-base (657, 256), lm_head check maxdiff=0.0
+ENSG00000284626.1|ENST00000641199.1|ENSG00000284626: 849 bases -> per-base (849, 256), lm_head check maxdiff=0.0
+ENSG00000143401.15|ENST00000583931.6|ANP32E: 804 bases -> per-base (804, 256), lm_head check maxdiff=0.0
+ENSG00000169474.5|ENST00000368762.2|SPRR1A: 267 bases -> per-base (267, 256), lm_head check maxdiff=0.0
+ENSG00000174004.6|ENST00000328557.5|NRROS: 2076 bases -> per-base (2076, 256), lm_head check maxdiff=0.0
+ENSG00000286219.2|ENST00000650865.2|NOTCH2NLC: 879 bases -> per-base (879, 256), lm_head check maxdiff=0.0
+ENSG00000113013.16|ENST00000297185.9|HSPA9: 2037 bases -> per-base (2037, 256), lm_head check maxdiff=0.0
+ENSG00000147697.10|ENST00000276708.9|GSDMC: 1524 bases -> per-base (1524, 256), lm_head check maxdiff=0.0
+ENSG00000166847.10|ENST00000300087.7|DCTN5: 546 bases -> per-base (546, 256), lm_head check maxdiff=0.0
+ENSG00000169895.6|ENST00000380155.4|SYAP1: 1056 bases -> per-base (1056, 256), lm_head check maxdiff=0.0
+ENSG00000100395.15|ENST00000216237.10|L3MBTL2: 2115 bases -> per-base (2115, 256), lm_head check maxdiff=0.0
+ENSG00000156265.17|ENST00000341618.8|MAP3K7CL: 726 bases -> per-base (726, 256), lm_head check maxdiff=0.0
+ENSG00000188916.9|ENST00000522781.6|INSYN2A: 1437 bases -> per-base (1437, 256), lm_head check maxdiff=0.0
+ENSG00000189325.7|ENST00000437635.3|BNIP5: 1956 bases -> per-base (1956, 256), lm_head check maxdiff=0.0
+ENSG00000084734.9|ENST00000264717.7|GCKR: 1875 bases -> per-base (1875, 256), lm_head check maxdiff=0.0
+ENSG00000183709.8|ENST00000331982.6|IFNL2: 600 bases -> per-base (600, 256), lm_head check maxdiff=0.0
+ENSG00000165730.16|ENST00000298596.11|STOX1: 2967 bases -> per-base (2967, 256), lm_head check maxdiff=0.0
+ENSG00000158987.22|ENST00000510071.5|RAPGEF6: 2481 bases -> per-base (2481, 256), lm_head check maxdiff=0.0
+ENSG00000126353.3|ENST00000246657.2|CCR7: 1134 bases -> per-base (1134, 256), lm_head check maxdiff=0.0
+ENSG00000167359.8|ENST00000380211.1|OR51I1: 942 bases -> per-base (942, 256), lm_head check maxdiff=0.0
+ENSG00000265190.7|ENST00000611843.4|ANXA8: 1095 bases -> per-base (1095, 256), lm_head check maxdiff=0.0
+ENSG00000101844.18|ENST00000372232.8|ATG4A: 1194 bases -> per-base (1194, 256), lm_head check maxdiff=0.0
+ENSG00000165799.5|ENST00000481538.1|RNASE7: 468 bases -> per-base (468, 256), lm_head check maxdiff=0.0
+ENSG00000185129.8|ENST00000651386.1|PURA: 966 bases -> per-base (966, 256), lm_head check maxdiff=0.0
+ENSG00000065518.8|ENST00000184266.3|NDUFB4: 387 bases -> per-base (387, 256), lm_head check maxdiff=0.0
+ENSG00000168872.17|ENST00000302243.12|DDX19A: 1434 bases -> per-base (1434, 256), lm_head check maxdiff=0.0
+ENSG00000100300.18|ENST00000337554.8|TSPO: 507 bases -> per-base (507, 256), lm_head check maxdiff=0.0
+ENSG00000171227.7|ENST00000409826.1|TMEM37: 606 bases -> per-base (606, 256), lm_head check maxdiff=0.0
+ENSG00000171320.15|ENST00000305188.13|ESCO2: 1803 bases -> per-base (1803, 256), lm_head check maxdiff=0.0
+ENSG00000058272.19|ENST00000437004.6|PPP1R12A: 2985 bases -> per-base (2985, 256), lm_head check maxdiff=0.0
+ENSG00000105329.11|ENST00000221930.6|TGFB1: 1170 bases -> per-base (1170, 256), lm_head check maxdiff=0.0
+ENSG00000040608.14|ENST00000043402.8|RTN4R: 1419 bases -> per-base (1419, 256), lm_head check maxdiff=0.0
+ENSG00000213585.11|ENST00000265333.8|VDAC1: 849 bases -> per-base (849, 256), lm_head check maxdiff=0.0
+ENSG00000173120.15|ENST00000398645.6|KDM2A: 2346 bases -> per-base (2346, 256), lm_head check maxdiff=0.0
+ENSG00000132911.5|ENST00000255262.4|NMUR2: 1245 bases -> per-base (1245, 256), lm_head check maxdiff=0.0
+ENSG00000256713.8|ENST00000312403.10|PGA5: 1164 bases -> per-base (1164, 256), lm_head check maxdiff=0.0
+ENSG00000115263.15|ENST00000418842.7|GCG: 540 bases -> per-base (540, 256), lm_head check maxdiff=0.0
+ENSG00000152284.5|ENST00000282111.4|TCF7L1: 1764 bases -> per-base (1764, 256), lm_head check maxdiff=0.0
+ENSG00000188243.14|ENST00000377619.9|COMMD6: 300 bases -> per-base (300, 256), lm_head check maxdiff=0.0
+ENSG00000204702.6|ENST00000641659.2|OR2J1: 936 bases -> per-base (936, 256), lm_head check maxdiff=0.0
+ENSG00000122545.22|ENST00000350320.11|SEPTIN7: 1311 bases -> per-base (1311, 256), lm_head check maxdiff=0.0
+ENSG00000121417.14|ENST00000299871.9|ZNF211: 1887 bases -> per-base (1887, 256), lm_head check maxdiff=0.0
+ENSG00000016490.16|ENST00000234701.7|CLCA1: 2742 bases -> per-base (2742, 256), lm_head check maxdiff=0.0
+ENSG00000214402.7|ENST00000408973.3|LCNL1: 492 bases -> per-base (492, 256), lm_head check maxdiff=0.0
+ENSG00000101098.13|ENST00000541604.2|RIMS4: 810 bases -> per-base (810, 256), lm_head check maxdiff=0.0
+ENSG00000178234.13|ENST00000430044.7|GALNT11: 1824 bases -> per-base (1824, 256), lm_head check maxdiff=0.0
+ENSG00000092051.18|ENST00000397118.7|JPH4: 1884 bases -> per-base (1884, 256), lm_head check maxdiff=0.0
+ENSG00000125787.11|ENST00000245983.6|GNRH2: 360 bases -> per-base (360, 256), lm_head check maxdiff=0.0
+ENSG00000138303.19|ENST00000342444.8|ASCC1: 1200 bases -> per-base (1200, 256), lm_head check maxdiff=0.0
+ENSG00000213221.5|ENST00000371738.4|DNLZ: 534 bases -> per-base (534, 256), lm_head check maxdiff=0.0
+ENSG00000148481.14|ENST00000277632.8|MINDY3: 1335 bases -> per-base (1335, 256), lm_head check maxdiff=0.0
+ENSG00000140367.12|ENST00000267938.9|UBE2Q2: 1125 bases -> per-base (1125, 256), lm_head check maxdiff=0.0
+ENSG00000130720.13|ENST00000448616.5|FIBCD1: 1383 bases -> per-base (1383, 256), lm_head check maxdiff=0.0
+ENSG00000269897.5|ENST00000602390.5|COMMD3-BMI1: 1407 bases -> per-base (1407, 256), lm_head check maxdiff=0.0
+ENSG00000115866.11|ENST00000264161.9|DARS1: 1503 bases -> per-base (1503, 256), lm_head check maxdiff=0.0
+ENSG00000020577.14|ENST00000554335.6|SAMD4A: 2154 bases -> per-base (2154, 256), lm_head check maxdiff=0.0
+ENSG00000151748.15|ENST00000324679.5|SAV1: 1149 bases -> per-base (1149, 256), lm_head check maxdiff=0.0
+ENSG00000167085.14|ENST00000511832.6|PHB1: 816 bases -> per-base (816, 256), lm_head check maxdiff=0.0
+ENSG00000137601.18|ENST00000687528.1|NEK1: 2013 bases -> per-base (2013, 256), lm_head check maxdiff=0.0
+ENSG00000125813.15|ENST00000398485.6|PAX1: 1602 bases -> per-base (1602, 256), lm_head check maxdiff=0.0
+ENSG00000026297.17|ENST00000508775.6|RNASET2: 768 bases -> per-base (768, 256), lm_head check maxdiff=0.0
+ENSG00000129007.16|ENST00000467889.3|CALML4: 459 bases -> per-base (459, 256), lm_head check maxdiff=0.0
+ENSG00000132000.14|ENST00000588872.3|PODNL1: 1722 bases -> per-base (1722, 256), lm_head check maxdiff=0.0
+ENSG00000136522.14|ENST00000476781.6|MRPL47: 750 bases -> per-base (750, 256), lm_head check maxdiff=0.0
+ENSG00000146247.15|ENST00000700012.1|PHIP: 1608 bases -> per-base (1608, 256), lm_head check maxdiff=0.0
+ENSG00000181274.7|ENST00000371019.4|FRAT2: 699 bases -> per-base (699, 256), lm_head check maxdiff=0.0
+ENSG00000176555.1|ENST00000319988.1|OR4S1: 927 bases -> per-base (927, 256), lm_head check maxdiff=0.0
+ENSG00000176055.10|ENST00000316610.7|MBLAC2: 837 bases -> per-base (837, 256), lm_head check maxdiff=0.0
+ENSG00000213066.14|ENST00000705176.1|CEP43: 1383 bases -> per-base (1383, 256), lm_head check maxdiff=0.0
+ENSG00000169789.10|ENST00000303728.5|PRY: 441 bases -> per-base (441, 256), lm_head check maxdiff=0.0
+ENSG00000176246.1|ENST00000315683.1|OR4L1: 936 bases -> per-base (936, 256), lm_head check maxdiff=0.0
+ENSG00000146574.16|ENST00000316731.13|CCZ1B: 1446 bases -> per-base (1446, 256), lm_head check maxdiff=0.0
+ENSG00000145248.7|ENST00000273861.5|SLC10A4: 1311 bases -> per-base (1311, 256), lm_head check maxdiff=0.0
+ENSG00000143933.20|ENST00000409563.5|CALM2: 588 bases -> per-base (588, 256), lm_head check maxdiff=0.0
+ENSG00000186226.9|ENST00000368771.1|LCE1E: 354 bases -> per-base (354, 256), lm_head check maxdiff=0.0
+ENSG00000174791.11|ENST00000311320.9|RIN1: 2349 bases -> per-base (2349, 256), lm_head check maxdiff=0.0
+ENSG00000157510.14|ENST00000296721.9|AFAP1L1: 2304 bases -> per-base (2304, 256), lm_head check maxdiff=0.0
+ENSG00000243811.12|ENST00000216099.13|APOBEC3D: 1158 bases -> per-base (1158, 256), lm_head check maxdiff=0.0
+ENSG00000106635.8|ENST00000455335.2|BCL7B: 639 bases -> per-base (639, 256), lm_head check maxdiff=0.0
+ENSG00000244219.7|ENST00000431679.6|TMEM225B: 663 bases -> per-base (663, 256), lm_head check maxdiff=0.0
+ENSG00000107186.17|ENST00000538841.5|MPDZ: 2787 bases -> per-base (2787, 256), lm_head check maxdiff=0.0
+ENSG00000213366.13|ENST00000369831.6|GSTM2: 660 bases -> per-base (660, 256), lm_head check maxdiff=0.0
+ENSG00000170209.5|ENST00000303941.4|ANKK1: 2295 bases -> per-base (2295, 256), lm_head check maxdiff=0.0
+ENSG00000164494.12|ENST00000369037.9|PDSS2: 1197 bases -> per-base (1197, 256), lm_head check maxdiff=0.0
+ENSG00000185201.18|ENST00000680261.1|IFITM2: 534 bases -> per-base (534, 256), lm_head check maxdiff=0.0
+ENSG00000179796.13|ENST00000396641.7|LRRC3B: 777 bases -> per-base (777, 256), lm_head check maxdiff=0.0
+ENSG00000013810.21|ENST00000651472.1|TACC3: 2514 bases -> per-base (2514, 256), lm_head check maxdiff=0.0
+ENSG00000168454.13|ENST00000306084.6|TXNDC2: 1659 bases -> per-base (1659, 256), lm_head check maxdiff=0.0
+ENSG00000236371.6|ENST00000433030.4|CT47A1: 864 bases -> per-base (864, 256), lm_head check maxdiff=0.0
+ENSG00000182247.11|ENST00000425792.5|UBE2E2: 603 bases -> per-base (603, 256), lm_head check maxdiff=0.0
+ENSG00000152503.10|ENST00000282369.7|TRIM36: 2184 bases -> per-base (2184, 256), lm_head check maxdiff=0.0
+ENSG00000169490.17|ENST00000456397.7|TM2D2: 642 bases -> per-base (642, 256), lm_head check maxdiff=0.0
+ENSG00000110871.15|ENST00000288532.11|COQ5: 981 bases -> per-base (981, 256), lm_head check maxdiff=0.0
+ENSG00000117751.18|ENST00000311772.10|PPP1R8: 1053 bases -> per-base (1053, 256), lm_head check maxdiff=0.0
+ENSG00000121289.18|ENST00000305768.10|CEP89: 2349 bases -> per-base (2349, 256), lm_head check maxdiff=0.0
+ENSG00000170848.16|ENST00000292125.6|PSG6: 1305 bases -> per-base (1305, 256), lm_head check maxdiff=0.0
+ENSG00000182798.10|ENST00000400004.6|MAGEB17: 1008 bases -> per-base (1008, 256), lm_head check maxdiff=0.0
+ENSG00000230549.3|ENST00000529559.1|USP17L1: 1590 bases -> per-base (1590, 256), lm_head check maxdiff=0.0
+ENSG00000127533.4|ENST00000248076.4|F2RL3: 1155 bases -> per-base (1155, 256), lm_head check maxdiff=0.0
+ENSG00000100150.20|ENST00000642974.1|DEPDC5: 2487 bases -> per-base (2487, 256), lm_head check maxdiff=0.0
+ENSG00000122477.14|ENST00000370138.1|LRRC39: 1017 bases -> per-base (1017, 256), lm_head check maxdiff=0.0
+ENSG00000006606.9|ENST00000394905.2|CCL26: 282 bases -> per-base (282, 256), lm_head check maxdiff=0.0
+ENSG00000125827.9|ENST00000246024.7|TMX4: 1047 bases -> per-base (1047, 256), lm_head check maxdiff=0.0
+ENSG00000172824.17|ENST00000648724.3|CES4A: 1683 bases -> per-base (1683, 256), lm_head check maxdiff=0.0
+ENSG00000162779.22|ENST00000617277.4|AXDND1: 1587 bases -> per-base (1587, 256), lm_head check maxdiff=0.0
+ENSG00000179344.17|ENST00000374943.8|HLA-DQB1: 807 bases -> per-base (807, 256), lm_head check maxdiff=0.0
+ENSG00000174990.8|ENST00000649794.3|CA5A: 915 bases -> per-base (915, 256), lm_head check maxdiff=0.0
+ENSG00000095139.15|ENST00000359415.8|ARCN1: 1656 bases -> per-base (1656, 256), lm_head check maxdiff=0.0
+ENSG00000159899.16|ENST00000687357.1|NPR2: 2994 bases -> per-base (2994, 256), lm_head check maxdiff=0.0
+ENSG00000015592.17|ENST00000522908.1|STMN4: 774 bases -> per-base (774, 256), lm_head check maxdiff=0.0
+ENSG00000280267.7|ENST00000624207.2|PRAMEF26: 1434 bases -> per-base (1434, 256), lm_head check maxdiff=0.0
+ENSG00000106927.12|ENST00000265132.8|AMBP: 1056 bases -> per-base (1056, 256), lm_head check maxdiff=0.0
+ENSG00000249581.2|ENST00000511148.2|CLRN2: 696 bases -> per-base (696, 256), lm_head check maxdiff=0.0
+ENSG00000148848.15|ENST00000368679.8|ADAM12: 2727 bases -> per-base (2727, 256), lm_head check maxdiff=0.0
+ENSG00000041353.10|ENST00000262094.10|RAB27B: 654 bases -> per-base (654, 256), lm_head check maxdiff=0.0
+ENSG00000138085.18|ENST00000380171.9|ATRAID: 687 bases -> per-base (687, 256), lm_head check maxdiff=0.0
+ENSG00000196821.10|ENST00000374023.8|ILRUN: 894 bases -> per-base (894, 256), lm_head check maxdiff=0.0
+ENSG00000128534.8|ENST00000249299.7|LSM8: 288 bases -> per-base (288, 256), lm_head check maxdiff=0.0
+ENSG00000159409.15|ENST00000290583.9|CELF3: 1395 bases -> per-base (1395, 256), lm_head check maxdiff=0.0
+ENSG00000134049.6|ENST00000256433.6|IER3IP1: 246 bases -> per-base (246, 256), lm_head check maxdiff=0.0
+ENSG00000283297.2|ENST00000637658.2|TEX52: 915 bases -> per-base (915, 256), lm_head check maxdiff=0.0
+ENSG00000079257.8|ENST00000264265.4|LXN: 666 bases -> per-base (666, 256), lm_head check maxdiff=0.0
+ENSG00000284609.2|ENST00000641139.1|OR8B3: 939 bases -> per-base (939, 256), lm_head check maxdiff=0.0
+ENSG00000135587.9|ENST00000258052.8|SMPD2: 1269 bases -> per-base (1269, 256), lm_head check maxdiff=0.0
+ENSG00000177047.7|ENST00000380229.4|IFNW1: 585 bases -> per-base (585, 256), lm_head check maxdiff=0.0
+ENSG00000145861.9|ENST00000393975.4|C1QTNF2: 990 bases -> per-base (990, 256), lm_head check maxdiff=0.0
+ENSG00000203837.5|ENST00000369230.4|PNLIPRP3: 1401 bases -> per-base (1401, 256), lm_head check maxdiff=0.0
+ENSG00000134516.20|ENST00000519628.2|DOCK2: 2871 bases -> per-base (2871, 256), lm_head check maxdiff=0.0
+ENSG00000180773.15|ENST00000326402.9|SLC36A4: 1512 bases -> per-base (1512, 256), lm_head check maxdiff=0.0
+ENSG00000125675.20|ENST00000620443.2|GRIA3: 2682 bases -> per-base (2682, 256), lm_head check maxdiff=0.0
+ENSG00000135269.18|ENST00000358204.9|TES: 1263 bases -> per-base (1263, 256), lm_head check maxdiff=0.0
+ENSG00000121152.10|ENST00000240423.9|NCAPH: 2223 bases -> per-base (2223, 256), lm_head check maxdiff=0.0
+ENSG00000244395.6|ENST00000382680.5|RBMY1D: 1488 bases -> per-base (1488, 256), lm_head check maxdiff=0.0
+ENSG00000135678.12|ENST00000551568.6|CPM: 1329 bases -> per-base (1329, 256), lm_head check maxdiff=0.0
+ENSG00000180475.4|ENST00000316770.2|OR10Q1: 957 bases -> per-base (957, 256), lm_head check maxdiff=0.0
+ENSG00000108001.16|ENST00000440978.2|EBF3: 1887 bases -> per-base (1887, 256), lm_head check maxdiff=0.0
+ENSG00000268606.6|ENST00000684311.1|MAGEA2: 942 bases -> per-base (942, 256), lm_head check maxdiff=0.0
+ENSG00000284874.1|ENST00000455843.5|ENSG00000284874: 1134 bases -> per-base (1134, 256), lm_head check maxdiff=0.0
+ENSG00000206527.10|ENST00000383657.10|HACD2: 762 bases -> per-base (762, 256), lm_head check maxdiff=0.0
+ENSG00000102580.15|ENST00000602402.6|DNAJC3: 1512 bases -> per-base (1512, 256), lm_head check maxdiff=0.0
+ENSG00000162909.18|ENST00000295006.6|CAPN2: 2100 bases -> per-base (2100, 256), lm_head check maxdiff=0.0
+ENSG00000142959.5|ENST00000372207.4|BEST4: 1419 bases -> per-base (1419, 256), lm_head check maxdiff=0.0
+ENSG00000159140.23|ENST00000704334.1|SON: 1461 bases -> per-base (1461, 256), lm_head check maxdiff=0.0
+ENSG00000188710.3|ENST00000623824.2|QRFP: 408 bases -> per-base (408, 256), lm_head check maxdiff=0.0
+ENSG00000143157.12|ENST00000367876.9|POGK: 1827 bases -> per-base (1827, 256), lm_head check maxdiff=0.0
+ENSG00000161905.13|ENST00000293761.8|ALOX15: 1986 bases -> per-base (1986, 256), lm_head check maxdiff=0.0
+ENSG00000170954.12|ENST00000243643.9|ZNF415: 1665 bases -> per-base (1665, 256), lm_head check maxdiff=0.0
+ENSG00000204548.4|ENST00000376314.3|DEFB121: 228 bases -> per-base (228, 256), lm_head check maxdiff=0.0
+ENSG00000177673.4|ENST00000313965.4|TEX44: 1185 bases -> per-base (1185, 256), lm_head check maxdiff=0.0
+ENSG00000169085.14|ENST00000699189.1|VXN: 621 bases -> per-base (621, 256), lm_head check maxdiff=0.0
+ENSG00000134627.12|ENST00000299001.11|PIWIL4: 2556 bases -> per-base (2556, 256), lm_head check maxdiff=0.0
+ENSG00000172403.11|ENST00000627783.2|SYNPO2: 2094 bases -> per-base (2094, 256), lm_head check maxdiff=0.0
+ENSG00000181804.15|ENST00000316549.11|SLC9A9: 1935 bases -> per-base (1935, 256), lm_head check maxdiff=0.0
+ENSG00000160447.7|ENST00000291906.5|PKN3: 2667 bases -> per-base (2667, 256), lm_head check maxdiff=0.0
+ENSG00000134056.12|ENST00000256441.5|MRPS36: 309 bases -> per-base (309, 256), lm_head check maxdiff=0.0
+ENSG00000176563.10|ENST00000588408.6|CNTD1: 990 bases -> per-base (990, 256), lm_head check maxdiff=0.0
+ENSG00000161547.17|ENST00000359995.10|SRSF2: 663 bases -> per-base (663, 256), lm_head check maxdiff=0.0
+ENSG00000248919.7|ENST00000413834.5|ATP5MF-PTCD1: 2247 bases -> per-base (2247, 256), lm_head check maxdiff=0.0
+ENSG00000197982.14|ENST00000373042.5|C1orf122: 330 bases -> per-base (330, 256), lm_head check maxdiff=0.0
+ENSG00000187479.9|ENST00000617612.3|C11orf96: 366 bases -> per-base (366, 256), lm_head check maxdiff=0.0
+ENSG00000187514.17|ENST00000410064.5|PTMA: 408 bases -> per-base (408, 256), lm_head check maxdiff=0.0
+ENSG00000174173.7|ENST00000309922.7|TRMT10C: 1209 bases -> per-base (1209, 256), lm_head check maxdiff=0.0
+ENSG00000124374.9|ENST00000244221.9|PAIP2B: 369 bases -> per-base (369, 256), lm_head check maxdiff=0.0
+ENSG00000065427.15|ENST00000319410.9|KARS1: 1875 bases -> per-base (1875, 256), lm_head check maxdiff=0.0
+ENSG00000172927.9|ENST00000308946.3|MYEOV: 939 bases -> per-base (939, 256), lm_head check maxdiff=0.0
+ENSG00000138315.13|ENST00000334011.10|OIT3: 1635 bases -> per-base (1635, 256), lm_head check maxdiff=0.0
+ENSG00000132429.10|ENST00000254765.4|POPDC3: 873 bases -> per-base (873, 256), lm_head check maxdiff=0.0
+ENSG00000203880.13|ENST00000308824.11|PCMTD2: 1083 bases -> per-base (1083, 256), lm_head check maxdiff=0.0
+ENSG00000156711.17|ENST00000211287.9|MAPK13: 1095 bases -> per-base (1095, 256), lm_head check maxdiff=0.0
+ENSG00000121892.15|ENST00000503396.5|PDS5A: 1800 bases -> per-base (1800, 256), lm_head check maxdiff=0.0
+ENSG00000153310.22|ENST00000519824.6|CYRIB: 972 bases -> per-base (972, 256), lm_head check maxdiff=0.0
+ENSG00000075188.9|ENST00000552283.6|NUP37: 978 bases -> per-base (978, 256), lm_head check maxdiff=0.0
+ENSG00000167081.18|ENST00000373487.8|PBX3: 1365 bases -> per-base (1365, 256), lm_head check maxdiff=0.0
+ENSG00000164520.12|ENST00000357183.9|RAET1E: 789 bases -> per-base (789, 256), lm_head check maxdiff=0.0
+ENSG00000189337.17|ENST00000636203.1|KAZN: 2589 bases -> per-base (2589, 256), lm_head check maxdiff=0.0
+ENSG00000226023.6|ENST00000419194.3|CT47A6: 864 bases -> per-base (864, 256), lm_head check maxdiff=0.0
+ENSG00000283428.1|ENST00000638102.1|CCDC195: 603 bases -> per-base (603, 256), lm_head check maxdiff=0.0
+ENSG00000121410.12|ENST00000263100.8|A1BG: 1485 bases -> per-base (1485, 256), lm_head check maxdiff=0.0
+ENSG00000120708.17|ENST00000442011.7|TGFBI: 2049 bases -> per-base (2049, 256), lm_head check maxdiff=0.0
+ENSG00000125877.13|ENST00000380113.8|ITPA: 582 bases -> per-base (582, 256), lm_head check maxdiff=0.0
+ENSG00000137802.14|ENST00000512970.5|MAPKBP1: 993 bases -> per-base (993, 256), lm_head check maxdiff=0.0
+ENSG00000105472.14|ENST00000250340.9|CLEC11A: 969 bases -> per-base (969, 256), lm_head check maxdiff=0.0
+ENSG00000269058.6|ENST00000269881.8|CALR3: 1152 bases -> per-base (1152, 256), lm_head check maxdiff=0.0
+ENSG00000167397.15|ENST00000394975.3|VKORC1: 489 bases -> per-base (489, 256), lm_head check maxdiff=0.0
+ENSG00000196757.8|ENST00000622593.4|ZNF700: 2235 bases -> per-base (2235, 256), lm_head check maxdiff=0.0
+ENSG00000172771.13|ENST00000505956.6|EFCAB12: 1716 bases -> per-base (1716, 256), lm_head check maxdiff=0.0
+ENSG00000142677.4|ENST00000270800.2|IL22RA1: 1722 bases -> per-base (1722, 256), lm_head check maxdiff=0.0
+ENSG00000180988.3|ENST00000317037.3|OR52N2: 963 bases -> per-base (963, 256), lm_head check maxdiff=0.0
+ENSG00000129226.14|ENST00000250092.11|CD68: 1062 bases -> per-base (1062, 256), lm_head check maxdiff=0.0
+ENSG00000183977.14|ENST00000389050.5|PP2D1: 1890 bases -> per-base (1890, 256), lm_head check maxdiff=0.0
+ENSG00000205495.1|ENST00000380370.1|OR52J3: 933 bases -> per-base (933, 256), lm_head check maxdiff=0.0
+ENSG00000217442.4|ENST00000406915.4|SYCE3: 264 bases -> per-base (264, 256), lm_head check maxdiff=0.0
+ENSG00000135636.16|ENST00000698058.1|DYSF: 2988 bases -> per-base (2988, 256), lm_head check maxdiff=0.0
+ENSG00000148483.9|ENST00000377495.2|TMEM236: 1053 bases -> per-base (1053, 256), lm_head check maxdiff=0.0
+ENSG00000213722.10|ENST00000436437.2|DDAH2: 855 bases -> per-base (855, 256), lm_head check maxdiff=0.0
+ENSG00000114378.17|ENST00000266031.8|HYAL1: 1305 bases -> per-base (1305, 256), lm_head check maxdiff=0.0
+ENSG00000095752.7|ENST00000264563.7|IL11: 597 bases -> per-base (597, 256), lm_head check maxdiff=0.0
+ENSG00000144228.9|ENST00000280098.9|SPOPL: 1176 bases -> per-base (1176, 256), lm_head check maxdiff=0.0
+ENSG00000138190.17|ENST00000260762.10|EXOC6: 2412 bases -> per-base (2412, 256), lm_head check maxdiff=0.0
+ENSG00000288658.2|ENST00000678139.2|ENSG00000288658: 1035 bases -> per-base (1035, 256), lm_head check maxdiff=0.0
+ENSG00000101911.13|ENST00000398491.6|PRPS2: 963 bases -> per-base (963, 256), lm_head check maxdiff=0.0
+ENSG00000162877.13|ENST00000367136.5|PM20D1: 1506 bases -> per-base (1506, 256), lm_head check maxdiff=0.0
+ENSG00000161677.12|ENST00000601423.5|JOSD2: 564 bases -> per-base (564, 256), lm_head check maxdiff=0.0
+ENSG00000149480.7|ENST00000278823.7|MTA2: 2004 bases -> per-base (2004, 256), lm_head check maxdiff=0.0
+ENSG00000159958.7|ENST00000291232.5|TNFRSF13C: 552 bases -> per-base (552, 256), lm_head check maxdiff=0.0
+ENSG00000173465.8|ENST00000309328.8|ZNRD2: 597 bases -> per-base (597, 256), lm_head check maxdiff=0.0
+ENSG00000157593.20|ENST00000393812.4|SLC35B2: 1296 bases -> per-base (1296, 256), lm_head check maxdiff=0.0
+ENSG00000169062.15|ENST00000375299.8|UPF3A: 1428 bases -> per-base (1428, 256), lm_head check maxdiff=0.0
+ENSG00000174429.4|ENST00000311955.4|ABRA: 1143 bases -> per-base (1143, 256), lm_head check maxdiff=0.0
+ENSG00000120925.16|ENST00000534961.5|RNF170: 774 bases -> per-base (774, 256), lm_head check maxdiff=0.0
+ENSG00000069667.16|ENST00000261523.9|RORA: 1668 bases -> per-base (1668, 256), lm_head check maxdiff=0.0
+ENSG00000102317.18|ENST00000376759.8|RBM3: 471 bases -> per-base (471, 256), lm_head check maxdiff=0.0
+ENSG00000262246.6|ENST00000251166.9|CORO7: 2775 bases -> per-base (2775, 256), lm_head check maxdiff=0.0
+ENSG00000122678.17|ENST00000395831.7|POLM: 1524 bases -> per-base (1524, 256), lm_head check maxdiff=0.0
+ENSG00000154065.17|ENST00000592179.6|ANKRD29: 903 bases -> per-base (903, 256), lm_head check maxdiff=0.0
+ENSG00000204382.12|ENST00000375616.6|XAGE1B: 243 bases -> per-base (243, 256), lm_head check maxdiff=0.0
+ENSG00000204160.12|ENST00000374142.9|ZDHHC18: 1164 bases -> per-base (1164, 256), lm_head check maxdiff=0.0
+ENSG00000133985.3|ENST00000256367.3|TTC9: 666 bases -> per-base (666, 256), lm_head check maxdiff=0.0
+ENSG00000168268.11|ENST00000422318.7|NT5DC2: 1671 bases -> per-base (1671, 256), lm_head check maxdiff=0.0
+ENSG00000102531.16|ENST00000484074.5|FNDC3A: 2052 bases -> per-base (2052, 256), lm_head check maxdiff=0.0
+ENSG00000114857.19|ENST00000429888.5|NKTR: 315 bases -> per-base (315, 256), lm_head check maxdiff=0.0
+ENSG00000105732.13|ENST00000222339.7|ZNF574: 2958 bases -> per-base (2958, 256), lm_head check maxdiff=0.0
+ENSG00000178462.12|ENST00000380419.8|TUBAL3: 1338 bases -> per-base (1338, 256), lm_head check maxdiff=0.0
+ENSG00000142619.4|ENST00000375460.3|PADI3: 1992 bases -> per-base (1992, 256), lm_head check maxdiff=0.0
+ENSG00000135824.13|ENST00000258302.8|RGS8: 594 bases -> per-base (594, 256), lm_head check maxdiff=0.0
+ENSG00000268790.5|ENST00000601636.5|ENSG00000268790: 189 bases -> per-base (189, 256), lm_head check maxdiff=0.0
+ENSG00000178971.17|ENST00000699856.1|CTC1: 2937 bases -> per-base (2937, 256), lm_head check maxdiff=0.0
+ENSG00000073150.14|ENST00000395842.3|PANX2: 2031 bases -> per-base (2031, 256), lm_head check maxdiff=0.0
+ENSG00000131477.11|ENST00000587142.5|RAMP2: 540 bases -> per-base (540, 256), lm_head check maxdiff=0.0
+ENSG00000186272.13|ENST00000307658.12|ZNF17: 1992 bases -> per-base (1992, 256), lm_head check maxdiff=0.0
+ENSG00000171943.12|ENST00000367123.8|SRGAP2C: 1377 bases -> per-base (1377, 256), lm_head check maxdiff=0.0
+ENSG00000111057.11|ENST00000388837.6|KRT18: 1290 bases -> per-base (1290, 256), lm_head check maxdiff=0.0
+ENSG00000173950.16|ENST00000310380.11|XXYLT1: 1179 bases -> per-base (1179, 256), lm_head check maxdiff=0.0
+ENSG00000170681.7|ENST00000307584.6|CAVIN4: 1092 bases -> per-base (1092, 256), lm_head check maxdiff=0.0
+ENSG00000067829.20|ENST00000217901.10|IDH3G: 1179 bases -> per-base (1179, 256), lm_head check maxdiff=0.0
+ENSG00000254692.1|ENST00000530611.1|ENSG00000254692: 2445 bases -> per-base (2445, 256), lm_head check maxdiff=0.0
+ENSG00000188730.5|ENST00000340652.5|VWC2: 975 bases -> per-base (975, 256), lm_head check maxdiff=0.0
+ENSG00000132965.10|ENST00000617770.4|ALOX5AP: 654 bases -> per-base (654, 256), lm_head check maxdiff=0.0
+ENSG00000102547.19|ENST00000355854.8|CAB39L: 1011 bases -> per-base (1011, 256), lm_head check maxdiff=0.0
+ENSG00000197213.11|ENST00000586855.7|ZSCAN5B: 1485 bases -> per-base (1485, 256), lm_head check maxdiff=0.0
+ENSG00000136487.18|ENST00000332800.7|GH2: 768 bases -> per-base (768, 256), lm_head check maxdiff=0.0
+ENSG00000117650.13|ENST00000366999.9|NEK2: 1335 bases -> per-base (1335, 256), lm_head check maxdiff=0.0
+ENSG00000151376.19|ENST00000393324.7|ME3: 1812 bases -> per-base (1812, 256), lm_head check maxdiff=0.0
+ENSG00000107018.8|ENST00000223862.2|RLN1: 555 bases -> per-base (555, 256), lm_head check maxdiff=0.0
+ENSG00000240583.14|ENST00000652696.1|AQP1: 807 bases -> per-base (807, 256), lm_head check maxdiff=0.0
+ENSG00000160321.16|ENST00000599916.5|ZNF208: 381 bases -> per-base (381, 256), lm_head check maxdiff=0.0
+ENSG00000166507.19|ENST00000299641.8|NDST2: 2649 bases -> per-base (2649, 256), lm_head check maxdiff=0.0
+ENSG00000112182.16|ENST00000257749.9|BACH2: 2523 bases -> per-base (2523, 256), lm_head check maxdiff=0.0
+ENSG00000253910.3|ENST00000522605.2|PCDHGB2: 2793 bases -> per-base (2793, 256), lm_head check maxdiff=0.0
+ENSG00000165376.12|ENST00000541806.6|CLDN2: 690 bases -> per-base (690, 256), lm_head check maxdiff=0.0
+ENSG00000243414.6|ENST00000427199.3|TICAM2: 705 bases -> per-base (705, 256), lm_head check maxdiff=0.0
+ENSG00000090661.12|ENST00000559450.5|CERS4: 1182 bases -> per-base (1182, 256), lm_head check maxdiff=0.0
+ENSG00000013306.16|ENST00000377095.10|SLC25A39: 1077 bases -> per-base (1077, 256), lm_head check maxdiff=0.0
+ENSG00000234444.10|ENST00000355095.8|ZNF736: 1281 bases -> per-base (1281, 256), lm_head check maxdiff=0.0
+ENSG00000205882.9|ENST00000526438.6|DEFB134: 198 bases -> per-base (198, 256), lm_head check maxdiff=0.0
+ENSG00000212899.3|ENST00000391586.3|KRTAP3-3: 294 bases -> per-base (294, 256), lm_head check maxdiff=0.0
+ENSG00000278705.3|ENST00000377745.5|H4C2: 309 bases -> per-base (309, 256), lm_head check maxdiff=0.0
+ENSG00000149357.10|ENST00000278671.10|LAMTOR1: 483 bases -> per-base (483, 256), lm_head check maxdiff=0.0
+ENSG00000185028.4|ENST00000328278.4|LRRC14B: 1542 bases -> per-base (1542, 256), lm_head check maxdiff=0.0
+ENSG00000171051.10|ENST00000595042.5|FPR1: 1050 bases -> per-base (1050, 256), lm_head check maxdiff=0.0
+ENSG00000184786.6|ENST00000366774.4|DYNLT2: 594 bases -> per-base (594, 256), lm_head check maxdiff=0.0
+ENSG00000179532.13|ENST00000354685.7|DNHD1: 1791 bases -> per-base (1791, 256), lm_head check maxdiff=0.0
+ENSG00000224440.2|ENST00000458472.2|CXorf51A: 324 bases -> per-base (324, 256), lm_head check maxdiff=0.0
+ENSG00000142252.11|ENST00000591607.1|GEMIN7: 393 bases -> per-base (393, 256), lm_head check maxdiff=0.0
+ENSG00000023572.10|ENST00000367440.3|GLRX2: 495 bases -> per-base (495, 256), lm_head check maxdiff=0.0
+ENSG00000154096.14|ENST00000284240.10|THY1: 483 bases -> per-base (483, 256), lm_head check maxdiff=0.0
+ENSG00000102466.17|ENST00000376131.9|FGF14: 756 bases -> per-base (756, 256), lm_head check maxdiff=0.0
+ENSG00000134490.14|ENST00000383233.8|TMEM241: 888 bases -> per-base (888, 256), lm_head check maxdiff=0.0
+ENSG00000182330.11|ENST00000621519.5|PRAMEF8: 1422 bases -> per-base (1422, 256), lm_head check maxdiff=0.0
+ENSG00000147081.15|ENST00000358526.7|AKAP4: 2562 bases -> per-base (2562, 256), lm_head check maxdiff=0.0
+ENSG00000148154.10|ENST00000374279.4|UGCG: 1182 bases -> per-base (1182, 256), lm_head check maxdiff=0.0
+ENSG00000126787.13|ENST00000247191.7|DLGAP5: 2538 bases -> per-base (2538, 256), lm_head check maxdiff=0.0
+ENSG00000172243.18|ENST00000304084.13|CLEC7A: 741 bases -> per-base (741, 256), lm_head check maxdiff=0.0
+ENSG00000172817.4|ENST00000310193.4|CYP7B1: 1518 bases -> per-base (1518, 256), lm_head check maxdiff=0.0
+ENSG00000170832.13|ENST00000393003.7|USP32: 1170 bases -> per-base (1170, 256), lm_head check maxdiff=0.0
+ENSG00000182578.14|ENST00000286301.7|CSF1R: 2916 bases -> per-base (2916, 256), lm_head check maxdiff=0.0
+ENSG00000154175.19|ENST00000495063.6|ABI3BP: 2994 bases -> per-base (2994, 256), lm_head check maxdiff=0.0
+ENSG00000105617.4|ENST00000222224.4|LENG1: 792 bases -> per-base (792, 256), lm_head check maxdiff=0.0
+ENSG00000241468.8|ENST00000449683.5|ATP5MF: 294 bases -> per-base (294, 256), lm_head check maxdiff=0.0
+ENSG00000289731.3|ENST00000715203.1|ENSG00000289731: 1161 bases -> per-base (1161, 256), lm_head check maxdiff=0.0
+ENSG00000166220.14|ENST00000456372.4|TBATA: 1056 bases -> per-base (1056, 256), lm_head check maxdiff=0.0
+ENSG00000108788.12|ENST00000246912.8|MLX: 894 bases -> per-base (894, 256), lm_head check maxdiff=0.0
+ENSG00000196689.13|ENST00000425167.6|TRPV1: 2550 bases -> per-base (2550, 256), lm_head check maxdiff=0.0
+ENSG00000134954.14|ENST00000392668.8|ETS1: 1455 bases -> per-base (1455, 256), lm_head check maxdiff=0.0
+ENSG00000029725.17|ENST00000537505.6|RABEP1: 2586 bases -> per-base (2586, 256), lm_head check maxdiff=0.0
+ENSG00000170477.13|ENST00000551956.2|KRT4: 1560 bases -> per-base (1560, 256), lm_head check maxdiff=0.0
+ENSG00000124003.13|ENST00000446656.4|MOGAT1: 1005 bases -> per-base (1005, 256), lm_head check maxdiff=0.0
+ENSG00000182307.14|ENST00000648531.1|C8orf33: 744 bases -> per-base (744, 256), lm_head check maxdiff=0.0
+ENSG00000178127.13|ENST00000400033.1|NDUFV2: 756 bases -> per-base (756, 256), lm_head check maxdiff=0.0
+ENSG00000257923.12|ENST00000292538.9|CUX1: 2034 bases -> per-base (2034, 256), lm_head check maxdiff=0.0
+ENSG00000159055.4|ENST00000290130.4|MIS18A: 699 bases -> per-base (699, 256), lm_head check maxdiff=0.0
+ENSG00000250312.8|ENST00000510175.6|ZNF718: 1434 bases -> per-base (1434, 256), lm_head check maxdiff=0.0
+ENSG00000134779.15|ENST00000590842.5|TPGS2: 912 bases -> per-base (912, 256), lm_head check maxdiff=0.0
+ENSG00000148672.10|ENST00000277865.5|GLUD1: 1674 bases -> per-base (1674, 256), lm_head check maxdiff=0.0
+ENSG00000178105.12|ENST00000686283.1|DDX10: 2775 bases -> per-base (2775, 256), lm_head check maxdiff=0.0
+ENSG00000188770.11|ENST00000715259.1|OPTC: 996 bases -> per-base (996, 256), lm_head check maxdiff=0.0
+ENSG00000129625.13|ENST00000379638.9|REEP5: 567 bases -> per-base (567, 256), lm_head check maxdiff=0.0
+ENSG00000042088.14|ENST00000335725.9|TDP1: 1824 bases -> per-base (1824, 256), lm_head check maxdiff=0.0
+ENSG00000185100.12|ENST00000332972.9|ADSS1: 1500 bases -> per-base (1500, 256), lm_head check maxdiff=0.0
+ENSG00000046651.16|ENST00000380550.6|OFD1: 2916 bases -> per-base (2916, 256), lm_head check maxdiff=0.0
+ENSG00000184156.18|ENST00000388996.10|KCNQ3: 2616 bases -> per-base (2616, 256), lm_head check maxdiff=0.0
+ENSG00000163170.12|ENST00000327428.10|BOLA3: 321 bases -> per-base (321, 256), lm_head check maxdiff=0.0
+ENSG00000179059.10|ENST00000509524.5|ZFP42: 930 bases -> per-base (930, 256), lm_head check maxdiff=0.0
+ENSG00000184178.17|ENST00000401642.8|SCFD2: 2052 bases -> per-base (2052, 256), lm_head check maxdiff=0.0
+ENSG00000175398.3|ENST00000309675.3|OR10P1: 939 bases -> per-base (939, 256), lm_head check maxdiff=0.0
+ENSG00000168237.18|ENST00000436784.7|GLYCTK: 1569 bases -> per-base (1569, 256), lm_head check maxdiff=0.0
+ENSG00000120322.5|ENST00000239444.4|PCDHB8: 2403 bases -> per-base (2403, 256), lm_head check maxdiff=0.0
+ENSG00000143217.9|ENST00000368012.4|NECTIN4: 1530 bases -> per-base (1530, 256), lm_head check maxdiff=0.0
+ENSG00000104140.7|ENST00000220507.5|RHOV: 708 bases -> per-base (708, 256), lm_head check maxdiff=0.0
+ENSG00000257184.3|ENST00000470747.4|ENSG00000257184: 336 bases -> per-base (336, 256), lm_head check maxdiff=0.0
+ENSG00000175766.13|ENST00000647833.1|EIF4E1B: 726 bases -> per-base (726, 256), lm_head check maxdiff=0.0
+ENSG00000124019.10|ENST00000409685.4|FAM124B: 1365 bases -> per-base (1365, 256), lm_head check maxdiff=0.0
+ENSG00000197168.14|ENST00000647945.2|NEK5: 2571 bases -> per-base (2571, 256), lm_head check maxdiff=0.0
+ENSG00000162892.16|ENST00000391929.7|IL24: 621 bases -> per-base (621, 256), lm_head check maxdiff=0.0
+ENSG00000172489.7|ENST00000313033.4|OR5T3: 966 bases -> per-base (966, 256), lm_head check maxdiff=0.0
+ENSG00000187238.5|ENST00000335633.1|LCE3B: 285 bases -> per-base (285, 256), lm_head check maxdiff=0.0
+ENSG00000169084.15|ENST00000334651.11|DHRSX: 990 bases -> per-base (990, 256), lm_head check maxdiff=0.0
+ENSG00000254469.11|ENST00000528511.6|XNDC1N: 795 bases -> per-base (795, 256), lm_head check maxdiff=0.0
+ENSG00000135722.9|ENST00000258200.8|FBXL8: 1122 bases -> per-base (1122, 256), lm_head check maxdiff=0.0
+ENSG00000223601.3|ENST00000422359.3|EBLN1: 1098 bases -> per-base (1098, 256), lm_head check maxdiff=0.0
+ENSG00000144395.18|ENST00000409270.5|CCDC150: 1764 bases -> per-base (1764, 256), lm_head check maxdiff=0.0
+ENSG00000197021.9|ENST00000370406.8|EOLA2: 474 bases -> per-base (474, 256), lm_head check maxdiff=0.0
+ENSG00000155368.18|ENST00000627305.2|DBI: 444 bases -> per-base (444, 256), lm_head check maxdiff=0.0
+ENSG00000124237.6|ENST00000371168.4|CIMIP1: 411 bases -> per-base (411, 256), lm_head check maxdiff=0.0
+ENSG00000103313.14|ENST00000219596.6|MEFV: 2343 bases -> per-base (2343, 256), lm_head check maxdiff=0.0
+ENSG00000148468.17|ENST00000378116.9|FAM171A1: 2670 bases -> per-base (2670, 256), lm_head check maxdiff=0.0
+ENSG00000187545.5|ENST00000235347.4|PRAMEF10: 1422 bases -> per-base (1422, 256), lm_head check maxdiff=0.0
+ENSG00000263429.4|ENST00000581851.2|TMEM238L: 237 bases -> per-base (237, 256), lm_head check maxdiff=0.0
+ENSG00000122756.15|ENST00000351266.8|CNTFR: 1116 bases -> per-base (1116, 256), lm_head check maxdiff=0.0
+ENSG00000087842.11|ENST00000380420.10|PIR: 870 bases -> per-base (870, 256), lm_head check maxdiff=0.0
+ENSG00000173905.9|ENST00000470487.6|GOLIM4: 2088 bases -> per-base (2088, 256), lm_head check maxdiff=0.0
+ENSG00000103150.7|ENST00000262430.6|MLYCD: 1479 bases -> per-base (1479, 256), lm_head check maxdiff=0.0
+ENSG00000130751.10|ENST00000602212.6|NPAS1: 1770 bases -> per-base (1770, 256), lm_head check maxdiff=0.0
+ENSG00000117298.16|ENST00000649812.1|ECE1: 2526 bases -> per-base (2526, 256), lm_head check maxdiff=0.0
+ENSG00000102119.12|ENST00000369842.9|EMD: 762 bases -> per-base (762, 256), lm_head check maxdiff=0.0
+ENSG00000111199.12|ENST00000418703.7|TRPV4: 2613 bases -> per-base (2613, 256), lm_head check maxdiff=0.0
+ENSG00000169682.18|ENST00000565975.5|SPNS1: 1719 bases -> per-base (1719, 256), lm_head check maxdiff=0.0
+ENSG00000108826.16|ENST00000225969.9|MRPL27: 444 bases -> per-base (444, 256), lm_head check maxdiff=0.0
+ENSG00000197375.14|ENST00000435065.7|SLC22A5: 1743 bases -> per-base (1743, 256), lm_head check maxdiff=0.0
+ENSG00000100557.10|ENST00000422976.6|CCDC198: 1008 bases -> per-base (1008, 256), lm_head check maxdiff=0.0
+ENSG00000157045.9|ENST00000287706.8|NTAN1: 930 bases -> per-base (930, 256), lm_head check maxdiff=0.0
+ENSG00000049759.20|ENST00000400345.8|NEDD4L: 2925 bases -> per-base (2925, 256), lm_head check maxdiff=0.0
+ENSG00000161204.12|ENST00000429586.7|ABCF3: 2127 bases -> per-base (2127, 256), lm_head check maxdiff=0.0
+ENSG00000133687.16|ENST00000551659.6|TMTC1: 2832 bases -> per-base (2832, 256), lm_head check maxdiff=0.0
+ENSG00000177542.11|ENST00000320230.9|SLC25A22: 969 bases -> per-base (969, 256), lm_head check maxdiff=0.0
+ENSG00000179988.15|ENST00000406217.8|PSTK: 1074 bases -> per-base (1074, 256), lm_head check maxdiff=0.0
+ENSG00000222011.9|ENST00000413034.3|FAM185A: 1176 bases -> per-base (1176, 256), lm_head check maxdiff=0.0
+ENSG00000171786.6|ENST00000302101.6|NHLH1: 399 bases -> per-base (399, 256), lm_head check maxdiff=0.0
+ENSG00000140743.8|ENST00000268383.7|CDR2: 1362 bases -> per-base (1362, 256), lm_head check maxdiff=0.0
+ENSG00000198680.6|ENST00000358022.6|TUSC1: 627 bases -> per-base (627, 256), lm_head check maxdiff=0.0
+ENSG00000119487.17|ENST00000373498.5|MAPKAP1: 1566 bases -> per-base (1566, 256), lm_head check maxdiff=0.0
+ENSG00000221882.5|ENST00000573901.3|OR3A2: 945 bases -> per-base (945, 256), lm_head check maxdiff=0.0
+ENSG00000049540.19|ENST00000692049.1|ELN: 2358 bases -> per-base (2358, 256), lm_head check maxdiff=0.0
+ENSG00000172590.18|ENST00000355151.9|MRPL52: 369 bases -> per-base (369, 256), lm_head check maxdiff=0.0
+ENSG00000189369.9|ENST00000340438.6|GSPT2: 1884 bases -> per-base (1884, 256), lm_head check maxdiff=0.0
+ENSG00000144233.12|ENST00000681844.1|AMMECR1L: 1065 bases -> per-base (1065, 256), lm_head check maxdiff=0.0
+ENSG00000138639.18|ENST00000395184.6|ARHGAP24: 2244 bases -> per-base (2244, 256), lm_head check maxdiff=0.0
+ENSG00000136527.19|ENST00000453386.7|TRA2B: 864 bases -> per-base (864, 256), lm_head check maxdiff=0.0
+ENSG00000019505.8|ENST00000020926.8|SYT13: 1278 bases -> per-base (1278, 256), lm_head check maxdiff=0.0
+ENSG00000153044.10|ENST00000283006.7|CENPH: 741 bases -> per-base (741, 256), lm_head check maxdiff=0.0
+ENSG00000095585.18|ENST00000224337.10|BLNK: 1368 bases -> per-base (1368, 256), lm_head check maxdiff=0.0
+ENSG00000184445.12|ENST00000436959.7|KNTC1: 390 bases -> per-base (390, 256), lm_head check maxdiff=0.0
+ENSG00000061938.21|ENST00000672548.1|TNK2: 1650 bases -> per-base (1650, 256), lm_head check maxdiff=0.0
+ENSG00000173715.19|ENST00000525908.6|TOP6BL: 1884 bases -> per-base (1884, 256), lm_head check maxdiff=0.0
+ENSG00000073417.15|ENST00000310298.8|PDE8A: 2487 bases -> per-base (2487, 256), lm_head check maxdiff=0.0
+ENSG00000187792.5|ENST00000341976.5|ZNF70: 1338 bases -> per-base (1338, 256), lm_head check maxdiff=0.0
+ENSG00000189269.13|ENST00000317749.9|DRICH1: 687 bases -> per-base (687, 256), lm_head check maxdiff=0.0
+ENSG00000205084.12|ENST00000568377.5|TMEM231: 1035 bases -> per-base (1035, 256), lm_head check maxdiff=0.0
+ENSG00000102904.15|ENST00000561639.6|TSNAXIP1: 2136 bases -> per-base (2136, 256), lm_head check maxdiff=0.0
+ENSG00000278615.5|ENST00000524958.6|C11orf98: 369 bases -> per-base (369, 256), lm_head check maxdiff=0.0
+ENSG00000152223.16|ENST00000696482.1|EPG5: 2841 bases -> per-base (2841, 256), lm_head check maxdiff=0.0
+ENSG00000171970.14|ENST00000306908.10|ZNF57: 1665 bases -> per-base (1665, 256), lm_head check maxdiff=0.0
+ENSG00000137776.17|ENST00000492526.5|SLTM: 531 bases -> per-base (531, 256), lm_head check maxdiff=0.0
+ENSG00000136238.20|ENST00000704002.1|RAC1: 675 bases -> per-base (675, 256), lm_head check maxdiff=0.0
+ENSG00000136010.14|ENST00000652515.1|ALDH1L2: 2796 bases -> per-base (2796, 256), lm_head check maxdiff=0.0
+ENSG00000143774.18|ENST00000366728.6|GUK1: 723 bases -> per-base (723, 256), lm_head check maxdiff=0.0
+ENSG00000185345.25|ENST00000366898.6|PRKN: 1395 bases -> per-base (1395, 256), lm_head check maxdiff=0.0
+ENSG00000162194.13|ENST00000431002.6|LBHD1: 867 bases -> per-base (867, 256), lm_head check maxdiff=0.0
+ENSG00000189164.15|ENST00000436120.7|ZNF527: 1827 bases -> per-base (1827, 256), lm_head check maxdiff=0.0
+ENSG00000180198.17|ENST00000649185.1|RCC1: 1356 bases -> per-base (1356, 256), lm_head check maxdiff=0.0
+ENSG00000168916.16|ENST00000613878.4|ZNF608: 1341 bases -> per-base (1341, 256), lm_head check maxdiff=0.0
+ENSG00000159307.20|ENST00000360835.9|SCUBE1: 2964 bases -> per-base (2964, 256), lm_head check maxdiff=0.0
+ENSG00000186265.10|ENST00000334529.10|BTLA: 867 bases -> per-base (867, 256), lm_head check maxdiff=0.0
+ENSG00000150527.18|ENST00000396158.6|MIA2: 2427 bases -> per-base (2427, 256), lm_head check maxdiff=0.0
+ENSG00000163221.9|ENST00000368737.5|S100A12: 276 bases -> per-base (276, 256), lm_head check maxdiff=0.0
+ENSG00000180316.13|ENST00000636260.2|PNPLA1: 1716 bases -> per-base (1716, 256), lm_head check maxdiff=0.0
+ENSG00000126016.17|ENST00000371962.5|AMOT: 2556 bases -> per-base (2556, 256), lm_head check maxdiff=0.0
+ENSG00000152078.10|ENST00000370203.9|TLCD4: 789 bases -> per-base (789, 256), lm_head check maxdiff=0.0
+ENSG00000162641.20|ENST00000370001.8|AKNAD1: 2508 bases -> per-base (2508, 256), lm_head check maxdiff=0.0
+ENSG00000102218.6|ENST00000218340.4|RP2: 1050 bases -> per-base (1050, 256), lm_head check maxdiff=0.0
+ENSG00000198336.9|ENST00000572316.5|MYL4: 591 bases -> per-base (591, 256), lm_head check maxdiff=0.0
+ENSG00000179218.15|ENST00000316448.10|CALR: 1251 bases -> per-base (1251, 256), lm_head check maxdiff=0.0
+ENSG00000105173.14|ENST00000262643.8|CCNE1: 1230 bases -> per-base (1230, 256), lm_head check maxdiff=0.0
+ENSG00000171222.11|ENST00000615116.1|SCAND1: 537 bases -> per-base (537, 256), lm_head check maxdiff=0.0
+ENSG00000162782.16|ENST00000367614.5|TDRD5: 2943 bases -> per-base (2943, 256), lm_head check maxdiff=0.0
+ENSG00000107779.16|ENST00000635816.2|BMPR1A: 1596 bases -> per-base (1596, 256), lm_head check maxdiff=0.0
+ENSG00000149554.15|ENST00000711049.1|CHEK1: 1476 bases -> per-base (1476, 256), lm_head check maxdiff=0.0
+ENSG00000135316.20|ENST00000369622.8|SYNCRIP: 1869 bases -> per-base (1869, 256), lm_head check maxdiff=0.0
+ENSG00000131100.13|ENST00000253413.10|ATP6V1E1: 678 bases -> per-base (678, 256), lm_head check maxdiff=0.0
+ENSG00000240505.9|ENST00000261652.7|TNFRSF13B: 879 bases -> per-base (879, 256), lm_head check maxdiff=0.0
+ENSG00000244411.4|ENST00000398536.6|KRTAP5-7: 495 bases -> per-base (495, 256), lm_head check maxdiff=0.0
+ENSG00000172638.13|ENST00000307998.11|EFEMP2: 1329 bases -> per-base (1329, 256), lm_head check maxdiff=0.0
+ENSG00000010610.10|ENST00000011653.9|CD4: 1374 bases -> per-base (1374, 256), lm_head check maxdiff=0.0
+ENSG00000203797.12|ENST00000368924.9|DDO: 1023 bases -> per-base (1023, 256), lm_head check maxdiff=0.0
+ENSG00000147231.14|ENST00000372548.9|RADX: 2565 bases -> per-base (2565, 256), lm_head check maxdiff=0.0
+ENSG00000108669.18|ENST00000589768.6|CYTH1: 1197 bases -> per-base (1197, 256), lm_head check maxdiff=0.0
+ENSG00000066230.12|ENST00000644203.1|SLC9A3: 2667 bases -> per-base (2667, 256), lm_head check maxdiff=0.0
+ENSG00000144134.19|ENST00000409875.5|RABL2A: 714 bases -> per-base (714, 256), lm_head check maxdiff=0.0
+ENSG00000089050.16|ENST00000337227.9|RBBP9: 558 bases -> per-base (558, 256), lm_head check maxdiff=0.0
+
+d_model = 256, hidden_states returned = 6
+Cosine similarity between mean embeddings: min 0.9150, mean 0.9903, max 0.999998
+Smallest distance between two different sequences: 0.021395
+PASS  lm_head reproduces logits from hidden_states[-1]
+PASS  repeat run gives the same embedding
+PASS  different sequences give different embeddings
+Saved outputs/run_6943155/embeddings.pt and outputs/run_6943155/embeddings_meta.json
+Finished: Tue Nov 10 06:50:50 PM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Nov-10-2026 18:50:50
+Job ID:        6943155
+User ID:       wchen768
+Account:       coc
+Job name:      hyena-embed
+Resources:     cpu=4,gres/gpu:v100=1,mem=32G,node=1
+Rsrc Used:     cput=00:02:40,vmem=0,walltime=00:00:40,mem=1912876K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-010-31-0
+---------------------------------------

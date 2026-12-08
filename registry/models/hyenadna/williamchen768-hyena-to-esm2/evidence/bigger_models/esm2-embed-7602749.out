@@ -1,0 +1,60 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 21:21:56
+Job ID:    7602749
+User ID:   wchen768
+Account:   coc
+Job name:  esm2-embed
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+Job ID:  7602749
+Node:    atl1-1-03-012-28-0.pace.gatech.edu
+Started: Sun Dec  6 09:22:00 PM EST 2026
+Sun Dec  6 21:22:00 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.71.09              KMD Version: 615.71.09     CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:40:00.0 Off |                    0 |
+| N/A   29C    P0             70W /  560W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+torch: 2.5.1+cu121
+transformers: 5.17.0
+Device: cuda NVIDIA H100 80GB HBM3
+Model: facebook/esm2_t30_150M_UR50D
+Model revision (commit SHA): a695f6045e2e32885fa60af20c13cb35398ce30c
+Read 2000 proteins from data2000/genes_protein.fasta
+embedded 2000 proteins in 62.3s
+lm_head check: max diff over all proteins = 0.0
+d_model = 640
+Cosine similarity between mean embeddings: min 0.3265, mean 0.8876, max 1.000000
+Smallest distance between two different proteins: 0.003383
+PASS  lm_head reproduces logits from last_hidden_state
+PASS  repeat run gives the same embedding
+PASS  different proteins give different embeddings
+Saved outputs/run_7602749/esm2_embeddings.pt and outputs/run_7602749/esm2_embeddings_meta.json
+Finished: Sun Dec  6 09:25:20 PM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 21:25:20
+Job ID:        7602749
+User ID:       wchen768
+Account:       coc
+Job name:      esm2-embed
+Resources:     cpu=4,gres/gpu:h100=1,mem=32G,node=1
+Rsrc Used:     cput=00:13:40,vmem=0,walltime=00:03:25,mem=2181224K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-012-28-0
+---------------------------------------

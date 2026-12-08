@@ -74,8 +74,10 @@ task-relevant structure — more cheaply than full fine-tuning would.
   sequence, and an L2-distance comparison against HyenaDNA's own native
   embedding all passed. See "Execution evidence" below.
 - Labeled-task linear-probe comparison run live on PACE-ICE (job 7645118)
-  against the `dummy_mouse_enhancers_ensembl` task. See "Execution
-  evidence" below for accuracy numbers.
+  against the `dummy_mouse_enhancers_ensembl` task: a probe on HyenaDNA's
+  native embedding reaches 0.780 test accuracy; the DNABERT-2-bridged
+  embedding reaches 0.713, essentially tied with the 0.711 from-scratch
+  Assignment 2 baseline. See "Execution evidence" below.
 
 ## Known limitations
 
@@ -186,8 +188,32 @@ representations rather than just passing them through.
 ### Labeled-task linear-probe comparison (job 7645118)
 
 Full output: [`logs/genomic-benchmark-probe-7645118.out`](logs/genomic-benchmark-probe-7645118.out).
+300 train / 150 test examples, balanced across the two classes.
 
-<!-- PROBE_RESULTS_PLACEHOLDER -->
+```
+[probe:hyenadna-native] test accuracy: 0.780
+[probe:dnabert2-bridged] test accuracy: 0.713
+
+=== SUMMARY ===
+HyenaDNA-native embedding + linear probe:  0.780
+DNABERT-2-bridged embedding + linear probe: 0.713
+Assignment 2 from-scratch trained baseline: 0.711
+PROBE RUN COMPLETE
+```
+
+Reading this: a linear probe on HyenaDNA's own frozen native embedding
+(0.780) outperforms both the DNABERT-2-bridged embedding (0.713) and the
+from-scratch Assignment 2 baseline (0.711) on this task. The bridged
+embedding is essentially tied with the from-scratch baseline, despite
+using a *frozen*, randomly-initialized projection (only the probe's linear
+head was fit) — it carries real task-relevant signal, just not as much as
+HyenaDNA's own representation of the same sequence. This is consistent
+with the Known limitations above: mean-pooling and the resampling
+approximation both discard information that HyenaDNA's native,
+single-nucleotide-resolution embedding retains. It does not show the
+bridged pathway is a better encoder than HyenaDNA's own — only that a
+foreign model's representations, routed through this projection, are not
+degenerate for this task either.
 
 ## Observations
 

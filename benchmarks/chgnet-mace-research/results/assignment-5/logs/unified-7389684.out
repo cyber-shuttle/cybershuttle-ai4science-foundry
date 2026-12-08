@@ -1,0 +1,112 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-27-2026 17:22:02
+Job ID:    7389684
+User ID:   sdandibhotla3
+Account:   coc
+Job name:  unified-mlip
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+inputs/mptrj_subset.json: OK
+Environment snapshot: results/unified-7389684/chgnet
+Environment snapshot: results/unified-7389684/mace
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cuda
+chgnet/smoke 7/7 successful
+{
+  "finite_shapes_and_conversion": {
+    "pass": true,
+    "structures": 7,
+    "properties": [
+      "energy",
+      "forces",
+      "stress"
+    ]
+  },
+  "translation_ev_per_atom": {
+    "observed": 0.0,
+    "tolerance": 0.001,
+    "pass": true
+  },
+  "net_force_ev_per_angstrom": {
+    "observed": 2.6863450374185958e-08,
+    "tolerance": 0.1,
+    "pass": true
+  },
+  "force_derivative_ev_per_angstrom": {
+    "analytic": -0.3081681430339813,
+    "central_difference": -0.3070831298828125,
+    "observed": 0.0010850131511688232,
+    "tolerance": 0.16540840715169905,
+    "pass": true
+  },
+  "stress_derivative_gpa": {
+    "analytic": 2.4124813874562583,
+    "central_difference": 2.4118825347403354,
+    "observed": 0.0005988527159228596,
+    "tolerance": 0.6206240693728129,
+    "pass": true
+  }
+}
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Default dtype float32 does not match model dtype float64, converting models to float32.
+mace/smoke 7/7 successful
+{
+  "finite_shapes_and_conversion": {
+    "pass": true,
+    "structures": 7,
+    "properties": [
+      "energy",
+      "forces",
+      "stress"
+    ]
+  },
+  "translation_ev_per_atom": {
+    "observed": 0.0,
+    "tolerance": 0.001,
+    "pass": true
+  },
+  "net_force_ev_per_angstrom": {
+    "observed": 6.2509716281853e-08,
+    "tolerance": 0.1,
+    "pass": true
+  },
+  "force_derivative_ev_per_angstrom": {
+    "analytic": -0.23685643076896667,
+    "central_difference": -0.2368927001953125,
+    "observed": 3.6269426345825195e-05,
+    "tolerance": 0.16184463500976562,
+    "pass": true
+  },
+  "stress_derivative_gpa": {
+    "analytic": 2.9853034563110796,
+    "central_difference": 2.9854996284488635,
+    "observed": 0.00019617213778388987,
+    "tolerance": 0.649265172815554,
+    "pass": true
+  }
+}
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cuda
+chgnet/benchmark 24/24 successful
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Default dtype float32 does not match model dtype float64, converting models to float32.
+mace/benchmark 24/24 successful
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cuda
+chgnet/perturbation 36/36 successful
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Default dtype float32 does not match model dtype float64, converting models to float32.
+mace/perturbation 36/36 successful
+---------------------------------------
+Begin Slurm Epilog: Nov-27-2026 17:23:50
+Job ID:        7389684
+User ID:       sdandibhotla3
+Account:       coc
+Job name:      unified-mlip
+Resources:     cpu=4,gres/gpu:rtx_6000=1,mem=16G,node=1
+Rsrc Used:     cput=00:07:16,vmem=0,walltime=00:01:49,mem=178052K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-5-0
+---------------------------------------

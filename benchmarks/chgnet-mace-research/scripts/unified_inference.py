@@ -113,7 +113,7 @@ def smoke_validation(rows: list[dict], structures: dict[str, Structure]) -> dict
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", choices=("chgnet", "mace"))
-    parser.add_argument("mode", choices=("smoke", "benchmark", "perturbation"))
+    parser.add_argument("mode", choices=("smoke", "benchmark", "perturbation", "bond-sweep", "disagreement"))
     parser.add_argument("--input", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
@@ -127,6 +127,8 @@ def main() -> None:
     synchronize = torch.cuda.synchronize if cuda else lambda: None
     payload = json.loads(args.input.read_text())
     structures = {row["id"]: Structure.from_dict(row["structure"]) for row in payload["records"]}
+    if not structures or len(structures) != len(payload["records"]):
+        raise ValueError("Expected nonempty input with unique structure IDs")
     repeats = 3 if args.mode == "benchmark" else 1
     synchronize()
     start = time.perf_counter()

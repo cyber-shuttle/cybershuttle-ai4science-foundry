@@ -19,14 +19,14 @@ def read_json(path):
     return json.loads(path.read_text())
 
 
-def read_predictions(run, mode):
-    input_path = run / "inputs" / f"{mode}.json"
+def read_predictions(run, mode, *, input_name=None, output_name=None):
+    input_path = run / "inputs" / f"{input_name or mode}.json"
     inputs = read_json(input_path)
     digest = sha256_file(input_path)
     ids = [case["id"] for case in inputs["records"]]
     results = {}
     for model in MODELS:
-        result = read_json(run / model / f"{mode}.json")
+        result = read_json(run / model / f"{output_name or mode}.json")
         if (result["model"], result["mode"], result["input_sha256"]) != (model, mode, digest):
             raise ValueError(f"Incompatible run metadata for {model}/{mode}")
         if [row["id"] for row in result["rows"]] != ids or len(set(ids)) != len(ids):

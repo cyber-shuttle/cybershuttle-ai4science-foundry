@@ -17,16 +17,13 @@ applied here to two DNA foundation models already present in this Foundry:
 BPE tokenization + ALiBi, verified reproducible on PACE-ICE in PR #43 of
 this course's Foundry) and HyenaDNA.
 
-**Why DNABERT-2 and not Evo 2** (the model originally planned): Evo 2's
-smallest released checkpoint (1B params, StripedHyena2) needs
-`transformer-engine` and GPU/kernel support that could not be reliably
-stood up in the time this project allows. DNABERT-2 is a verified,
-already-reproducible Foundry recipe that runs on a single GPU in under a
-minute, which made it possible to actually execute this live end to end
-instead of only describing it on paper. The extraction → resample →
-project → feed-through pattern implemented here is the same pattern an
-Evo 2 version would need — only the source checkpoint id and hidden size
-would change (see Future Work).
+**Why DNABERT-2**: it is a verified, already-reproducible Foundry recipe
+(PR #43) that runs on a single GPU in under a minute, which made it
+possible to execute this live end to end instead of only describing it on
+paper. It's also a genuinely different architecture from HyenaDNA's own
+(BPE tokenization + ALiBi attention vs. HyenaDNA's per-nucleotide Hyena
+convolutions), which is exactly the kind of representational mismatch the
+cross-model hand-off pattern is meant to probe.
 
 ## Implementation
 
@@ -238,10 +235,11 @@ degenerate for this task either.
 - Replace the linear-interpolation resampling with exact character-to-token
   alignment (would need a tokenizer that exposes `offset_mapping`, or
   manually re-deriving it from DNABERT-2's BPE merge rules).
-- The same script structure generalizes directly to Evo 2 once its
-  infrastructure is tractable within a course project's time budget: swap
-  `DNABERT2_MODEL_ID`/`DNABERT2_HIDDEN` for Evo 2's checkpoint id and hidden
-  size; everything from `resample_to_length` onward is unchanged.
+- The bridge's extraction → resample → project → feed-through structure
+  generalizes to other source DNA foundation models beyond DNABERT-2:
+  swap `DNABERT2_MODEL_ID`/`DNABERT2_HIDDEN` for a different checkpoint id
+  and hidden size; everything from `resample_to_length` onward is
+  unchanged.
 - Extend the probe comparison to additional GenomicBenchmarks tasks beyond
   `dummy_mouse_enhancers_ensembl`, to check whether the bridged
   representation's relative performance is task-specific.

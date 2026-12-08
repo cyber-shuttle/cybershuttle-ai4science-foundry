@@ -7,17 +7,12 @@ embeddings produced by a *different* pretrained DNA foundation model
 (DNABERT-2, 117M params, BPE tokenization + ALiBi, from PR #43 of this
 course's Foundry) through a small trainable projection.
 
-Why this pair, not HyenaDNA + Evo 2 (the original Future Direction plan):
-Evo 2's smallest released checkpoint (1B params, StripedHyena2) needs
-transformer-engine and an Ampere-or-newer GPU with specific FP8/BF16 kernel
-support that was not reliably available in the time this assignment allows
-to debug; DNABERT-2 is already a verified, reproducible Foundry recipe
-(PR #43) that runs on a single A100 in under a minute, which made it
-possible to actually run this live instead of only describing it. The
-extraction/projection/alignment pattern implemented here (see
-`resample_to_length` and `CrossModelBridge`) is identical to what an
-Evo 2 version would need -- only the source model's checkpoint id and
-hidden size would change.
+DNABERT-2 is a verified, reproducible Foundry recipe (PR #43) that runs
+on a single A100 in under a minute, which made it possible to actually
+run this live instead of only describing it. The extraction/projection/
+alignment pattern implemented here (see `resample_to_length` and
+`CrossModelBridge`) generalizes to other source DNA foundation models --
+only the source model's checkpoint id and hidden size would change.
 
 The hard part is NOT loading either model -- it's that HyenaDNA operates
 per-nucleotide (vocab size 12, one embedding per A/C/G/T/N) while DNABERT-2

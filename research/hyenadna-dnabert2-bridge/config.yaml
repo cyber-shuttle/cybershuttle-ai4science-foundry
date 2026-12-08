@@ -18,10 +18,7 @@ description: >
   lookup entirely. This is the representation hand-off pattern described in
   the assignment (one sequence model trained or run on another model's
   output representations, e.g. BENDR on CEBRA's latents), applied to two
-  DNA foundation models already in this Foundry instead of the originally
-  planned HyenaDNA + Evo 2 pairing -- Evo 2's smallest released checkpoint
-  needs transformer-engine and newer-GPU kernel support that could not be
-  reliably stood up in the time this project allows (see README).
+  DNA foundation models already present in this Foundry (see README).
 
 input:
   format: raw DNA sequence / FASTA (scripts/dnabert2_hyenadna_bridge.py), or

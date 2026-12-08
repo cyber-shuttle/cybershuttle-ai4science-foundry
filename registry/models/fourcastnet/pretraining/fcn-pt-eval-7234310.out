@@ -1,0 +1,39 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 22:14:25
+Job ID:    7234310
+User ID:   xyang654
+Account:   coc
+Job name:  fcn-pt-eval
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+date: 2026-11-21T22:14:31-05:00  host: atl1-1-02-011-31-0.pace.gatech.edu  job: 7234310  repo commit: 73a961989feed25689f432def6143b76ad814fc0
+test year 2018: 40 start dates, every 9 days
+/storage/ice1/5/3/xyang654/foundry/scripts/fourcastnet_pretrain_eval.py:71: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(os.path.join(run, args.ckpt), map_location=dev)
+16y: checkpoint step 10000, 6.8 epochs, finite True
+1y: checkpoint step 10000, 109.7 epochs, finite True
+2y: checkpoint step 10000, 54.8 epochs, finite True
+4y: checkpoint step 10000, 27.4 epochs, finite True
+8y: checkpoint step 10000, 13.7 epochs, finite True
+Test year 2018, 40 start dates, 1.5° grid, lat-weighted RMSE / ACC
+
+model               z500 24h        z500 72h       z500 120h        t850 24h        t850 72h       t850 120h
+persistence    588.47 0.832    932.24 0.579   1031.08 0.478      2.99 0.815      4.19 0.639      4.44 0.593 
+16y            389.23 0.929   1529.59 0.417   2344.22 0.173      2.08 0.913      6.65 0.474      9.68 0.226 
+1y             423.55 0.917   1570.29 0.398   2341.53 0.141      2.20 0.904      6.85 0.460      9.19 0.222 
+2y             406.32 0.923   1571.51 0.399   2380.93 0.150      2.14 0.908      6.90 0.462      9.44 0.226 
+4y             397.39 0.926   1550.16 0.404   2402.19 0.147      2.10 0.911      6.67 0.471      9.31 0.230 
+8y             392.95 0.928   1522.73 0.418   2329.35 0.168      2.09 0.912      6.66 0.474      9.41 0.239 
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 22:18:27
+Job ID:        7234310
+User ID:       xyang654
+Account:       coc
+Job name:      fcn-pt-eval
+Resources:     cpu=4,gres/gpu:v100=1,mem=32G,node=1
+Rsrc Used:     cput=00:16:08,vmem=0,walltime=00:04:02,mem=4927M,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-011-31-0
+---------------------------------------

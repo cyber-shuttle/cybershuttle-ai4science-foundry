@@ -1,0 +1,31 @@
+{
+  "data_source": "synthetic_fallback",
+  "adapter_mode": "repeat",
+  "weight_mode": "random_init_no_checkpoints",
+  "encoder_ckpt_found": false,
+  "contextualizer_ckpt_found": false,
+  "device": "cpu",
+  "adapted_shape": [
+    128,
+    20,
+    512
+  ],
+  "intermediate_feature_shape": [
+    128,
+    512
+  ],
+  "logits_shape": [
+    128,
+    2
+  ],
+  "all_finite_features": true,
+  "all_finite_logits": true,
+  "linear_probe": {
+    "probe_acc": 1.0,
+    "probe_f1": 0.9999999998076923
+  },
+  "baseline_1d_cnn": {
+    "cnn_acc": 1.0,
+    "cnn_f1": 0.9999999995454545
+  }
+}

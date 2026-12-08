@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schemas/execution_recipe.schema.json
+
+id: fourcastnet-pretrain-era5-1.5deg
+name: FourCastNet — pretraining from scratch at 1.5°, data scaling
+model: fourcastnet
+task: training
+description: >
+  Trains the NVlabs AFNO architecture from scratch on 1, 2, 4, 8 or 16 years
+  of 1.5° ERA5 and scores each model on 2018 against ERA5 and persistence.
+  Depends on the inference recipe (fourcastnet-inference-era5) for the env.
+
+input:
+  format: ERA5, 20 channels, 1.5° (121 × 240, south pole row dropped), 6-hourly
+  source: gs://weatherbench2/datasets/era5/1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr
+  years: train 2000–2015, valid 2016, test 2018
+
+output:
+  checkpoints: $PRETRAIN_DIR/runs/<N>y-<jobid>/best_ckpt.pt (about 250 MB, not committed)
+  logs: registry/models/fourcastnet/pretraining/runs/<N>y-<jobid>/{config.json,log.csv}
+  evaluation: results.txt, rmse_vs_lead.png, rmse_vs_years.png, loss_curves.png in registry/models/fourcastnet/pretraining/eval-<jobid>/
+
+environment:
+  config: scripts/fourcastnet_research_config.env
+  setup_script: scripts/fourcastnet_setup_env.sh
+
+steps:
+  - name: prefetch
+    description: One year of 1.5° ERA5 per array task, then normalization stats (CPU jobs).
+    script: scripts/fourcastnet_pretrain_data.sbatch
+
+  - name: train
+    description: Train one model on N years.
+    script: scripts/fourcastnet_pretrain.sbatch
+    args:
+      years: [1, 2, 4, 8, 16]
+      steps: [10000, 40000]
+
+  - name: evaluate
+    description: Lat-weighted RMSE and ACC vs ERA5 and persistence, 40 start dates in 2018.
+    script: scripts/fourcastnet_pretrain_eval.sbatch
+
+resource_requirements:
+  gpu_count: 1
+  gpu_memory_gb: 12
+  ram_gb: 96
+  recommended_gpu: V100 or A100
+  storage_gb: 65
+  runtime: about 1.5 h for 10k steps, 6 h for 40k steps on a V100
+
+compatible_resource_profiles:
+  - resource-profiles/pace-ice/coc-gpu-a100.yaml
+
+compatible_optimization_profiles: []
+
+slurm_example: |
+  source scripts/fourcastnet_research_config.env
+  for n in $PRETRAIN_SIZES; do sbatch scripts/fourcastnet_pretrain.sbatch $n; done
+  sbatch scripts/fourcastnet_pretrain_eval.sbatch $PRETRAIN_DIR/runs/*y-*

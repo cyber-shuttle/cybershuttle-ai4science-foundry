@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../../../../schemas/model.schema.json
+
+id: poseidon-t
+name: Poseidon-T
+description: >
+  Transformer-based foundation model for scientific machine learning and
+  PDE surrogate modeling. This contribution adapts Poseidon-T to rectangular
+  40x100 electrostatic resistive tomography (ERT) fields.
+domain:
+  - physics
+  - computational-science
+  - partial-differential-equations
+model_family:
+  - vision-transformer
+  - swin-transformer
+  - scientific-foundation-model
+  - operator-learning
+tasks:
+  - fine-tuning
+  - training
+  - evaluation
+upstream:
+  huggingface: camlab-ethz/Poseidon-T
+  github: https://github.com/camlab-ethz/Poseidon
+  paper: https://arxiv.org/abs/2405.19101
+lifecycle:
+  supported_stages:
+    - fine-tuning
+    - training
+    - evaluation
+datasets:
+  recommended:
+    - custom-pde-datasets
+  supported:
+    - electrostatic-resistive-tomography-ert
+readiness:
+  registry_status: candidate
+  nexus_validation: untested
+  benchmark_status: not-started
+  optimization_status: not-started
+  workflow_status: draft
+notes: >
+  The ERT adaptation uses two input channels (normalized current injection
+  field and reciprocal conductivity coefficient) and one output channel
+  (electric potential). The rectangular 40x100 grid requires modifications
+  to the upstream square-grid assumptions. CPU smoke testing has passed;
+  full GPU training and benchmark measurements are pending.

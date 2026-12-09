@@ -1,0 +1,228 @@
+# yaml-language-server: $schema=../../../schemas/benchmark.schema.json
+
+id: openfold3-expanse-v100-mcl1
+name: "OpenFold 3 on SDSC Expanse V100: MCL1 protein-ligand ensemble benchmark"
+model: openfold3
+model_version: "0.4.5"
+status: complete
+date_run: "2026-08-14"
+submitted_by: Andrea Zonca
+
+description: >
+  Benchmark of OpenFold 3 protein-ligand ensemble inference on a single
+  NVIDIA V100 32 GB of SDSC Expanse (gpu-shared partition, Slurm job
+  53383743, charge account sdp173). Workload: the official MCL1
+  protein-ligand example (4 protein chains, ATP ligands, small molecule
+  inhibitor), 4 seeds x 5 diffusion samples = 20 independent predictions,
+  real MSAs from the ColabFold server, OpenFold3-preview2 weights
+  (of3-p2-155k.pt). Reproduced 2026-12-05 on the same hardware with the
+  current release (openfold3 0.5.1, OpenBind-0 weights) as a 5-sample
+  MSA-free smoke test, see the reproduction section.
+
+environment:
+  resource_profile: resource-profiles/access/expanse-v100.yaml
+  container: null
+  software:
+    openfold3_version: "0.4.5"
+    parameters: of3-p2-155k.pt (OpenFold3-preview2)
+    python_version: "3.13"
+    torch: cu126 wheels
+    msa_source: ColabFold server
+  hardware_notes: 1x NVIDIA V100 32 GB (sm_70), 10 CPU cores, 64 GB RAM requested, gpu-shared partition, low_mem preset
+
+infrastructure:
+  ensemble_20_predictions:
+    runtime_min: 24.22
+    walltime_exact: "24 min 13 s"
+    completed_predictions: 20
+    failed_predictions: 0
+    runtime_per_prediction_min: 1.21
+    notes: single GPU, seeds 42/1337/2024/2026 x 5 diffusion samples, real MSAs
+  smoke_test_msa_free:
+    runtime_s: 195.9
+    samples: 5
+    notes: 1 seed, MSA-free, OpenFold3-preview2 weights, measured 2026-08
+
+science_metrics:
+  confidence_all_20_predictions:
+    avg_plddt: "75.3-76.6"
+    ptm: "0.29-0.35"
+    iptm: "0.12-0.19"
+    sample_ranking_score: "0.156-0.226"
+    msa_free_comparison: "avg_plddt about 47 MSA-free versus 75 to 77 with real MSAs"
+  pose_consistency_19_measured_predictions:
+    description: >
+      Ligand RMSD to the top-ranked prediction after Kabsch superposition on
+      protein C-alpha; the reference prediction is excluded from all
+      statistics because its RMSD to itself is 0 by definition.
+    ligand_rmsd_angstrom: "median 16.5, range 7.2-35.3"
+    protein_ca_rmsd_identity_assignment_angstrom: "median 25.2, range 16.3-30.0"
+    protein_ca_rmsd_best_of_24_chain_assignments_angstrom: "median 14.3, range 2.4-24.2"
+    protein_rmsd_note: >
+      The official example carries 4 identical MCL1 copies that permute
+      across samples; the best-of-24 line controls for that artifact.
+    corr_sample_ranking_score_vs_ligand_rmsd:
+      pearson: -0.46
+      n: 19
+      statistic: Pearson (recomputed -0.4582 from the archived per-prediction table)
+      interpretation: higher-confidence predictions place the ligand more consistently, moderate effect
+  crystal_comparison_vs_5fdr:
+    description: >
+      Protein-only comparison against the experimental structure 5FDR,
+      measured for all 20 predictions (external reference, so there is no
+      by-definition point to exclude). The query's residues 2-156 match the
+      crystal's resolved 171-325 exactly by sequence alignment (155/155).
+      No ligand pose is compared and none can be: the example's ligands are
+      three ATPs and a 12-heavy-atom tropane acetate, while 5FDR's ligand
+      5X3 is a 44-atom sulfonamide. The "5FDR context" of the official
+      example is the protein, not the ligand set.
+    intra_chain_lddt_ca: "median 0.939, range 0.917-0.955 (n=20)"
+    protein_ca_rmsd_best_of_24_assignments_angstrom: "median 19.7, range 12.2-22.7 (n=20)"
+    interpretation: >
+      The individual MCL1 chains fold accurately (intra-chain lDDT-C-alpha
+      about 0.94, the same metric family as the published OpenFold CAMEO
+      evaluation; Ahdritz et al., Nature Methods 21, 1514-1524, 2024,
+      doi 10.1038/s41592-024-02272-z), while the arrangement of the four
+      identical copies does not reproduce the crystal assembly and
+      dominates the RMSD, mirroring the internal best-permutation
+      diagnostic.
+    corr_sample_ranking_score_vs_lddt_ca: -0.35
+    corr_sample_ranking_score_vs_protein_rmsd: -0.15
+    correlation_statistic: "Pearson; both computed over all 20 predictions (external reference, no exclusion)"
+    added: "2026-12-05, crystal mode of analyze_ensemble.py (5FDR.pdb from RCSB)"
+  correction_note: >
+    Version 1.0 of the analysis reported corr = -0.58 over 20 predictions:
+    the superposition routine applied the Kabsch rotation transposed and
+    compared centered against uncentered coordinates, and the correlation
+    counted the reference prediction against itself. Corrected in
+    zonca/openfold3-mcl1-expanse commit 5b72968 and republished as Zenodo
+    v1.1; v1.0 remains citable for provenance. The predictions and all
+    confidence metrics are unchanged by the correction.
+
+reproduction_2026_12_05:
+  purpose: validate the recipe with the current release and current default weights
+  job: 56265204
+  partition: gpu-debug
+  node: exp-7-59
+  software:
+    openfold3_version: "0.5.1"
+    parameters: of3-ob-2025-06-30-174k.pt (OpenBind-0)
+    python_version: "3.13.18"
+    torch: 2.14.1+cu126
+    pytorch_lightning: "2.6.6"
+    biotite: "2.0.0"
+    numpy: "2.5.5"
+  result:
+    completed_predictions: 5
+    failed_queries: 0
+    prediction_runtime_s: 207.4
+    total_walltime: "8 min 40 s (env activation + model load + prediction)"
+    runtime_delta_vs_august_smoke: "+5.9% (207.4 s versus 195.9 s)"
+    msa_free_avg_plddt: "55.7-63.0 (versus about 47 with OpenFold3-preview2)"
+  environment_freeze: >
+    Full pip freeze of the validated environment (100 packages) in this
+    repository as env_freeze_2026-12-05.txt, next to this record (byte-identical
+    copy in zonca/openfold3-mcl1-expanse); openfold3 declares its dependencies
+    unpinned, so the freeze is the reproducible artifact.
+  findings: >
+    The documented setup path needed one change for the current release:
+    setup_openfold --non-interactive fetches the OpenBind-0 default, while
+    the older documented curl download of of3-p2-155k.pt is unloadable by
+    0.5.1 (state-dict mismatch), and 0.4.5 does not run under
+    pytorch-lightning 2.6.x. Details in the recipe notes.
+
+mini_benchmark_2026_12_06:
+  description: >
+    Pre-registered mini-benchmark: criteria declared and committed before
+    the run, with two dated amendments also committed before the run (a
+    shorter walltime request, then a switch to MSA-free with adjusted
+    criteria after the ColabFold MSA server proved unreachable from SDSC
+    Expanse on 2026-12-06, verified from login and compute nodes by probe
+    job 56278933). Three queries from the open openfold-3 example inputs
+    plus a single-chain MCL1 variant (exact query definitions in
+    miniset_queries.json, next to this record); seed 42, 5 diffusion
+    samples each, OpenBind-0, MSA-free, gpu-debug, Slurm job 56279088,
+    11 min walltime for 15 predictions (about 44 s per prediction
+    including model load).
+  targets:
+    ubiquitin:
+      reference: 1UBQ (exact sequence match, 76/76)
+      top_ranked_lddt_ca: 0.812
+      top_ranked_protein_rmsd_angstrom: 2.38
+      outcome: PASS
+    pdb_7l39_t4_lysozyme_toluene:
+      reference: 7L39 (gapped alignment; toluene is the crystal MBN, altlocs A and C)
+      top_ranked_lddt_ca: 0.388
+      top_ranked_protein_rmsd_angstrom: 18.30
+      top_ranked_toluene_rmsd_angstrom: 5.68
+      outcome: lDDT FAIL, toluene pose PASS (5.68 A against the amended < 10 A)
+    mcl1_single:
+      reference: 5FDR protein chain A (offset alignment, 155/155)
+      top_ranked_lddt_ca: 0.568
+      top_ranked_protein_rmsd_angstrom: 12.97
+      outcome: FAIL (0.568 against >= 0.60, within 0.05 of the MSA-free 4-copy median 0.652)
+  criteria_outcomes:
+    completion_15_of_15: PASS
+    protein_accuracy_2_of_3_targets: FAIL   # only ubiquitin reached 0.60
+    toluene_pose_under_10_angstrom: PASS
+    single_chain_mcl1_within_0p05_of_4copy: FAIL
+    walltime_under_90_min: PASS             # 11 min
+  score: 3 of 5 criteria pass
+  interpretation: >
+    Reported as pre-registered outcomes without reinterpretation. MSA-free
+    mode folds the small, ultra-stable ubiquitin well (lDDT 0.81, 2.4 A,
+    uniform across the five samples) but not lysozyme or single-chain MCL1;
+    the August real-MSA ensemble reaches per-chain lDDT 0.939 on the same
+    MCL1 protein, so the gap is the MSA source, not the model. MSA-free
+    mode suits runtime and smoke validation, not accuracy-critical
+    predictions. In the single-chain MCL1 set the top-ranked sample was
+    not the best fold (0.568 versus 0.736), so confidence ranking is not a
+    reliable fold selector in this regime at n=5.
+  analysis: analyze_miniset.py (in this repository and in zonca/openfold3-mcl1-expanse); per-prediction table miniset_metrics.csv in the companion repository; pre-registration with both amendments in analysis/miniset_preregistration.md there; all of these are also in the Zenodo v1.2 archive
+
+offline_msa_test_2026_12_07:
+  purpose: demonstrate the two-stage offline MSA path on a cluster without egress
+  job: 56309625
+  partition: gpu-debug
+  node: exp-7-59
+  msa_source: >
+    local archive msas_colabfold_2026-12-07.tar.gz (Zenodo v1.3), fetched
+    2026-12-07 from the ColabFold server with run_openfold align-msa-server
+  egress_check: api.colabfold.com unreachable from the compute node (HTTP 000, checked inside the job)
+  software:
+    openfold3_version: "0.5.1"
+    parameters: of3-ob-2025-06-30-174k.pt (OpenBind-0)
+  result:
+    completed_predictions: 5
+    failed_queries: 0
+    prediction_runtime_s: 185.0
+    total_walltime: "18 min 55 s (the delta versus the 8 min 40 s MSA-free run is CPU-side featurization of the 1324-sequence alignment)"
+    avg_plddt: "73.56-74.71"
+  finding: >
+    First OpenBind-0 + real-MSA measurement: the archived MSAs lift avg_plddt
+    from the MSA-free 55.7-63.0 into the 73.6-74.7 range, matching the August
+    server-MSA quality (75-77 with OpenFold3-preview2). The accuracy path of
+    the recipe therefore runs on clusters without outbound access to the MSA
+    server. Same node, env and runner config as reproduction_2026_12_05, so
+    the values are directly comparable. Run script and Slurm logs in
+    zonca/openfold3-mcl1-expanse (scripts/run_msa_offline.slurm,
+    analysis/joblogs/msa_offline_56309625.out/.err).
+
+cost_and_energy:
+  ensemble_gpu_hours: 0.40
+  smoke_reproduction_gpu_hours: 0.14
+  notes: >
+    Expanse is an ACCESS-allocated resource with no per-hour charge, so no
+    USD cost is reported. The 2026-12-05 reproduction session, including
+    three instructive failed attempts, used about 0.3 GPU-hours in total.
+
+provenance:
+  predictions_archive: https://doi.org/10.5281/zenodo.21926058
+  archive_note: concept DOI, always the latest version; v1.3 is 10.5281/zenodo.24946206 (adds the ColabFold MSA archive msas_colabfold_2026-12-07.tar.gz for offline use, and documents that analysis_and_msas.tar.gz never contained MSA files), v1.2 is 10.5281/zenodo.24918147 (adds the mini-benchmark predictions, pre-registration, verification script, reference structures and job logs), v1.1 is 10.5281/zenodo.24812128 (corrected analysis), v1.0 is 10.5281/zenodo.21926059 (original, kept for provenance)
+  per_prediction_table: mcl1_ensemble_metrics.csv (20 rows, one per prediction, in the Zenodo record and the HuggingFace dataset)
+  verification: "every reported metric is re-derived and matched by registry/models/openfold3/scripts/verify_results.py in this repository (independent implementations: biotite superposition, Hungarian-assignment ligand RMSD, Kabsch known-rotation recovery, lDDT cross-implementation against scipy cdist)"
+  huggingface_dataset: https://huggingface.co/datasets/zonca/openfold3-mcl1-expanse
+  companion_repository: https://github.com/zonca/openfold3-mcl1-expanse
+  documentation: "Blog post: Running AlphaFold3 and OpenFold3 protein-ligand structure prediction on SDSC Expanse (https://www.zonca.dev/posts/2026-08-13-alphafold3-openfold3-protein-ligand-expanse.html)"
+  dataset_license: CC-BY-4.0
+  model_license: Apache-2.0 (code and weights)

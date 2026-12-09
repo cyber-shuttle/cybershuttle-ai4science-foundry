@@ -1,0 +1,46 @@
+{
+	"queries": {
+		"ubiquitin": {
+			"chains": [
+				{
+					"molecule_type": "protein",
+					"chain_ids": ["A"],
+					"sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG"
+				}
+			]
+		},
+		"pdb_7L39": {
+			"chains": [
+				{
+					"molecule_type": "protein",
+					"chain_ids": ["A"],
+					"sequence": "MNIFEMLRIDEGLRLKIYKDTEGYYTIGIGHLLTKSPSLNAAKSELDKAIGRNCNGVITKDEAEKLFNQDVDAAVRGILRNAKLKPVYDSLDAVRRCAAINMVFQMGETGVAGFTNSLRMLQQKRWDEAAVNLAKSRWYNQTPNRAKRVITTFRTGTWDAYKNL"
+				},
+				{
+					"molecule_type": "ligand",
+					"chain_ids": "X",
+					"smiles": "Cc1ccccc1"
+				}
+			]
+		},
+		"mcl1_single": {
+			"chains": [
+				{
+					"molecule_type": "protein",
+					"chain_ids": ["A"],
+					"sequence": "GDDELYRQSLEIISRYLREQATGAKDTKPMGRSGATSRKALETLRRVGDGVQRNHETAFQGMLRKLDIKNEDDVKSLSRVMIHVFSDGVTNWGRIVTLISFGAFVAKHLKTINQESCIEPLAESITDVLVRTKRDWLVKQRGWDGFVEFFHVEDLEGG"
+				},
+				{
+					"molecule_type": "ligand",
+					"chain_ids": ["F", "G", "H"],
+					"ccd_codes": "ATP"
+				},
+				{
+					"molecule_type": "ligand",
+					"chain_ids": "Z",
+					"smiles": "CC(=O)OC1C[NH+]2CCC1CC2"
+				}
+			]
+		}
+	}
+}

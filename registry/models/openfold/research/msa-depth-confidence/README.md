@@ -16,7 +16,7 @@ The PR #46 recipe runs OpenFold v2.2.0 monomer inference on PACE ICE and was val
 |---|---|---|
 | baseline: example MSA, full ColabFold MSA, single sequence, 5 targets (11 predictions) | 7248505 | done, `results/run-7248505/` |
 | per-residue pLDDT vs per-residue CA error on the baseline predictions | rescored from 7248505 | done, `results/run-7248505/per_residue.csv` and `summary.md` |
-| MSA depth: 1, 16, 128, 1024 sequences, 5 targets (20 predictions) | not run yet | prepared: `subsample_msa.py` and `jobs/depth.sbatch` are tested up to the GPU step; first item in the handoff list |
+| MSA depth: 1, 16, 128, 1024 sequences, 5 targets (20 predictions) | not run yet | prepared: `subsample_msa.py` and `jobs/depth.sbatch` are written (subsampling checked locally, GPU step not run); first item in the handoff list |
 
 Main baseline findings (details in `results/run-7248505/summary.md`):
 

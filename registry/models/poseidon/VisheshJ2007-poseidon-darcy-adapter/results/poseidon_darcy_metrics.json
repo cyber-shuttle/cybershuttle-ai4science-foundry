@@ -1,0 +1,90 @@
+{
+  "model_id": "camlab-ethz/Poseidon-T",
+  "device": "cuda",
+  "hardware": "Quadro RTX 6000",
+  "dataset_source": "synthetic_seeded_16x16",
+  "num_samples": 8,
+  "base_model_load_time_sec": 6.7506,
+  "fno_baseline_ref_rel_l2": 0.0777,
+  "experiments": [
+    {
+      "mode": "zero_pad",
+      "input_shape": [
+        8,
+        1,
+        16,
+        16
+      ],
+      "adapted_shape": [
+        8,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        8,
+        4,
+        128,
+        128
+      ],
+      "min": -0.0317,
+      "max": 0.891,
+      "mean": 0.1286,
+      "rel_l2_vs_darcy": null,
+      "fwd_time_sec": 24.055
+    },
+    {
+      "mode": "repeat",
+      "input_shape": [
+        8,
+        1,
+        16,
+        16
+      ],
+      "adapted_shape": [
+        8,
+        4,
+        128,
+        128
+      ],
+      "output_shape": [
+        8,
+        4,
+        128,
+        128
+      ],
+      "min": -0.491,
+      "max": 1.5764,
+      "mean": 0.4573,
+      "rel_l2_vs_darcy": null,
+      "fwd_time_sec": 0.0611
+    },
+    {
+      "mode": "head_adapt_1ch (finetune_steps=20)",
+      "head_load_time_sec": 0.8215,
+      "input_shape": [
+        8,
+        1,
+        16,
+        16
+      ],
+      "adapted_shape": [
+        8,
+        1,
+        128,
+        128
+      ],
+      "output_shape": [
+        8,
+        1,
+        128,
+        128
+      ],
+      "min": -6.1363,
+      "max": 6.0644,
+      "mean": 0.1922,
+      "rel_l2_vs_darcy": null,
+      "fwd_time_sec": 0.2894
+    }
+  ]
+}

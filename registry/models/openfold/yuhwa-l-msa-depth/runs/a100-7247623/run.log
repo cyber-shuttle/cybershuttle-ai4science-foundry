@@ -1,0 +1,691 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-23-2026 02:26:29
+Job ID:    7247623
+User ID:   ylee3055
+Account:   coc
+Job name:  bash
+Partition: coc-gpu
+QOS:       
+---------------------------------------
+name, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, 40960 MiB
+9OUF_A/bfd_uniref_hits.a3m: kept 1 sequences
+9OUF_A/mgnify_hits.sto: kept 1 sequences
+9OUF_A/uniref90_hits.sto: kept 1 sequences
+=== 9OUF_A (159 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-1/9OUF_A ===
+[2026-11-23 02:29:01,549] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9OUF_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-1...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9OUF_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 21.582335635088384
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-1/9OUF_A/predictions/9OUF_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9OUF_A: ok ===
+     time_s_median: 21.59
+      time_s_first: 21.59
+    peak_alloc_gib: 3.77
+ peak_gpu_used_gib: 5.98
+ gpu_util_mean_pct: 28.2
+        mean_plddt: 77.76
+               ptm: 0.714
+          tm_score: 0.867
+           lddt_ca: 0.83
+           rmsd_ca: 6.18
+9OUF_A/bfd_uniref_hits.a3m: kept 8 sequences
+9OUF_A/mgnify_hits.sto: kept 8 sequences
+9OUF_A/uniref90_hits.sto: kept 8 sequences
+=== 9OUF_A (159 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-8/9OUF_A ===
+[2026-11-23 02:32:20,300] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9OUF_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-8...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9OUF_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 6.37354374001734
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-8/9OUF_A/predictions/9OUF_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9OUF_A: ok ===
+     time_s_median: 6.39
+      time_s_first: 6.39
+    peak_alloc_gib: 3.77
+ peak_gpu_used_gib: 5.98
+ gpu_util_mean_pct: 87.2
+        mean_plddt: 86.97
+               ptm: 0.789
+          tm_score: 0.925
+           lddt_ca: 0.891
+           rmsd_ca: 3.58
+9OUF_A/bfd_uniref_hits.a3m: kept 32 sequences
+9OUF_A/mgnify_hits.sto: kept 32 sequences
+9OUF_A/uniref90_hits.sto: kept 32 sequences
+=== 9OUF_A (159 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-32/9OUF_A ===
+[2026-11-23 02:32:39,978] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9OUF_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-32...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9OUF_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 6.406390968011692
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-32/9OUF_A/predictions/9OUF_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9OUF_A: ok ===
+     time_s_median: 6.43
+      time_s_first: 6.43
+    peak_alloc_gib: 3.77
+ peak_gpu_used_gib: 5.98
+ gpu_util_mean_pct: 90.1
+        mean_plddt: 89.92
+               ptm: 0.804
+          tm_score: 0.953
+           lddt_ca: 0.94
+           rmsd_ca: 3.16
+9OUF_A/bfd_uniref_hits.a3m: kept 128 sequences
+9OUF_A/mgnify_hits.sto: kept 128 sequences
+9OUF_A/uniref90_hits.sto: kept 128 sequences
+=== 9OUF_A (159 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-128/9OUF_A ===
+[2026-11-23 02:32:59,611] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9OUF_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-128...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9OUF_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 6.555533599108458
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-128/9OUF_A/predictions/9OUF_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9OUF_A: ok ===
+     time_s_median: 6.58
+      time_s_first: 6.58
+    peak_alloc_gib: 3.77
+ peak_gpu_used_gib: 5.98
+ gpu_util_mean_pct: 89.5
+        mean_plddt: 90.37
+               ptm: 0.811
+          tm_score: 0.954
+           lddt_ca: 0.941
+           rmsd_ca: 3.16
+6KWC_1/bfd_uniref_hits.a3m: kept 1 sequences
+6KWC_1/mgnify_hits.sto: kept 1 sequences
+6KWC_1/uniref90_hits.sto: kept 1 sequences
+=== 6KWC_1 (191 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-1/6KWC_1 ===
+[2026-11-23 02:33:20,078] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 6KWC_1 at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-1...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 6KWC_1...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 8.717302351957187
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-1/6KWC_1/predictions/6KWC_1_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 6KWC_1: ok ===
+     time_s_median: 8.72
+      time_s_first: 8.72
+    peak_alloc_gib: 4.51
+ peak_gpu_used_gib: 7.53
+ gpu_util_mean_pct: 86.8
+        mean_plddt: 96.61
+               ptm: 0.921
+          tm_score: 0.986
+           lddt_ca: 0.98
+           rmsd_ca: 1.0
+6KWC_1/bfd_uniref_hits.a3m: kept 8 sequences
+6KWC_1/mgnify_hits.sto: kept 8 sequences
+6KWC_1/uniref90_hits.sto: kept 8 sequences
+=== 6KWC_1 (191 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-8/6KWC_1 ===
+[2026-11-23 02:33:43,502] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 6KWC_1 at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-8...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 6KWC_1...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 8.11297485185787
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-8/6KWC_1/predictions/6KWC_1_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 6KWC_1: ok ===
+     time_s_median: 8.12
+      time_s_first: 8.12
+    peak_alloc_gib: 4.51
+ peak_gpu_used_gib: 7.53
+ gpu_util_mean_pct: 90.0
+        mean_plddt: 97.39
+               ptm: 0.929
+          tm_score: 0.988
+           lddt_ca: 0.984
+           rmsd_ca: 0.94
+6KWC_1/bfd_uniref_hits.a3m: kept 32 sequences
+6KWC_1/mgnify_hits.sto: kept 32 sequences
+6KWC_1/uniref90_hits.sto: kept 32 sequences
+=== 6KWC_1 (191 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-32/6KWC_1 ===
+[2026-11-23 02:34:05,888] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 6KWC_1 at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-32...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 6KWC_1...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 8.133405098924413
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-32/6KWC_1/predictions/6KWC_1_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 6KWC_1: ok ===
+     time_s_median: 8.14
+      time_s_first: 8.14
+    peak_alloc_gib: 4.51
+ peak_gpu_used_gib: 7.53
+ gpu_util_mean_pct: 92.7
+        mean_plddt: 97.78
+               ptm: 0.934
+          tm_score: 0.988
+           lddt_ca: 0.983
+           rmsd_ca: 0.95
+6KWC_1/bfd_uniref_hits.a3m: kept 128 sequences
+6KWC_1/mgnify_hits.sto: kept 128 sequences
+6KWC_1/uniref90_hits.sto: kept 128 sequences
+=== 6KWC_1 (191 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-128/6KWC_1 ===
+[2026-11-23 02:34:28,162] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 6KWC_1 at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-128...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 6KWC_1...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 8.211263464996591
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-128/6KWC_1/predictions/6KWC_1_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 6KWC_1: ok ===
+     time_s_median: 8.22
+      time_s_first: 8.22
+    peak_alloc_gib: 4.51
+ peak_gpu_used_gib: 7.53
+ gpu_util_mean_pct: 92.7
+        mean_plddt: 97.41
+               ptm: 0.932
+          tm_score: 0.987
+           lddt_ca: 0.98
+           rmsd_ca: 0.96
+9Q5U_A/bfd_uniref_hits.a3m: kept 1 sequences
+9Q5U_A/mgnify_hits.sto: kept 1 sequences
+9Q5U_A/uniref90_hits.sto: kept 1 sequences
+=== 9Q5U_A (325 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-1/9Q5U_A ===
+[2026-11-23 02:34:50,635] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9Q5U_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-1...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9Q5U_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 19.114881718996912
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-1/9Q5U_A/predictions/9Q5U_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9Q5U_A: ok ===
+     time_s_median: 19.12
+      time_s_first: 19.12
+    peak_alloc_gib: 10.13
+ peak_gpu_used_gib: 17.45
+ gpu_util_mean_pct: 95.3
+        mean_plddt: 34.73
+               ptm: 0.306
+          tm_score: 0.317
+           lddt_ca: 0.294
+           rmsd_ca: 19.89
+9Q5U_A/bfd_uniref_hits.a3m: kept 8 sequences
+9Q5U_A/mgnify_hits.sto: kept 8 sequences
+9Q5U_A/uniref90_hits.sto: kept 8 sequences
+=== 9Q5U_A (325 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-8/9Q5U_A ===
+[2026-11-23 02:35:25,275] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9Q5U_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-8...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9Q5U_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 19.207228499930352
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-8/9Q5U_A/predictions/9Q5U_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9Q5U_A: ok ===
+     time_s_median: 19.49
+      time_s_first: 19.49
+    peak_alloc_gib: 10.13
+ peak_gpu_used_gib: 17.45
+ gpu_util_mean_pct: 95.1
+        mean_plddt: 71.47
+               ptm: 0.699
+          tm_score: 0.753
+           lddt_ca: 0.743
+           rmsd_ca: 4.38
+9Q5U_A/bfd_uniref_hits.a3m: kept 32 sequences
+9Q5U_A/mgnify_hits.sto: kept 32 sequences
+9Q5U_A/uniref90_hits.sto: kept 32 sequences
+=== 9Q5U_A (325 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-32/9Q5U_A ===
+[2026-11-23 02:36:00,137] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9Q5U_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-32...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9Q5U_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 19.23837434593588
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-32/9Q5U_A/predictions/9Q5U_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9Q5U_A: ok ===
+     time_s_median: 19.24
+      time_s_first: 19.24
+    peak_alloc_gib: 10.13
+ peak_gpu_used_gib: 17.45
+ gpu_util_mean_pct: 95.0
+        mean_plddt: 86.39
+               ptm: 0.834
+          tm_score: 0.857
+           lddt_ca: 0.844
+           rmsd_ca: 2.93
+9Q5U_A/bfd_uniref_hits.a3m: kept 128 sequences
+9Q5U_A/mgnify_hits.sto: kept 128 sequences
+9Q5U_A/uniref90_hits.sto: kept 128 sequences
+=== 9Q5U_A (325 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-128/9Q5U_A ===
+[2026-11-23 02:36:37,954] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9Q5U_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-128...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9Q5U_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 19.383630129043013
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-128/9Q5U_A/predictions/9Q5U_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9Q5U_A: ok ===
+     time_s_median: 19.39
+      time_s_first: 19.39
+    peak_alloc_gib: 10.13
+ peak_gpu_used_gib: 17.45
+ gpu_util_mean_pct: 95.4
+        mean_plddt: 88.74
+               ptm: 0.862
+          tm_score: 0.925
+           lddt_ca: 0.872
+           rmsd_ca: 2.11
+9NXH_A/bfd_uniref_hits.a3m: kept 1 sequences
+9NXH_A/mgnify_hits.sto: kept 1 sequences
+9NXH_A/uniref90_hits.sto: kept 1 sequences
+=== 9NXH_A (500 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-1/9NXH_A ===
+[2026-11-23 02:37:19,774] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9NXH_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-1...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9NXH_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 40.84316995390691
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-1/9NXH_A/predictions/9NXH_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9NXH_A: ok ===
+     time_s_median: 40.85
+      time_s_first: 40.85
+    peak_alloc_gib: 20.82
+ peak_gpu_used_gib: 37.33
+ gpu_util_mean_pct: 96.5
+        mean_plddt: 70.78
+               ptm: 0.677
+          tm_score: 0.701
+           lddt_ca: 0.719
+           rmsd_ca: 16.1
+9NXH_A/bfd_uniref_hits.a3m: kept 8 sequences
+9NXH_A/mgnify_hits.sto: kept 8 sequences
+9NXH_A/uniref90_hits.sto: kept 8 sequences
+=== 9NXH_A (500 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-8/9NXH_A ===
+[2026-11-23 02:38:23,701] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9NXH_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-8...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9NXH_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 40.470061636995524
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-8/9NXH_A/predictions/9NXH_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9NXH_A: ok ===
+     time_s_median: 40.47
+      time_s_first: 40.47
+    peak_alloc_gib: 20.82
+ peak_gpu_used_gib: 37.33
+ gpu_util_mean_pct: 96.3
+        mean_plddt: 73.5
+               ptm: 0.694
+          tm_score: 0.702
+           lddt_ca: 0.778
+           rmsd_ca: 17.44
+9NXH_A/bfd_uniref_hits.a3m: kept 32 sequences
+9NXH_A/mgnify_hits.sto: kept 32 sequences
+9NXH_A/uniref90_hits.sto: kept 32 sequences
+=== 9NXH_A (500 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-32/9NXH_A ===
+[2026-11-23 02:39:27,108] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9NXH_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-32...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9NXH_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 40.50257085519843
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-32/9NXH_A/predictions/9NXH_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9NXH_A: ok ===
+     time_s_median: 40.51
+      time_s_first: 40.51
+    peak_alloc_gib: 20.82
+ peak_gpu_used_gib: 37.33
+ gpu_util_mean_pct: 96.6
+        mean_plddt: 90.5
+               ptm: 0.708
+          tm_score: 0.709
+           lddt_ca: 0.938
+           rmsd_ca: 14.51
+9NXH_A/bfd_uniref_hits.a3m: kept 128 sequences
+9NXH_A/mgnify_hits.sto: kept 128 sequences
+9NXH_A/uniref90_hits.sto: kept 128 sequences
+=== 9NXH_A (500 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-128/9NXH_A ===
+[2026-11-23 02:40:30,619] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9NXH_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-128...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9NXH_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 40.63694412494078
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-128/9NXH_A/predictions/9NXH_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9NXH_A: ok ===
+     time_s_median: 40.66
+      time_s_first: 40.66
+    peak_alloc_gib: 20.82
+ peak_gpu_used_gib: 37.33
+ gpu_util_mean_pct: 96.0
+        mean_plddt: 91.48
+               ptm: 0.705
+          tm_score: 0.717
+           lddt_ca: 0.939
+           rmsd_ca: 11.53
+9LB7_A/bfd_uniref_hits.a3m: kept 1 sequences
+9LB7_A/mgnify_hits.sto: kept 1 sequences
+9LB7_A/uniref90_hits.sto: kept 1 sequences
+=== 9LB7_A (777 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-1/9LB7_A ===
+[2026-11-23 02:41:43,969] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9LB7_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-1...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9LB7_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 118.97482607001439
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-1/9LB7_A/predictions/9LB7_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9LB7_A: ok ===
+     time_s_median: 119.29
+      time_s_first: 119.29
+    peak_alloc_gib: 25.32
+ peak_gpu_used_gib: 39.33
+ gpu_util_mean_pct: 96.3
+        mean_plddt: 91.57
+               ptm: 0.934
+          tm_score: 0.978
+           lddt_ca: 0.916
+           rmsd_ca: 1.58
+9LB7_A/bfd_uniref_hits.a3m: kept 8 sequences
+9LB7_A/mgnify_hits.sto: kept 8 sequences
+9LB7_A/uniref90_hits.sto: kept 8 sequences
+=== 9LB7_A (777 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-8/9LB7_A ===
+[2026-11-23 02:44:15,392] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9LB7_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-8...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9LB7_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 117.65136778703891
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-8/9LB7_A/predictions/9LB7_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9LB7_A: ok ===
+     time_s_median: 117.66
+      time_s_first: 117.66
+    peak_alloc_gib: 25.32
+ peak_gpu_used_gib: 39.33
+ gpu_util_mean_pct: 97.4
+        mean_plddt: 94.52
+               ptm: 0.939
+          tm_score: 0.985
+           lddt_ca: 0.957
+           rmsd_ca: 1.38
+9LB7_A/bfd_uniref_hits.a3m: kept 32 sequences
+9LB7_A/mgnify_hits.sto: kept 32 sequences
+9LB7_A/uniref90_hits.sto: kept 32 sequences
+=== 9LB7_A (777 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-32/9LB7_A ===
+[2026-11-23 02:46:44,644] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9LB7_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-32...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9LB7_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 117.51935708802193
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-32/9LB7_A/predictions/9LB7_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9LB7_A: ok ===
+     time_s_median: 117.54
+      time_s_first: 117.54
+    peak_alloc_gib: 25.32
+ peak_gpu_used_gib: 39.33
+ gpu_util_mean_pct: 97.7
+        mean_plddt: 95.73
+               ptm: 0.944
+          tm_score: 0.987
+           lddt_ca: 0.967
+           rmsd_ca: 1.34
+9LB7_A/bfd_uniref_hits.a3m: kept 128 sequences
+9LB7_A/mgnify_hits.sto: kept 128 sequences
+9LB7_A/uniref90_hits.sto: kept 128 sequences
+=== 9LB7_A (777 residues) -> /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-128/9LB7_A ===
+[2026-11-23 02:49:13,452] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:49: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, input, weight, bias=None):
+/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/deepspeed/runtime/zero/linear.py:67: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+<frozen importlib._bootstrap_external>:1184: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Successfully loaded JAX parameters at /storage/ice1/shared/d-pace_community/alphafold/alphafold_2.3.2_data/params/params_model_1_ptm.npz...
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Using precomputed alignments for 9LB7_A at /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/alignments-a100-128...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Running inference for 9LB7_A...
+INFO:/home/hice1/ylee3055/scratch/.conda/envs/openfold-env/lib/python3.10/site-packages/openfold-2.2.0-py3.10-linux-x86_64.egg/openfold/utils/script_utils.py:Inference time: 118.77073720493354
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:351: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  lambda x: np.array(x[..., -1].cpu()),
+/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:354: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+  out = tensor_tree_map(lambda x: np.array(x.cpu()), out)
+INFO:/storage/ice1/4/4/ylee3055/openfold/run_pretrained_openfold.py:Output written to /storage/ice1/4/4/ylee3055/fall-2026-vip/cybershuttle-ai4science-foundry/registry/models/openfold/yuhwa-l-reproducible-inference/msa-depth/results-a100/depth-128/9LB7_A/predictions/9LB7_A_model_1_ptm_unrelaxed.pdb...
+Warning: The default cache directory for DeepSpeed Triton autotune, /home/hice1/ylee3055/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+[93m [WARNING] [0m async_io requires the dev libaio .so object and headers but these were not found.
+[93m [WARNING] [0m If libaio is already installed (perhaps from source), try setting the CFLAGS and LDFLAGS environment variables to where it can be found.
+
+=== 9LB7_A: ok ===
+     time_s_median: 118.77
+      time_s_first: 118.77
+    peak_alloc_gib: 25.32
+ peak_gpu_used_gib: 39.33
+ gpu_util_mean_pct: 97.3
+        mean_plddt: 95.5
+               ptm: 0.944
+          tm_score: 0.991
+           lddt_ca: 0.97
+           rmsd_ca: 1.05

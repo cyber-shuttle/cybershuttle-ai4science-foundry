@@ -11,7 +11,9 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader, TensorDataset
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "poseidon-upstream"))
+# Use the adapted model shipped with this example; no manual upstream
+# checkout or file replacement is needed.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "patches"))
 
 from scOT.model import ScOT, ScOTConfig
 
@@ -53,7 +55,7 @@ def read_field(path, key):
     return torch.from_numpy(array.astype(np.float32))
 
 
-def load_data():
+def load_data(split="random"):
     eval_path = DATA / "evalV.mat"
     test_path = DATA / "testV.mat"
 
@@ -73,12 +75,50 @@ def load_data():
     assert test_coeff.shape == test_injection.shape == test_solution.shape
     assert tuple(coeff.shape[1:]) == (40, 100)
 
-    # Exact same random split as the original FNO experiment.
     generator = torch.Generator().manual_seed(SEED)
-    permutation = torch.randperm(len(coeff), generator=generator)
-    n_val = int(round(0.1 * len(coeff)))
-    val_idx = permutation[:n_val]
-    train_idx = permutation[n_val:]
+
+    if split == "random":
+        # Sample-level split matching the original FNO experiment.
+        permutation = torch.randperm(len(coeff), generator=generator)
+        n_val = int(round(0.1 * len(coeff)))
+        val_idx = permutation[:n_val]
+        train_idx = permutation[n_val:]
+
+    elif split == "grouped":
+        # Keep all samples with an identical coefficient field together.
+        import hashlib
+
+        coefficient_hashes = [
+            hashlib.sha256(
+                c.detach().cpu().contiguous().numpy().tobytes()
+            ).hexdigest()
+            for c in coeff
+        ]
+        unique_groups = sorted(set(coefficient_hashes))
+        group_order = torch.randperm(
+            len(unique_groups), generator=generator
+        )
+        n_val_groups = max(1, round(0.1 * len(unique_groups)))
+        val_groups = {
+            unique_groups[i]
+            for i in group_order[:n_val_groups].tolist()
+        }
+
+        val_mask = torch.tensor(
+            [h in val_groups for h in coefficient_hashes],
+            dtype=torch.bool,
+        )
+        val_idx = torch.where(val_mask)[0]
+        train_idx = torch.where(~val_mask)[0]
+
+        print(
+            f"Grouped split: {len(unique_groups)} unique coefficient fields, "
+            f"{n_val_groups} held out; "
+            f"train={len(train_idx)}, val={len(val_idx)}",
+            flush=True,
+        )
+    else:
+        raise ValueError(f"Unknown split strategy: {split}")
 
     # Fit normalizers on training data only.
     n_coeff = Norm(coeff[train_idx])
@@ -245,8 +285,26 @@ def main():
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--lr", type=float, default=5e-5)
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument(
+        "--split",
+        choices=("random", "grouped"),
+        default="random",
+        help="Validation split: sample-level random or coefficient-grouped",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=None,
+        help="Output directory (defaults to a split-specific directory)",
+    )
     args = parser.parse_args()
 
+    global OUT
+    default_name = (
+        "poseidon_ert" if args.split == "random"
+        else "poseidon_ert_grouped"
+    )
+    OUT = args.output_dir or (ROOT / "outputs" / default_name)
     OUT.mkdir(parents=True, exist_ok=True)
 
     random.seed(SEED)
@@ -266,7 +324,7 @@ def main():
     (
         x_train, y_train, x_val, y_val,
         x_test, y_test, n_solution,
-    ) = load_data()
+    ) = load_data(split=args.split)
 
     train_t = torch.ones(len(x_train), dtype=torch.float32)
     val_t = torch.ones(len(x_val), dtype=torch.float32)

@@ -38,10 +38,13 @@ readiness:
   nexus_validation: untested
   benchmark_status: not-started
   optimization_status: not-started
-  workflow_status: draft
+  workflow_status: implemented
 notes: >
   The ERT adaptation uses two input channels (normalized current injection
   field and reciprocal conductivity coefficient) and one output channel
   (electric potential). The rectangular 40x100 grid requires modifications
-  to the upstream square-grid assumptions. CPU smoke testing has passed;
-  full GPU training and benchmark measurements are pending.
+  to the upstream square-grid assumptions. CPU forward/backward smoke
+  testing and two 20-epoch V100 fine-tuning experiments have completed.
+  Preliminary experiment summaries are included with the ERT example;
+  formal Foundry benchmark registration and cross-model comparison
+  remain future work.

@@ -158,7 +158,7 @@ The follow-up compares quadratic and third-order Birch–Murnaghan fits over
 5, 9, 13 and 17 points. It computes interior leave-one-out energy errors
 and interpolates the deviatoric stress tensor to zero mean pressure.
 All 32 fits had a bracketed stable minimum. Across the eight matched fits,
-LiMnO2 softens by 30.4–35.2%. On the full window, Birch–Murnaghan lowers the
+LiMnO2 softens by 30.4–35.7%. On the full window, Birch–Murnaghan lowers the
 interior holdout RMSE from 2.49 to 0.57 meV/atom (frozen LiMnO2), and from
 1.76 to 0.43 meV/atom (relaxed LiMnO2). Near zero mean pressure, relaxed
 LiMnO2 retains about 0.414 GPa of von Mises stress versus about 0.000014 GPa

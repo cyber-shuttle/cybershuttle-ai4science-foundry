@@ -4,5 +4,3 @@ runs/
 
 .venv-analysis/
 eos-replay.json
-__pycache__/
-*.pyc

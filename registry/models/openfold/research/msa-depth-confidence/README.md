@@ -16,7 +16,7 @@ The PR #46 recipe runs OpenFold v2.2.0 monomer inference on PACE ICE and was val
 |---|---|---|
 | baseline: example MSA, full ColabFold MSA, single sequence, 5 targets (11 predictions) | 7248505 | done, `results/run-7248505/` |
 | per-residue pLDDT vs per-residue CA error on the baseline predictions | rescored from 7248505 | done, `results/run-7248505/per_residue.csv` and `summary.md` |
-| MSA depth: 1, 16, 128, 1024 sequences, 5 targets (20 predictions) | see `results/` | `jobs/depth.sbatch` ready; results are committed under `results/run-<job id>/` when the run finishes |
+| MSA depth: 1, 16, 128, 1024 sequences, 5 targets (20 predictions) | not run yet | prepared: `subsample_msa.py` and `jobs/depth.sbatch` are tested up to the GPU step; first item in the handoff list |
 
 Main baseline findings (details in `results/run-7248505/summary.md`):
 
@@ -78,6 +78,7 @@ Check before trusting a new run: the `6KWC_A` example row must show 191/191 matc
 
 ## handoff for future contributors
 
+- Run the prepared MSA depth job (`sbatch jobs/depth.sbatch`, about 20 predictions) and commit `results/run-<job id>/`. The `d1` rows must match the single-sequence rows of run 7248505.
 - Add targets released after OpenFold's training cutoff (CAMEO or recent PDB entries) to `targets.tsv`, run `fetch_inputs.py` on a login node, commit `inputs/`, and submit both jobs. This is the most important missing test.
 - Run more subsampling seeds (`MSA_SAMPLE_SEED=1,2`) to put error bars on the depth curve, and try depths between 16 and 128 where the transition is expected.
 - Write PAE out of the `_ptm` model (`--save_outputs` in `run_pretrained_openfold.py`) to test whether it catches the domain placement errors that pLDDT misses.

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -82,6 +83,14 @@ def load_embedding_archive(path: Path, variable: str) -> Tuple[np.ndarray, np.nd
     return embeddings, indices
 
 
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def write_svg(output_path: Path, panels: Sequence[Tuple[str, np.ndarray]]) -> None:
     workflow_scripts = Path(__file__).resolve().parents[3] / "scripts"
     if str(workflow_scripts) not in sys.path:
@@ -111,6 +120,8 @@ def parse_args() -> argparse.Namespace:
 
 
 def run_experiment(args: argparse.Namespace) -> Dict[str, object]:
+    if args.reference_split == args.evaluation_split:
+        raise ValueError("Reference and evaluation splits must be distinct")
     if args.lead_hours <= 0 or args.time_step_hours <= 0:
         raise ValueError("lead-hours and time-step-hours must be positive")
     if args.lead_hours % args.time_step_hours != 0:
@@ -174,14 +185,34 @@ def run_experiment(args: argparse.Namespace) -> Dict[str, object]:
             "variable": args.variable,
             "lead_hours": args.lead_hours,
             "time_step_hours": args.time_step_hours,
+            "lead_steps": lead_steps,
             "reference_split": args.reference_split,
             "evaluation_split": args.evaluation_split,
             "evaluation_initial_indices": evaluation_indices.tolist(),
             "evaluation_target_indices": evaluation_targets.tolist(),
             "sample_count": args.num_samples,
             "sample_stride_hours": args.sample_stride_hours,
+            "sample_stride_steps": stride_steps,
             "k_values": args.k_values,
             "leakage_prevention": "chronological train/test split; reference never uses evaluation shard",
+        },
+        "reference_coverage": {
+            "raw": {
+                "split": args.reference_split,
+                "initial_index_min": int(reference_initial[0]),
+                "initial_index_max": int(reference_initial[-1]),
+                "initial_indices": reference_initial.tolist(),
+                "target_index_min": int(reference_targets[0]),
+                "target_index_max": int(reference_targets[-1]),
+                "target_indices": reference_targets.tolist(),
+                "state_count": int(reference_initial.size),
+                "timestamp_resolution": "array indices only; source timestamps are not stored in prepared NPZ shards",
+            },
+            "climax": {
+                "status": "not_provided",
+                "available_initial_indices": [],
+                "state_count": 0,
+            },
         },
     }
     table: List[Dict[str, object]] = []
@@ -225,6 +256,8 @@ def run_experiment(args: argparse.Namespace) -> Dict[str, object]:
                     eval_embedding_indices.tolist(), evaluation_indices.tolist()
                 )
             )
+        if args.reference_split == args.evaluation_split:
+            raise ValueError("A state from the reference and evaluation split cannot be shared")
         # Reference archives may intentionally contain only a subset of states.
         ref_map = {int(index): position for position, index in enumerate(ref_embedding_indices)}
         if len(ref_map) != len(ref_embedding_indices):
@@ -235,9 +268,38 @@ def run_experiment(args: argparse.Namespace) -> Dict[str, object]:
         )
         if available_initial_indices.size == 0:
             raise ValueError("Reference embedding archive has no usable initial-state indices")
+        missing = np.setdiff1d(reference_initial, available_initial_indices)
+        if missing.size:
+            raise ValueError(
+                "Embedding archive must cover every valid raw reference initial index; "
+                "missing {} of {}".format(
+                    missing.size, reference_initial.size
+                )
+            )
         ref_embedding_vectors = ref_embeddings[
             [ref_map[int(index)] for index in available_initial_indices]
         ]
+        metrics["reference_coverage"]["climax"] = {
+            "status": "available",
+            "split": args.reference_split,
+            "initial_indices": available_initial_indices.tolist(),
+            "initial_index_min": int(available_initial_indices[0]),
+            "initial_index_max": int(available_initial_indices[-1]),
+            "state_count": int(available_initial_indices.size),
+            "archive": str(args.reference_embeddings.expanduser().resolve()),
+            "archive_sha256": sha256_file(args.reference_embeddings.expanduser()),
+            "timestamp_resolution": "array indices only; source timestamps are not stored in prepared NPZ shards",
+        }
+        metrics["embedding_provenance"] = {
+            "reference_archive": str(args.reference_embeddings.expanduser().resolve()),
+            "reference_archive_sha256": sha256_file(args.reference_embeddings.expanduser()),
+            "evaluation_archive": str(args.evaluation_embeddings.expanduser().resolve()),
+            "evaluation_archive_sha256": sha256_file(args.evaluation_embeddings.expanduser()),
+            "evaluation_sample_indices": eval_embedding_indices.tolist(),
+            "reference_split": args.reference_split,
+            "evaluation_split": args.evaluation_split,
+            "leakage_control": "reference and evaluation split names differ; numeric array indices may repeat across shards",
+        }
         for k in args.k_values:
             indices, scores = cosine_retrieve(eval_embeddings, ref_embedding_vectors, k)
             retrieved_initial_indices = available_initial_indices[indices]

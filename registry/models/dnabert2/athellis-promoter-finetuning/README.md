@@ -23,7 +23,7 @@ Task: prom/prom_300_all
 Download GUE from the official DNABERT-2 repository:
 https://github.com/MAGICS-LAB/DNABERT_2
 
-Extract the dataset into `finetuning/GUE/`.
+Extract the dataset into `GUE/`.
 
 ## Environment
 
@@ -37,13 +37,40 @@ Transformers 4.29.2, and Accelerate 0.20.3.
 The fine-tuning implementation is based on the official
 DNABERT-2 `finetune/train.py` script.
 
-The existing DNABERT-2 environment and its pinned dependencies
-are documented in the parent project's README and requirements.
-Training also uses Hugging Face Datasets and scikit-learn.
+Create a Python 3.10 environment with the following versions used
+in the experiments:
+
+- PyTorch 1.13.1+cu117
+- Transformers 4.29.2
+- Accelerate 0.20.3
+- Hugging Face Datasets, pandas, and scikit-learn
+
+DNABERT-2 may require additional dependencies from its official
+repository: https://github.com/MAGICS-LAB/DNABERT_2
+
+Set `DNABERT2_PYTHON` to the absolute path of the Python executable
+in your environment before submitting Slurm jobs:
+
+```bash
+export DNABERT2_PYTHON=/path/to/your/environment/bin/python
+```
+
+The Slurm scripts default to `$HOME/scratch/dnabert2/.conda-env/bin/python`
+when this variable is not provided. Adjust the Slurm account, partition,
+and GPU requests for your cluster.
+
+Submit all jobs from this recipe directory. The GUE dataset should be
+extracted so that `GUE/prom/prom_300_all/train.csv`, `dev.csv`, and
+`test.csv` are available.
+
+For final held-out test evaluation, first run
+`train_v100_full_epoch.sbatch`. This generates the fine-tuned model in
+`trial-full-epoch/`, which `evaluate_test.py` loads. Model checkpoints
+are not included in GitHub and must be generated locally.
 
 ## Running the Experiments
 
-From the `finetuning` directory, activate the documented
+From this recipe directory, activate the documented
 DNABERT-2 environment and ensure the GUE dataset is extracted.
 
 Submit the training experiments:
@@ -159,7 +186,7 @@ DNABERT-2 achieved 4.98 percentage points higher test accuracy than the baseline
 
 ### Reproduction
 
-From the `finetuning` directory, with the GUE dataset downloaded and Python dependencies installed:
+From this recipe directory, with the GUE dataset downloaded and Python dependencies installed:
 
 ```bash
 sbatch baseline_kmer.sbatch

@@ -17,4 +17,4 @@ export TMPDIR="$PWD/.tmp"
 export HF_HOME="$PWD/.hf-cache"
 export PIP_CACHE_DIR="$PWD/.pip-cache"
 
-~/scratch/dnabert2/.conda-env/bin/python evaluate_test.py
+"${DNABERT2_PYTHON:-$HOME/scratch/dnabert2/.conda-env/bin/python}" evaluate_test.py

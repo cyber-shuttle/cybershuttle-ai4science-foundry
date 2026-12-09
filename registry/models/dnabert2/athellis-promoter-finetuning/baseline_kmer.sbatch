@@ -16,4 +16,4 @@ export OMP_NUM_THREADS=2
 export OPENBLAS_NUM_THREADS=2
 export MKL_NUM_THREADS=2
 
-~/scratch/dnabert2/.conda-env/bin/python baseline_kmer.py
+"${DNABERT2_PYTHON:-$HOME/scratch/dnabert2/.conda-env/bin/python}" baseline_kmer.py

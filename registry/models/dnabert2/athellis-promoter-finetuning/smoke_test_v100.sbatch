@@ -17,7 +17,7 @@ export TMPDIR="$PWD/.tmp"
 export HF_HOME="$PWD/.hf-cache"
 export PIP_CACHE_DIR="$PWD/.pip-cache"
 
-~/scratch/dnabert2/.conda-env/bin/python train.py \
+"${DNABERT2_PYTHON:-$HOME/scratch/dnabert2/.conda-env/bin/python}" train.py \
     --model_name_or_path zhihan1996/DNABERT-2-117M \
     --data_path GUE/prom/prom_300_all \
     --kmer -1 \

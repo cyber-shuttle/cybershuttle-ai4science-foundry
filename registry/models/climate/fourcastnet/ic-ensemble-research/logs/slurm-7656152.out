@@ -1,0 +1,62 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-09-2026 06:39:38
+Job ID:    7656152
+User ID:   sravela6
+Account:   coc
+Job name:  fcn-a6-shift
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+=== Job 7656152 on atl1-1-02-010-36-0.pace.gatech.edu at 2026-12-09T11:39:49Z ===
+experiment repo commit: bb4c218bf88b09474f5b49c25b443e4838168024
+FourCastNet commit:     93360c1720a9f97aabf970689f21c9fad8737788
+torch 2.2.2+cu121 cuda True
+name, memory.total [MiB], driver_version
+Tesla V100-PCIE-16GB, 16384 MiB, 580.178.04
+f=-0.50 mean used=175.10 52.1s Z500 ACC@last=-0.0425
+f=+0.00 mean used=202.87 19.3s Z500 ACC@last=0.2874
+f=+0.50 mean used=230.64 19.2s Z500 ACC@last=-0.0159
+f=+1.00 mean used=258.41 19.1s Z500 ACC@last=-0.0160
+f=+1.50 mean used=286.19 19.1s Z500 ACC@last=-0.0160
+control check vs multi_ic start 0: max |dACC| = 0.00e+00
+# E4. Channel 15 mean re-normalization, start 0
+
+Released mean 202.87, window mean 258.41, std 11.55, so f = 1 moves the normalized input of channel 15 from +4.81 to 0 standard deviations. f = 0 is the unchanged control.
+
+Control check: f = 0 against start 0 of the Assignment 6 multi-start run, max abs ACC difference over all channels and leads = 0.00e+00.
+
+Z500 ACC (paper approx: 96 h 0.93, 144 h 0.83, 192 h 0.71, 234 h 0.61)
+
+| f | normalized ch15 input | 96 h | 144 h | 192 h | 234 h |
+|---|---|---|---|---|---|
+| -0.50 | +7.22 | 0.037 | -0.028 | 0.020 | -0.042 |
+| +0.00 | +4.81 | 0.878 | 0.739 | 0.443 | 0.287 |
+| +0.50 | +2.41 | 0.034 | -0.061 | -0.008 | -0.016 |
+| +1.00 | +0.00 | -0.091 | -0.066 | -0.009 | -0.016 |
+| +1.50 | -2.41 | -0.080 | -0.066 | -0.009 | -0.016 |
+
+T850 ACC
+
+| f | normalized ch15 input | 96 h | 144 h | 192 h | 234 h |
+|---|---|---|---|---|---|
+| -0.50 | +7.22 | 0.025 | 0.002 | 0.014 | 0.053 |
+| +0.00 | +4.81 | 0.831 | 0.692 | 0.402 | 0.234 |
+| +0.50 | +2.41 | 0.077 | 0.092 | 0.076 | 0.045 |
+| +1.00 | +0.00 | 0.072 | 0.092 | 0.076 | 0.045 |
+| +1.50 | -2.41 | 0.072 | 0.092 | 0.076 | 0.045 |
+
+
+Wrote a6_shift.npz, a6_shift_summary.md, a6_shift.json, a6_shift.png to /home/hice1/sravela6/scratch/fcn-a6-shift-7656152/
+=== Done at 2026-12-09T11:45:43Z ===
+---------------------------------------
+Begin Slurm Epilog: Dec-09-2026 06:45:43
+Job ID:        7656152
+User ID:       sravela6
+Account:       coc
+Job name:      fcn-a6-shift
+Resources:     cpu=8,gres/gpu:v100=1,mem=64G,node=1
+Rsrc Used:     cput=00:48:48,vmem=0,walltime=00:06:06,mem=28761252K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-010-36-0
+---------------------------------------

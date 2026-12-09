@@ -1,0 +1,8 @@
+2026-12-09 03:49:53,872 - root - INFO - Getting file stats from /home/hice1/sravela6/scratch/fcn-artifacts/ccai_demo/data/FCN_ERA5_data_v0/out_of_sample/2018.h5
+2026-12-09 03:49:53,956 - root - INFO - Number of samples per year: 40
+2026-12-09 03:49:53,956 - root - INFO - Found data at path /home/hice1/sravela6/scratch/fcn-artifacts/ccai_demo/data/FCN_ERA5_data_v0/out_of_sample. Number of examples: 40. Image Shape: 720 x 1440 x 20
+2026-12-09 03:49:53,956 - root - INFO - Delta t: 6 hours
+2026-12-09 03:49:53,956 - root - INFO - Including 0 hours of past history in training at a frequency of 6 hours
+2026-12-09 03:49:53,956 - root - INFO - Loading trained model checkpoint from /home/hice1/sravela6/scratch/fcn-artifacts/ccai_demo/model_weights/FCN_weights_v0/backbone.ckpt
+2026-12-09 03:50:01,144 - root - INFO - Loading inference data
+2026-12-09 03:50:01,144 - root - INFO - Inference data from /home/hice1/sravela6/scratch/fcn-artifacts/ccai_demo/data/FCN_ERA5_data_v0/out_of_sample/2018.h5

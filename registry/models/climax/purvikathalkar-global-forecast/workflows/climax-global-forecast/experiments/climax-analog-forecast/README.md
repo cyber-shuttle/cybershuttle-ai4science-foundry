@@ -52,7 +52,7 @@ test -d "$CLIMAX_SOURCE/src" || { echo "Missing ClimaX source: $CLIMAX_SOURCE"; 
 mkdir -p "$ANALOG_DIR"
 ```
 
-If either prepared directory is missing, return to the [main PACE runbook](../../../README.md),
+If either prepared directory is missing, return to the [main PACE runbook](../../../../README.md),
 steps 4 and 5, and run the documented downloads and preprocessing first.
 
 ## 2. Generate persistence and climatology baselines
@@ -80,9 +80,21 @@ cat "$ANALOG_DIR/baseline/metrics.json"
 ls -lh "$ANALOG_DIR/baseline"
 ```
 
-## 3. Extract reference embeddings
+## 3. Prepare the complete reference embedding archive
 
-From the login shell, submit a train-split embedding job:
+The saved historical metrics were generated with a partial ClimaX reference
+archive. Raw retrieval uses every valid training initial state, while the
+embedding source archive and complete `sample_indices` for that run are not
+preserved. The current runner requires embeddings for every valid training
+reference initial index and rejects incomplete coverage.
+
+The existing embedding extractor selects one shard and a requested sample
+sequence. Extend or invoke extraction to process all training shards and
+concatenate the pooled vectors while retaining each sample's global training
+array index. Verify that the archive indices exactly cover the runner's valid
+reference initial indices before using it. Saving only 32 training vectors is
+insufficient. Store the generated archive under a new filename; do not overwrite
+or mix the historical outputs.
 
 ```bash
 exit
@@ -90,28 +102,18 @@ exit
 cd "$HOME/scratch/climax-inference/registry/models/climax/purvikathalkar-global-forecast/workflows/climax-global-forecast"
 export PROJECT_DIR="$HOME/scratch/climax-reproduction"
 export EMBEDDING_DATA="$PROJECT_DIR/data/geopotential_npz_2016_test"
-export EMBED_SPLIT=train
-export EMBED_TIME_INDEX=0
-export EMBED_NUM_SAMPLES=32
-export EMBED_SAMPLE_STRIDE=4
-export OUTPUT_DIR="$PROJECT_DIR/runs/climax-analog-reference-embeddings"
-mkdir -p logs "$OUTPUT_DIR"
-
-sbatch --account="<YOUR_PACE_ACCOUNT>" slurm/embed.sbatch
-squeue --me
+export FULL_REFERENCE_EMBEDDINGS="$PROJECT_DIR/runs/climax-analog-reference-embeddings-full/climax-embeddings.npz"
+mkdir -p "$PROJECT_DIR/runs/climax-analog-reference-embeddings-full"
 ```
 
-Wait until the job is complete. Verify it:
-
-```bash
-test -f "$OUTPUT_DIR/climax-embeddings.npz"
-test -f "$OUTPUT_DIR/metrics.json"
-cat "$OUTPUT_DIR/metrics.json"
-```
+After extending extraction, place the combined archive at
+`$FULL_REFERENCE_EMBEDDINGS`. Confirm `pooled_embeddings` has one row for every
+valid initial index and that `sample_indices` contains the exact indices with no
+duplicates or missing values.
 
 ## 4. Extract evaluation embeddings
 
-Submit another GPU job for the test split:
+Submit an evaluation embedding job using four array steps per 24-hour sample:
 
 ```bash
 export EMBED_SPLIT=test
@@ -123,11 +125,8 @@ mkdir -p logs "$OUTPUT_DIR"
 
 sbatch --account="<YOUR_PACE_ACCOUNT>" slurm/embed.sbatch
 squeue --me
-```
 
-Wait until complete, then verify:
-
-```bash
+# After job completion:
 test -f "$OUTPUT_DIR/climax-embeddings.npz"
 test -f "$OUTPUT_DIR/metrics.json"
 cat "$OUTPUT_DIR/metrics.json"
@@ -170,20 +169,21 @@ conda activate "$HOME/scratch/.conda/envs/climax-inference"
 export PROJECT_DIR="$HOME/scratch/climax-reproduction"
 export WORKFLOW_DIR="$HOME/scratch/climax-inference/registry/models/climax/purvikathalkar-global-forecast/workflows/climax-global-forecast"
 export FORECAST_DATA="$PROJECT_DIR/data/geopotential_forecast_npz"
-export REFERENCE_EMBEDDINGS="$PROJECT_DIR/runs/climax-analog-reference-embeddings/climax-embeddings.npz"
+export FULL_REFERENCE_EMBEDDINGS="$PROJECT_DIR/runs/climax-analog-reference-embeddings-full/climax-embeddings.npz"
 export EVALUATION_EMBEDDINGS="$PROJECT_DIR/runs/climax-analog-evaluation-embeddings/climax-embeddings.npz"
 export ANALOG_DIR="$PROJECT_DIR/runs/climax-analog-forecast"
+export ANALOG_OUTPUT="$ANALOG_DIR/matched-reference-results"
 
 cd "$WORKFLOW_DIR"
-mkdir -p "$ANALOG_DIR/results"
+mkdir -p "$ANALOG_OUTPUT"
 
-test -f "$REFERENCE_EMBEDDINGS" || { echo "Missing reference embeddings"; exit 1; }
+test -f "$FULL_REFERENCE_EMBEDDINGS" || { echo "Missing complete reference embeddings"; exit 1; }
 test -f "$EVALUATION_EMBEDDINGS" || { echo "Missing evaluation embeddings"; exit 1; }
 
 python experiments/climax-analog-forecast/scripts/run_experiment.py \
   --data-dir "$FORECAST_DATA" \
-  --output-dir "$ANALOG_DIR/results" \
-  --reference-embeddings "$REFERENCE_EMBEDDINGS" \
+  --output-dir "$ANALOG_OUTPUT" \
+  --reference-embeddings "$FULL_REFERENCE_EMBEDDINGS" \
   --evaluation-embeddings "$EVALUATION_EMBEDDINGS" \
   --reference-split train \
   --evaluation-split test \
@@ -195,22 +195,22 @@ python experiments/climax-analog-forecast/scripts/run_experiment.py \
   --k-values 1 3 5
 
 python experiments/climax-analog-forecast/scripts/visualize_results.py \
-  --metrics "$ANALOG_DIR/results/metrics.json" \
-  --output "$ANALOG_DIR/results/metrics-comparison.svg"
+  --metrics "$ANALOG_OUTPUT/metrics.json" \
+  --output "$ANALOG_OUTPUT/metrics-comparison.svg"
 ```
 
 ## 6. Verify and inspect results
 
 ```bash
-test -f "$ANALOG_DIR/results/analog-forecast.npz"
-test -f "$ANALOG_DIR/results/climax-analog-forecast.npz"
-test -f "$ANALOG_DIR/results/metrics.json"
-test -f "$ANALOG_DIR/results/forecast-comparison.svg"
-test -f "$ANALOG_DIR/results/analog-retrieval.svg"
-test -f "$ANALOG_DIR/results/metrics-comparison.svg"
+test -f "$ANALOG_OUTPUT/analog-forecast.npz"
+test -f "$ANALOG_OUTPUT/climax-analog-forecast.npz"
+test -f "$ANALOG_OUTPUT/metrics.json"
+test -f "$ANALOG_OUTPUT/forecast-comparison.svg"
+test -f "$ANALOG_OUTPUT/analog-retrieval.svg"
+test -f "$ANALOG_OUTPUT/metrics-comparison.svg"
 
-cat "$ANALOG_DIR/results/metrics.json"
-ls -lh "$ANALOG_DIR/results"
+cat "$ANALOG_OUTPUT/metrics.json"
+ls -lh "$ANALOG_OUTPUT"
 ```
 
 Copy the SVG files to a browser or download them locally.

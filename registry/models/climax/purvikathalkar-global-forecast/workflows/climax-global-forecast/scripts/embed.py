@@ -232,7 +232,7 @@ def main() -> None:
         atol=1e-6,
     )
     if not deterministic:
-        difference = (token_embeddings[:1] - repeated_first).abs()
+        difference = (token_embeddings[:1] - repeated_embeddings[:1]).abs()
         max_abs_diff = difference.max().item()
         mean_abs_diff = difference.mean().item()
         reference_max = token_embeddings[:1].abs().max().item()

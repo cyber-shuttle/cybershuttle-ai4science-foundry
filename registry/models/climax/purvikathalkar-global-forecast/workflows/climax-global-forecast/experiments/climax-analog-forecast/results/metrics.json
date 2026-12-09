@@ -83,7 +83,9 @@
       3,
       5
     ],
-    "leakage_prevention": "chronological train/test split; reference never uses evaluation shard"
+    "leakage_prevention": "chronological train/test split; reference never uses evaluation shard",
+    "lead_steps": 12,
+    "sample_stride_steps": 4
   },
   "results": [
     {
@@ -2574,5 +2576,47 @@
         ]
       }
     }
+  },
+  "reference_coverage": {
+    "raw": {
+      "split": "train",
+      "state_count": "not_recorded_in_saved_metrics",
+      "coverage": "all valid training initial states represented by reference_initial=np.arange(0, train_time_count-12)",
+      "target_offset_steps": 12,
+      "timestamp_resolution": "array indices only; source timestamps are not stored in prepared NPZ shards"
+    },
+    "climax": {
+      "status": "partial_archive_recorded_by_retrieval_only",
+      "available_initial_indices": "archive unavailable; only unique retrieved reference initial index 124 is recorded",
+      "retrieved_unique_initial_indices": [
+        124
+      ],
+      "timestamp_resolution": "array indices only; source timestamps are not stored in prepared NPZ shards",
+      "archive_reference_state_count": "unknown; source archive not preserved",
+      "unique_top1_retrieved_state_count": 1,
+      "unique_top1_retrieved_indices": [
+        124
+      ],
+      "unique_k3_retrieved_state_count": 3,
+      "unique_k3_retrieved_indices": [
+        116,
+        120,
+        124
+      ],
+      "unique_k5_retrieved_state_count": 5,
+      "unique_k5_retrieved_indices": [
+        108,
+        112,
+        116,
+        120,
+        124
+      ]
+    }
+  },
+  "reference_coverage_note": {
+    "reason": "The raw database uses all valid training states; the saved ClimaX metrics do not preserve the source reference embedding archive.",
+    "raw_coverage": "all valid train initial states; exact count not recoverable from the saved metrics",
+    "climax_coverage": "unknown archive population; all 32 queries recorded reference initial index 124",
+    "rmse_effect": "Reference-population mismatch can change nearest-neighbor candidates and RMSE; differences between raw-vs-ClimaX scores cannot be isolated to representation choice."
   }
 }

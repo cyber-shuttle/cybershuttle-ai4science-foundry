@@ -88,7 +88,7 @@ For example:
 ```bash
 cd ~/scratch
 git clone --branch add-dnabert2-inference --single-branch https://github.com/athellis/cybershuttle-ai4science-foundry.git
-cd cybershuttle-ai4science-foundry/registry/models/biology/dnabert2
+cd cybershuttle-ai4science-foundry/registry/models/dnabert2/athellis-dna-inference
 ```
 
 

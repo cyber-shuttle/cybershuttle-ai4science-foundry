@@ -1,0 +1,19 @@
+{
+  "n_training_pdb_embeddings": 120450,
+  "n_dated": 120450,
+  "latest_release_date": "2021-08-18",
+  "earliest_release_date": "1976-05-19",
+  "per_month_2021": {
+    "2021-01": 567,
+    "2021-02": 604,
+    "2021-03": 890,
+    "2021-04": 806,
+    "2021-05": 718,
+    "2021-06": 768,
+    "2021-07": 811,
+    "2021-08": 484
+  },
+  "n_test_chains": 181,
+  "test_chains_in_training_embeddings": [],
+  "earliest_test_cameo_date": "2021-10-23"
+}

@@ -1,0 +1,153 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 22:34:34
+Job ID:    7302388
+User ID:   bgong36
+Account:   coc
+Job name:  plmpoc-embed
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+host=atl1-1-02-011-32-0.pace.gatech.edu
+name, driver_version, memory.total [MiB]
+Tesla V100-PCIE-16GB, 580.178.04, 16384 MiB
+/home/hice1/bgong36/scratch/openfold-repro/plm-poc/pylib/esm/pretrained.py:70: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model_data = torch.load(str(model_location), map_location="cpu")
+/home/hice1/bgong36/scratch/openfold-repro/plm-poc/pylib/esm/pretrained.py:74: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  regression_data = torch.load(regression_location, map_location="cpu")
+esm1b_t33_650M_UR50S {"layer": 33, "dim": 1280, "params_M": 652.359094, "load_s": 9.462191104888916, "test_181_chains_s": 10.522885084152222, "per_chain_ms": 58.137486652774705, "gpu": "Tesla V100-PCIE-16GB", "peak_mem_GiB": 3.027866840362549}
+/home/hice1/bgong36/cybershuttle-ai4science-foundry/registry/models/openfold/rosette2237-plm-embedding-poc/scripts/embed.py:95: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  r = torch.load(ref, map_location="cpu")["representations"][33].float()
+reference check {"114l_A": {"length": 164, "max_abs_diff": 5.7220458984375e-06, "mean_cosine": 1.0}, "117e_A": {"length": 286, "max_abs_diff": 7.62939453125e-06, "mean_cosine": 1.0}, "122l_A": {"length": 164, "max_abs_diff": 9.5367431640625e-06, "mean_cosine": 1.0}, "157l_A": {"length": 164, "max_abs_diff": 5.7220458984375e-06, "mean_cosine": 1.0}, "1a4k_L": {"length": 217, "max_abs_diff": 7.62939453125e-06, "mean_cosine": 1.0}, "1a5r_A": {"length": 103, "max_abs_diff": 9.5367431640625e-06, "mean_cosine": 1.0}, "1a68_A": {"length": 95, "max_abs_diff": 8.58306884765625e-06, "mean_cosine": 1.0}, "1a8y_A": {"length": 367, "max_abs_diff": 5.7220458984375e-06, "mean_cosine": 1.0}, "1a9y_A": {"length": 338, "max_abs_diff": 7.62939453125e-06, "mean_cosine": 1.0}, "1afv_A": {"length": 151, "max_abs_diff": 9.5367431640625e-06, "mean_cosine": 1.0}}
+esm2_t12_35M_UR50D {"layer": 12, "dim": 480, "params_M": 33.501394, "load_s": 0.5890793800354004, "test_181_chains_s": 1.6782481670379639, "per_chain_ms": 9.272089320651734, "gpu": "Tesla V100-PCIE-16GB", "peak_mem_GiB": 0.5671133995056152}
+esm2_t30_150M_UR50D {"layer": 30, "dim": 640, "params_M": 148.140154, "load_s": 4.2667036056518555, "test_181_chains_s": 2.7227139472961426, "per_chain_ms": 15.042618493348854, "gpu": "Tesla V100-PCIE-16GB", "peak_mem_GiB": 1.0133070945739746}
+esm2_t33_650M_UR50D {"layer": 33, "dim": 1280, "params_M": 651.043254, "load_s": 10.843741655349731, "test_181_chains_s": 7.506134510040283, "per_chain_ms": 41.47035640906234, "gpu": "Tesla V100-PCIE-16GB", "peak_mem_GiB": 3.013930320739746}
+esm2_t36_3B_UR50D {"layer": 36, "dim": 2560, "params_M": 2839.005634, "load_s": 30.17756962776184, "test_181_chains_s": 27.802543878555298, "per_chain_ms": 153.60521479864806, "gpu": "Tesla V100-PCIE-16GB", "peak_mem_GiB": 11.73211145401001}
+/home/hice1/bgong36/cybershuttle-ai4science-foundry/registry/models/openfold/rosette2237-plm-embedding-poc/scripts/fit_adapter.py:73: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  raw = lambda name: {t: torch.load(POC_DATA / "emb_raw" / name / f"{t}.pt") for t in tags}
+/home/hice1/bgong36/cybershuttle-ai4science-foundry/registry/models/openfold/rosette2237-plm-embedding-poc/scripts/fit_adapter.py:29: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(POC_DATA / "adapter" / f"{name}_train.pt")
+esm2_35m {"source": "esm2_t12_35M_UR50D", "dim_in": 480, "n_train_chains": 2000, "n_train_residues": 509270, "n_val_residues": 104994, "alpha": 0.01, "val": {"r2": 0.252540647983551, "mean_cosine": 0.9133734703063965}, "test_181": {"r2": 0.2377157211303711, "mean_cosine": 0.9172958731651306}}
+esm2_150m {"source": "esm2_t30_150M_UR50D", "dim_in": 640, "n_train_chains": 2000, "n_train_residues": 509270, "n_val_residues": 104994, "alpha": 0.01, "val": {"r2": 0.3070674538612366, "mean_cosine": 0.9201061129570007}, "test_181": {"r2": 0.291576623916626, "mean_cosine": 0.9234829545021057}}
+esm2_650m {"source": "esm2_t33_650M_UR50D", "dim_in": 1280, "n_train_chains": 2000, "n_train_residues": 509270, "n_val_residues": 104994, "alpha": 0.01, "val": {"r2": 0.33445054292678833, "mean_cosine": 0.9233160018920898}, "test_181": {"r2": 0.3209657669067383, "mean_cosine": 0.9268247485160828}, "test_181_without_adapter": {"r2": -4.870047092437744, "mean_cosine": -0.007662774063646793}}
+esm2_3b {"source": "esm2_t36_3B_UR50D", "dim_in": 2560, "n_train_chains": 2000, "n_train_residues": 509270, "n_val_residues": 104994, "alpha": 0.01, "val": {"r2": 0.35576170682907104, "mean_cosine": 0.9257218241691589}, "test_181": {"r2": 0.33560508489608765, "mean_cosine": 0.9283942580223083}}
+{'tag': '6tf4_A', 'length': 67, 'n_seq': 1604, 'n_eff': 1214.8}
+{'tag': '6wmk_A', 'length': 69, 'n_seq': 1, 'n_eff': 1.0}
+{'tag': '6wqc_A', 'length': 294, 'n_seq': 9245, 'n_eff': 6466.83}
+{'tag': '6xqj_A', 'length': 234, 'n_seq': 5939, 'n_eff': 1471.62}
+{'tag': '6z01_A', 'length': 539, 'n_seq': 14028, 'n_eff': 4078.66}
+{'tag': '7ar0_B', 'length': 126, 'n_seq': 12306, 'n_eff': 3183.41}
+{'tag': '7atr_A', 'length': 580, 'n_seq': 17328, 'n_eff': 8004.84}
+{'tag': '7au7_A', 'length': 263, 'n_seq': 4871, 'n_eff': 4022.71}
+{'tag': '7awk_A', 'length': 130, 'n_seq': 1206, 'n_eff': 1189.1}
+{'tag': '7b0d_A', 'length': 399, 'n_seq': 17412, 'n_eff': 12029.43}
+{'tag': '7b1k_B', 'length': 225, 'n_seq': 16561, 'n_eff': 7331.47}
+{'tag': '7b1w_F', 'length': 247, 'n_seq': 16910, 'n_eff': 7251.17}
+{'tag': '7b26_C', 'length': 180, 'n_seq': 1192, 'n_eff': 1053.42}
+{'tag': '7b28_F', 'length': 165, 'n_seq': 1246, 'n_eff': 1087.55}
+{'tag': '7b29_A', 'length': 162, 'n_seq': 1187, 'n_eff': 1058.63}
+{'tag': '7b2a_A', 'length': 167, 'n_seq': 1245, 'n_eff': 1091.5}
+{'tag': '7b2o_A', 'length': 331, 'n_seq': 16378, 'n_eff': 6484.48}
+{'tag': '7b3a_A', 'length': 280, 'n_seq': 5953, 'n_eff': 4665.25}
+{'tag': '7b4q_A', 'length': 320, 'n_seq': 17157, 'n_eff': 10410.43}
+{'tag': '7bcj_A', 'length': 147, 'n_seq': 19, 'n_eff': 3.69}
+{'tag': '7bcz_A', 'length': 245, 'n_seq': 9451, 'n_eff': 6057.03}
+{'tag': '7bhy_A', 'length': 57, 'n_seq': 4600, 'n_eff': 3197.19}
+{'tag': '7bny_B', 'length': 152, 'n_seq': 12, 'n_eff': 5.0}
+{'tag': '7cjs_B', 'length': 254, 'n_seq': 16806, 'n_eff': 7761.68}
+{'tag': '7dck_A', 'length': 248, 'n_seq': 16507, 'n_eff': 8009.61}
+{'tag': '7dcm_A', 'length': 186, 'n_seq': 4814, 'n_eff': 2002.58}
+{'tag': '7dfe_A', 'length': 142, 'n_seq': 92, 'n_eff': 22.07}
+{'tag': '7djy_A', 'length': 129, 'n_seq': 12028, 'n_eff': 2997.16}
+{'tag': '7dk9_A', 'length': 232, 'n_seq': 2240, 'n_eff': 1952.12}
+{'tag': '7dkk_A', 'length': 89, 'n_seq': 2, 'n_eff': 2.0}
+{'tag': '7dko_A', 'length': 92, 'n_seq': 4, 'n_eff': 4.0}
+{'tag': '7dmf_A', 'length': 189, 'n_seq': 720, 'n_eff': 64.61}
+{'tag': '7dms_A', 'length': 94, 'n_seq': 193, 'n_eff': 133.03}
+{'tag': '7dnu_A', 'length': 250, 'n_seq': 5322, 'n_eff': 4501.08}
+{'tag': '7dru_C', 'length': 163, 'n_seq': 1991, 'n_eff': 1574.61}
+{'tag': '7dtp_A', 'length': 477, 'n_seq': 13075, 'n_eff': 6664.21}
+{'tag': '7dvn_A', 'length': 147, 'n_seq': 2673, 'n_eff': 2413.86}
+{'tag': '7e2v_A', 'length': 550, 'n_seq': 19289, 'n_eff': 6123.99}
+{'tag': '7e37_A', 'length': 318, 'n_seq': 14266, 'n_eff': 7423.18}
+{'tag': '7ef6_A', 'length': 250, 'n_seq': 12432, 'n_eff': 6242.9}
+{'tag': '7eqx_A', 'length': 98, 'n_seq': 1297, 'n_eff': 1220.15}
+{'tag': '7eqx_C', 'length': 299, 'n_seq': 16777, 'n_eff': 7647.79}
+{'tag': '7esx_A', 'length': 499, 'n_seq': 1651, 'n_eff': 1475.7}
+{'tag': '7et8_A', 'length': 266, 'n_seq': 16942, 'n_eff': 9474.56}
+{'tag': '7f17_B', 'length': 217, 'n_seq': 10752, 'n_eff': 6004.2}
+{'tag': '7f6e_B', 'length': 342, 'n_seq': 13143, 'n_eff': 7203.25}
+{'tag': '7f7n_A', 'length': 126, 'n_seq': 12737, 'n_eff': 4536.1}
+{'tag': '7fbh_A', 'length': 303, 'n_seq': 15563, 'n_eff': 10263.19}
+{'tag': '7fbp_B', 'length': 34, 'n_seq': 58, 'n_eff': 24.37}
+{'tag': '7fe3_A', 'length': 678, 'n_seq': 18532, 'n_eff': 6748.42}
+{'tag': '7fh3_A', 'length': 393, 'n_seq': 14542, 'n_eff': 4785.24}
+{'tag': '7kik_A', 'length': 137, 'n_seq': 2503, 'n_eff': 718.6}
+{'tag': '7kiu_A', 'length': 281, 'n_seq': 5248, 'n_eff': 2877.88}
+{'tag': '7kos_A', 'length': 149, 'n_seq': 6004, 'n_eff': 3993.87}
+{'tag': '7kqv_D', 'length': 496, 'n_seq': 17710, 'n_eff': 8006.28}
+{'tag': '7kua_A', 'length': 191, 'n_seq': 9667, 'n_eff': 6478.57}
+{'tag': '7kuw_A', 'length': 62, 'n_seq': 7, 'n_eff': 3.0}
+{'tag': '7kzh_A', 'length': 202, 'n_seq': 4334, 'n_eff': 2618.49}
+{'tag': '7l6j_A', 'length': 213, 'n_seq': 15920, 'n_eff': 8997.56}
+{'tag': '7l6y_A', 'length': 212, 'n_seq': 15767, 'n_eff': 4652.86}
+{'tag': '7lbu_A', 'length': 455, 'n_seq': 12802, 'n_eff': 7308.02}
+{'tag': '7lc5_A', 'length': 192, 'n_seq': 10145, 'n_eff': 4605.67}
+{'tag': '7lew_B', 'length': 34, 'n_seq': 402, 'n_eff': 286.01}
+{'tag': '7ljh_A', 'length': 425, 'n_seq': 14435, 'n_eff': 7247.03}
+{'tag': '7ls0_B', 'length': 451, 'n_seq': 5895, 'n_eff': 3011.85}
+{'tag': '7lxc_A', 'length': 105, 'n_seq': 1839, 'n_eff': 908.07}
+{'tag': '7mfi_A', 'length': 174, 'n_seq': 2379, 'n_eff': 1452.45}
+{'tag': '7mfw_B', 'length': 104, 'n_seq': 3521, 'n_eff': 1444.03}
+{'tag': '7msj_A', 'length': 112, 'n_seq': 6437, 'n_eff': 2904.14}
+{'tag': '7ndr_A', 'length': 314, 'n_seq': 16877, 'n_eff': 9185.91}
+{'tag': '7nl4_A', 'length': 227, 'n_seq': 16493, 'n_eff': 7315.48}
+{'tag': '7nwz_D', 'length': 81, 'n_seq': 514, 'n_eff': 47.15}
+{'tag': '7nx0_B', 'length': 322, 'n_seq': 4555, 'n_eff': 2556.96}
+{'tag': '7nx0_E', 'length': 126, 'n_seq': 12425, 'n_eff': 3267.02}
+{'tag': '7ny6_A', 'length': 211, 'n_seq': 15812, 'n_eff': 8419.96}
+{'tag': '7o49_F', 'length': 650, 'n_seq': 19309, 'n_eff': 11685.37}
+{'tag': '7obm_A', 'length': 639, 'n_seq': 14822, 'n_eff': 5020.54}
+{'tag': '7og0_B', 'length': 527, 'n_seq': 16704, 'n_eff': 7594.1}
+{'tag': '7ool_A', 'length': 109, 'n_seq': 15577, 'n_eff': 6471.38}
+{'tag': '7ouq_A', 'length': 130, 'n_seq': 1259, 'n_eff': 1096.52}
+{'tag': '7p3t_B', 'length': 302, 'n_seq': 16730, 'n_eff': 9048.64}
+{'tag': '7p82_C', 'length': 426, 'n_seq': 6739, 'n_eff': 3118.62}
+{'tag': '7pbk_A', 'length': 646, 'n_seq': 17956, 'n_eff': 9643.12}
+{'tag': '7pkx_A', 'length': 416, 'n_seq': 12441, 'n_eff': 5058.77}
+{'tag': '7plb_B', 'length': 290, 'n_seq': 17241, 'n_eff': 11303.81}
+{'tag': '7plq_B', 'length': 191, 'n_seq': 3001, 'n_eff': 2304.0}
+{'tag': '7poh_B', 'length': 96, 'n_seq': 67, 'n_eff': 25.52}
+{'tag': '7ppp_A', 'length': 90, 'n_seq': 267, 'n_eff': 34.26}
+{'tag': '7q03_A', 'length': 330, 'n_seq': 17372, 'n_eff': 4753.31}
+{'tag': '7q1b_A', 'length': 467, 'n_seq': 18562, 'n_eff': 8409.71}
+{'tag': '7q47_A', 'length': 170, 'n_seq': 4589, 'n_eff': 2806.69}
+{'tag': '7r84_A', 'length': 54, 'n_seq': 10869, 'n_eff': 6568.29}
+{'tag': '7rbw_A', 'length': 411, 'n_seq': 16643, 'n_eff': 9035.44}
+{'tag': '7re4_A', 'length': 254, 'n_seq': 2135, 'n_eff': 1569.98}
+{'tag': '7re6_A', 'length': 374, 'n_seq': 14679, 'n_eff': 4943.9}
+{'tag': '7rwk_A', 'length': 384, 'n_seq': 6581, 'n_eff': 4273.75}
+{'tag': '7s6g_A', 'length': 275, 'n_seq': 13837, 'n_eff': 6234.29}
+{'tag': '7sf6_A', 'length': 314, 'n_seq': 10558, 'n_eff': 5699.27}
+{'tag': '7siq_A', 'length': 542, 'n_seq': 18845, 'n_eff': 5791.92}
+{'tag': '7sir_A', 'length': 456, 'n_seq': 18350, 'n_eff': 10641.3}
+{'tag': '7swh_A', 'length': 454, 'n_seq': 18221, 'n_eff': 9675.67}
+{'tag': '7swk_B', 'length': 498, 'n_seq': 17751, 'n_eff': 8356.9}
+{'tag': '7sy9_A', 'length': 448, 'n_seq': 18670, 'n_eff': 10747.06}
+{'tag': '7t24_A', 'length': 464, 'n_seq': 17750, 'n_eff': 6863.51}
+{'tag': '7v1v_A', 'length': 460, 'n_seq': 13777, 'n_eff': 5015.97}
+{'tag': '7v5y_B', 'length': 85, 'n_seq': 3545, 'n_eff': 1927.7}
+{'tag': '7vdy_A', 'length': 295, 'n_seq': 16869, 'n_eff': 9725.98}
+{'tag': '7vmu_A', 'length': 245, 'n_seq': 11657, 'n_eff': 2203.11}
+{'tag': '7vnb_A', 'length': 118, 'n_seq': 11773, 'n_eff': 2676.71}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 22:47:37
+Job ID:        7302388
+User ID:       bgong36
+Account:       coc
+Job name:      plmpoc-embed
+Resources:     cpu=1,gres/gpu:v100=1,mem=64G,node=1
+Rsrc Used:     cput=00:13:04,vmem=0,walltime=00:13:04,mem=35785540K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-011-32-0
+---------------------------------------

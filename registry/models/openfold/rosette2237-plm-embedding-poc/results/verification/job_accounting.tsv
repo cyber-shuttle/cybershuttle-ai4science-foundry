@@ -1,0 +1,6 @@
+JobID	JobName	Partition	State	ExitCode	Submit	Start	End	Elapsed	Timelimit	NodeList	AllocTRES
+7667610	plmpoc-verify-cpu	ice-cpu	COMPLETED	0:0	2026-12-09T19:33:58	2026-12-09T19:34:04	2026-12-09T19:38:08	00:04:04	01:00:00	atl1-1-01-002-36-0	billing=4,cpu=4,mem=32G,node=1
+7667611	plmpoc-verify-gpu	ice-gpu	COMPLETED	0:0	2026-12-09T19:33:58	2026-12-09T20:05:25	2026-12-09T20:15:04	00:09:39	00:30:00	atl1-1-03-013-3-0	billing=1,cpu=1,gres/gpu:h100=1,gres/gpu=1,mem=32G,node=1
+7667612_0	plmpoc-verify-arm	ice-gpu	COMPLETED	0:0	2026-12-09T19:33:58	2026-12-09T19:34:04	2026-12-09T19:53:13	00:19:09	01:15:00	atl1-1-03-012-18-0	billing=1,cpu=1,gres/gpu:h100=1,gres/gpu=1,mem=48G,node=1
+7667612_10	plmpoc-verify-arm	ice-gpu	COMPLETED	0:0	2026-12-09T19:33:58	2026-12-09T19:34:34	2026-12-09T19:47:07	00:12:33	01:15:00	atl1-1-03-012-28-0	billing=1,cpu=1,gres/gpu:h100=1,gres/gpu=1,mem=48G,node=1
+7668204	plmpoc-verify-final	ice-cpu	COMPLETED	0:0	2026-12-09T20:16:01	2026-12-09T20:16:30	2026-12-09T20:19:07	00:02:37	00:20:00	atl1-1-01-005-1-2	billing=1,cpu=1,mem=4G,node=1

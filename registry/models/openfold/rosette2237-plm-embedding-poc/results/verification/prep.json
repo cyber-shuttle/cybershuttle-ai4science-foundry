@@ -1,0 +1,65 @@
+{
+  "stage": "prep",
+  "verify_dir": "/home/hice1/bgong36/scratch/openfold-repro/plm-poc/verify/prep",
+  "original_data": "/home/hice1/bgong36/scratch/openfold-repro/plm-poc/data",
+  "n": 7,
+  "n_failed": 0,
+  "comparisons": [
+    {
+      "comparison": "results/poc_manifest.tsv",
+      "ok": true
+    },
+    {
+      "comparison": "results/adapter_train_chains.tsv",
+      "ok": true
+    },
+    {
+      "comparison": "results/poc_inputs.json (keys present in both)",
+      "ok": true,
+      "keys": [
+        "cutoff",
+        "depths",
+        "n_candidates",
+        "n_msa109",
+        "n_post72",
+        "n_train",
+        "pdb_seqres_sha256",
+        "reference_embeddings",
+        "seed"
+      ],
+      "new_keys": [
+        "train_fasta_sha256",
+        "training_set"
+      ],
+      "training_set": "pinned"
+    },
+    {
+      "comparison": "data/fasta (**/*.fasta)",
+      "ok": true,
+      "files": 362,
+      "differ": [],
+      "only_rerun": [],
+      "only_original": []
+    },
+    {
+      "comparison": "data/msa_depth (**/*.a3m)",
+      "ok": true,
+      "files": 1090,
+      "differ": [],
+      "only_rerun": [],
+      "only_original": []
+    },
+    {
+      "comparison": "data/emb/esm1b_templates (**/*.hhr)",
+      "ok": true,
+      "files": 109,
+      "differ": [],
+      "only_rerun": [],
+      "only_original": []
+    },
+    {
+      "comparison": "data/adapter/train.fasta",
+      "ok": true
+    }
+  ]
+}

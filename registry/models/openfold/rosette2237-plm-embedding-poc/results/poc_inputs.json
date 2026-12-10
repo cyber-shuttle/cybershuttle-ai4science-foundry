@@ -2,6 +2,8 @@
   "pdb_seqres_sha256": "34cb76ae57a923c40f95a332c8ab10f696e4bc1e311606ef0e81b43dd8659c97",
   "n_candidates": 92055,
   "n_train": 2000,
+  "training_set": "pinned",
+  "train_fasta_sha256": "e2d983b609d036cb2963f035b8f11b6035e0b81287b6fc029e370a94bfb117af",
   "reference_embeddings": [
     "114l_A=114l_A",
     "117e_A=117e_A",

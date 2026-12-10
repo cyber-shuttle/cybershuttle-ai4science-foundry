@@ -1,0 +1,37 @@
+{
+  "stage": "embed",
+  "verify_dir": "/home/hice1/bgong36/scratch/openfold-repro/plm-poc/verify/embed",
+  "original_data": "/home/hice1/bgong36/scratch/openfold-repro/plm-poc/data",
+  "n": 5,
+  "n_failed": 0,
+  "comparisons": [
+    {
+      "comparison": "emb_raw/esm1b_t33_650M_UR50S: 181 test-chain embeddings",
+      "ok": true,
+      "max_abs_diff": 3.4332275390625e-05,
+      "gpu_rerun": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "comparison": "adapter/esm1b_t33_650M_UR50S_train.pt: training-chain embeddings (float16)",
+      "ok": true,
+      "max_abs_diff": 0.015625
+    },
+    {
+      "comparison": "emb_raw/esm2_t33_650M_UR50D: 181 test-chain embeddings",
+      "ok": true,
+      "max_abs_diff": 5.53131103515625e-05,
+      "gpu_rerun": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "comparison": "adapter/esm2_t33_650M_UR50D_train.pt: training-chain embeddings (float16)",
+      "ok": true,
+      "max_abs_diff": 0.0078125
+    },
+    {
+      "comparison": "embedding_check: ESM-1b vs OpenFold's published SoloSeq embeddings",
+      "ok": true,
+      "chains": 10,
+      "max_abs_diff": 9.5367431640625e-06
+    }
+  ]
+}

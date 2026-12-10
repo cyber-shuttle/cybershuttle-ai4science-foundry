@@ -12,7 +12,9 @@
 # - Usage (from registry/models/openfold/rosette2237-plm-embedding-poc): sbatch scripts/fit_mlp_adapter.sh
 set -eo pipefail
 source scripts/config.sh
+require "$POC_DATA/adapter/esm2_650m_ridge.pt" "$POC_DATA/adapter/esm2_t33_650M_UR50D_train.pt"
 activate_env
 echo "host=$(hostname)"
+provenance
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
 python scripts/fit_mlp_adapter.py

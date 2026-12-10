@@ -13,8 +13,10 @@
 # - Usage (from registry/models/openfold/rosette2237-plm-embedding-poc): sbatch scripts/embed_and_fit.sh
 set -eo pipefail
 source scripts/config.sh
+require "$POC_DATA/fasta/all181" "$POC_DATA/adapter/train.fasta" "$POC_RESULTS/poc_manifest.tsv"
 activate_env
 echo "host=$(hostname)"
+provenance
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
 python scripts/embed.py         # ESM-1b + ESM-2 35M/150M/650M/3B: 181 test chains + 2,000 training chains
 python scripts/fit_adapter.py   # ridge ESM-2 -> ESM-1b; writes $POC_DATA/emb/<arm>/<tag>/<tag>.pt

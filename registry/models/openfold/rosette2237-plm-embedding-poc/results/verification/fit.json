@@ -1,0 +1,107 @@
+{
+  "stage": "fit",
+  "verify_dir": "/home/hice1/bgong36/scratch/openfold-repro/plm-poc/verify/fit",
+  "original_data": "/home/hice1/bgong36/scratch/openfold-repro/plm-poc/data",
+  "n": 16,
+  "n_failed": 0,
+  "comparisons": [
+    {
+      "comparison": "ridge esm2_35m: same penalty, same fidelity",
+      "ok": true,
+      "alpha": 0.01,
+      "val_r2_diff": 0.0,
+      "test_r2_diff": 0.0
+    },
+    {
+      "comparison": "ridge esm2_150m: same penalty, same fidelity",
+      "ok": true,
+      "alpha": 0.01,
+      "val_r2_diff": 0.0,
+      "test_r2_diff": 5.960464477539063e-08
+    },
+    {
+      "comparison": "ridge esm2_650m: same penalty, same fidelity",
+      "ok": true,
+      "alpha": 0.01,
+      "val_r2_diff": 0.0,
+      "test_r2_diff": 5.960464477539063e-08
+    },
+    {
+      "comparison": "ridge esm2_3b: same penalty, same fidelity",
+      "ok": true,
+      "alpha": 0.01,
+      "val_r2_diff": 0.0,
+      "test_r2_diff": 1.1920928955078125e-07
+    },
+    {
+      "comparison": "MLP adapter: starting point (train-split ridge) reproduces",
+      "ok": true,
+      "val_r2_diff": 0.0
+    },
+    {
+      "comparison": "MLP adapter: final fidelity within SGD nondeterminism",
+      "ok": true,
+      "val_r2": [
+        0.4330136775970459,
+        0.4330136775970459
+      ],
+      "test_r2": [
+        0.35541433095932007,
+        0.35541433095932007
+      ],
+      "gpu": [
+        "NVIDIA H200",
+        "NVIDIA H100 80GB HBM3"
+      ]
+    },
+    {
+      "comparison": "msa_stats.tsv",
+      "ok": true
+    },
+    {
+      "comparison": "emb/esm1b: SoloSeq inputs (181 chains)",
+      "ok": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "comparison": "emb/esm1b_templates: SoloSeq inputs (109 chains)",
+      "ok": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "comparison": "emb/zeros: SoloSeq inputs (181 chains)",
+      "ok": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "comparison": "emb/esm2_650m_raw: SoloSeq inputs (181 chains)",
+      "ok": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "comparison": "emb/esm2_35m_adapter: SoloSeq inputs (181 chains)",
+      "ok": true,
+      "max_abs_diff": 1.4901161193847656e-08
+    },
+    {
+      "comparison": "emb/esm2_150m_adapter: SoloSeq inputs (181 chains)",
+      "ok": true,
+      "max_abs_diff": 1.4901161193847656e-08
+    },
+    {
+      "comparison": "emb/esm2_650m_adapter: SoloSeq inputs (181 chains)",
+      "ok": true,
+      "max_abs_diff": 1.4901161193847656e-08
+    },
+    {
+      "comparison": "emb/esm2_3b_adapter: SoloSeq inputs (181 chains)",
+      "ok": true,
+      "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+      "comparison": "emb/esm2_650m_mlp_adapter: SoloSeq inputs (181 chains), informational",
+      "ok": true,
+      "max_abs_diff": 0.0
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=../../../../../schemas/execution_recipe.schema.json
+
+id: openfold-plm-embedding-poc
+name: OpenFold — MSA-free inference with protein language model embeddings (SoloSeq + ESM-1b / ESM-2 adapters), research PoC
+model: openfold
+task: evaluation
+description: >
+  Research proof of concept built on the CAMEO inference recipe (registry/models/openfold/rosette2237-cameo-inference/).
+  Measures how much accuracy OpenFold loses when the multiple sequence alignment is replaced by a protein language
+  model embedding (OpenFold SoloSeq + ESM-1b), places that embedding on an MSA-depth curve (MSAs subsampled to
+  1..256 sequences), and plugs ESM-2 (35M-3B, a separate foundry model) into SoloSeq without retraining through
+  ridge and MLP adapters fitted to ESM-1b space. Same targets, seed, flags and scoring code as the inference recipe.
+  The executable workflow, results and reproduction guide live in
+  registry/models/openfold/rosette2237-plm-embedding-poc/.
+
+status: proof-of-concept   # exploratory research code; not a validated production recipe
+
+depends_on:
+  - recipe: registry/models/openfold/rosette2237-cameo-inference/recipes/openfold-inference-cameo.yaml
+    reuses: conda environment, OpenFold v2.2.0 build, MSA-model weights, staged CAMEO inputs, evaluate.ca_metrics
+
+prerequisites:
+  - The inference recipe's setup has completed (scripts/setup.sh of rosette2237-cameo-inference)
+  - Georgia Tech ICE account (or a Slurm cluster with NVIDIA GPUs and outbound HTTPS)
+  - ~27 GB of extra scratch space under $POC_ROOT (default $OF_ROOT/plm-poc)
+
+input:
+  test_targets: the inference recipe's 181 CAMEO window chains (2021-10-23..2022-01-15, <= 700 residues);
+    109 with OpenProteinSet MSAs (msa109), 72 released after its snapshot (post72)
+  msas: OpenProteinSet alignments staged by the inference recipe, subsampled by scripts/prepare_inputs.py
+  embeddings: ESM-1b and ESM-2 35M/150M/650M/3B, computed by scripts/embed.py (fair-esm 2.0.0)
+  adapter_training_set: 2,000 PDB chains released by 2021-08-18 (pinned list in results/adapter_train_chains.tsv)
+  weights: OpenFold SoloSeq seq_model_esm1b_ptm.pt (s3://openfold/openfold_soloseq_params/) and ESM checkpoints
+    (dl.fbaipublicfiles.com/fair-esm/), sha256 in results/weights.sha256
+  ground_truth: RCSB mmCIF of each target entry (staged by the inference recipe)
+
+output:
+  per_arm:
+    - $POC_RUNS/<arm>/predictions/<tag>_<preset>_unrelaxed.pdb (pLDDT in the B-factor column)
+    - $POC_RUNS/<arm>/timings.json (GPU seconds per target)
+  evaluation:
+    - results/metrics.csv: lDDT-Ca, GDT-TS, Ca-RMSD, pLDDT, GPU seconds, PDB sha256 per prediction (2,865 rows)
+    - results/summary.json: per-arm statistics, paired bootstrap CIs, MSA-equivalent depth, N_eff correlations, triage
+    - results/figures/*.png, results/benchmark.json, results/verification/*.json
+
+environment:
+  conda_env: registry/models/openfold/rosette2237-cameo-inference/environment.yml   # reused unchanged
+  extra_packages: registry/models/openfold/rosette2237-plm-embedding-poc/requirements-poc.txt   # pip --target, hash-pinned
+  openfold_commit: e938c184a291bf053af3b14c1e3e8bb29aee57e2     # tag v2.2.0
+  container: null
+
+arms: registry/models/openfold/rosette2237-plm-embedding-poc/config/arms.tsv   # 19 run arms + 2 reference arms
+
+steps:   # run from registry/models/openfold/rosette2237-plm-embedding-poc; or submit everything: bash scripts/run_pipeline.sh
+  - name: setup
+    description: Hash-pinned packages, checksummed weights, inputs (FASTA, MSA depth series, templates, adapter set)
+    commands:
+      - sbatch scripts/setup_poc.sh
+  - name: msa_arms
+    description: OpenFold MSA model with MSAs subsampled to N = 1..256 and the full-MSA control (Slurm array 0-9)
+    commands:
+      - sbatch --array=0-9 scripts/run_arm.sh
+  - name: embeddings_and_adapters
+    description: ESM-1b and ESM-2 embeddings, ridge adapters ESM-2 -> ESM-1b, SoloSeq inputs, N_eff
+    commands:
+      - sbatch scripts/embed_and_fit.sh
+  - name: soloseq_arms
+    description: SoloSeq with each embedding source and the controls (Slurm array 10-17)
+    commands:
+      - sbatch --array=10-17 scripts/run_arm.sh
+  - name: mlp_adapter
+    description: Follow-up nonlinear adapter and its SoloSeq arm (task 18)
+    commands:
+      - sbatch scripts/fit_mlp_adapter.sh
+      - sbatch --array=18 scripts/run_arm.sh
+  - name: checks
+    description: Run-order (RNG) reproducibility check on the GPU; SoloSeq training-set leakage check (network)
+    commands:
+      - sbatch scripts/check_rng_order.sh
+      - source scripts/config.sh && activate_env && python scripts/check_soloseq_leakage.py
+  - name: evaluate
+    description: Score with the inference recipe's metric code, statistics, figures, consistency checks
+    commands:
+      - sbatch scripts/score_and_analyze.sh
+  - name: verify
+    description: Unit tests; re-run steps into $POC_ROOT/verify and compare with the original outputs
+    commands:
+      - sbatch scripts/verify_cpu.sh
+      - sbatch scripts/verify_gpu.sh
+
+resource_requirements:
+  setup:
+    gpu: false
+    cpu_cores: 4
+    ram_gb: 32
+    estimated_runtime: "~3 min with the inference recipe's inputs present (job 7301864); downloads 17 GB of weights"
+  inference:
+    gpu: true
+    gpu_count: 1
+    gpu_model: H100 80 GB or H200 141 GB (Slurm feature HX00), as the inference recipe
+    cpu_cores: 1
+    ram_gb: 48
+    estimated_runtime: "10-25 min per arm (109 or 181 chains); up to 55 min on a slow GPU"
+  embeddings:
+    gpu: true
+    gpu_count: 1
+    gpu_model: "any NVIDIA GPU with >= 16 GB (used: V100 16 GB)"
+    cpu_cores: 1
+    ram_gb: 64
+    estimated_runtime: "~13 min for five PLMs on 2,181 chains (job 7302388)"
+  evaluation:
+    gpu: false
+    cpu_cores: 4
+    ram_gb: 32
+    estimated_runtime: "~2 min (job 7304819)"
+  storage_gb: 27
+  gpu_hours_total: 5.77   # all A5 jobs incl. failed ones, from results/job_accounting.tsv (results/benchmark.json)
+
+compatible_resource_profiles:
+  - registry/models/openfold/rosette2237-cameo-inference/resource-profiles/ice-h100-h200.yaml

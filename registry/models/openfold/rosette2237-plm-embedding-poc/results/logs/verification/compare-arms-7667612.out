@@ -1,0 +1,5 @@
+provenance: host=login-ice-gnr-1 date=2026-12-09T19:54:17-05:00 poc_commit=d734cb2+uncommitted code_sha256=66bf6244c3ab1573 job=none POC_DATA=/home/hice1/bgong36/scratch/openfold-repro/plm-poc/data POC_RUNS=/home/hice1/bgong36/scratch/openfold-repro/plm-poc/runs POC_RESULTS=/home/hice1/bgong36/cybershuttle-ai4science-foundry/registry/models/openfold/rosette2237-plm-embedding-poc/results
+$ python scripts/compare_outputs.py arms /home/hice1/bgong36/scratch/openfold-repro/plm-poc/verify msa_n1 soloseq_esm1b   # login node, after job 7667612
+SAME  runs/msa_n1: predictions byte-identical to the original run  {'identical': 109, 'expected': 109, 'differ': []}
+SAME  runs/soloseq_esm1b: predictions byte-identical to the original run  {'identical': 181, 'expected': 181, 'differ': []}
+arms: 2/2 comparisons match

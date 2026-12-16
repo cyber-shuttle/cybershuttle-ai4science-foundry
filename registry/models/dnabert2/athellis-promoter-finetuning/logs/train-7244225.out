@@ -1,0 +1,33 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-22-2026 16:23:43
+Job ID:    7244225
+User ID:   sathelli3
+Account:   coc
+Job name:  dnabert2-train
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+{'loss': 0.6953, 'learning_rate': 6e-06, 'epoch': 0.0}
+{'loss': 0.6943, 'learning_rate': 1.1400000000000001e-05, 'epoch': 0.0}
+{'loss': 0.6891, 'learning_rate': 1.74e-05, 'epoch': 0.0}
+{'loss': 0.6449, 'learning_rate': 2.2800000000000002e-05, 'epoch': 0.0}
+{'loss': 0.6081, 'learning_rate': 2.88e-05, 'epoch': 0.0}
+{'loss': 0.4922, 'learning_rate': 2.52e-05, 'epoch': 0.01}
+{'loss': 0.4503, 'learning_rate': 1.9200000000000003e-05, 'epoch': 0.01}
+{'loss': 0.3541, 'learning_rate': 1.32e-05, 'epoch': 0.01}
+{'loss': 0.4253, 'learning_rate': 7.2e-06, 'epoch': 0.01}
+{'loss': 0.2777, 'learning_rate': 1.2000000000000002e-06, 'epoch': 0.01}
+{'eval_loss': 0.38478806614875793, 'eval_accuracy': 0.8554054054054054, 'eval_f1': 0.8552686129684066, 'eval_matthews_correlation': 0.7116975451364047, 'eval_precision': 0.8564193274170263, 'eval_recall': 0.8552791310616427, 'eval_runtime': 23.6398, 'eval_samples_per_second': 250.425, 'eval_steps_per_second': 62.606, 'epoch': 0.01}
+{'train_runtime': 30.4125, 'train_samples_per_second': 13.152, 'train_steps_per_second': 3.288, 'train_loss': 0.5331253051757813, 'epoch': 0.01}
+---------------------------------------
+Begin Slurm Epilog: Nov-22-2026 16:24:28
+Job ID:        7244225
+User ID:       sathelli3
+Account:       coc
+Job name:      dnabert2-train
+Resources:     cpu=2,gres/gpu:v100=1,mem=32G,node=1
+Rsrc Used:     cput=00:01:30,vmem=0,walltime=00:00:45,mem=3987708K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-011-31-0
+---------------------------------------

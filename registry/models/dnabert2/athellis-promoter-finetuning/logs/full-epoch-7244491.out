@@ -1,0 +1,50 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-22-2026 16:54:54
+Job ID:    7244491
+User ID:   sathelli3
+Account:   coc
+Job name:  dnabert2-full-epoch
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+{'loss': 0.4448, 'learning_rate': 2.8867588429892275e-05, 'epoch': 0.04}
+{'loss': 0.3823, 'learning_rate': 2.7595215879209436e-05, 'epoch': 0.08}
+{'loss': 0.3537, 'learning_rate': 2.6325388073627957e-05, 'epoch': 0.13}
+{'loss': 0.389, 'learning_rate': 2.5055560268046485e-05, 'epoch': 0.17}
+{'eval_loss': 0.33491814136505127, 'eval_accuracy': 0.9013513513513514, 'eval_f1': 0.901329548713284, 'eval_matthews_correlation': 0.8028443647326454, 'eval_precision': 0.9015431942261211, 'eval_recall': 0.901301206975503, 'eval_runtime': 23.8181, 'eval_samples_per_second': 248.55, 'eval_steps_per_second': 62.138, 'epoch': 0.17}
+{'loss': 0.3464, 'learning_rate': 2.378573246246501e-05, 'epoch': 0.21}
+{'loss': 0.2906, 'learning_rate': 2.251335991178217e-05, 'epoch': 0.25}
+{'loss': 0.3287, 'learning_rate': 2.124098736109933e-05, 'epoch': 0.3}
+{'loss': 0.3249, 'learning_rate': 1.996861481041649e-05, 'epoch': 0.34}
+{'eval_loss': 0.345746785402298, 'eval_accuracy': 0.8913851351351352, 'eval_f1': 0.8905241542646087, 'eval_matthews_correlation': 0.7969647334259761, 'eval_precision': 0.9052533331350114, 'eval_recall': 0.8918245294932182, 'eval_runtime': 23.6471, 'eval_samples_per_second': 250.347, 'eval_steps_per_second': 62.587, 'epoch': 0.34}
+{'loss': 0.3008, 'learning_rate': 1.869624225973365e-05, 'epoch': 0.38}
+{'loss': 0.3427, 'learning_rate': 1.742386970905081e-05, 'epoch': 0.42}
+{'loss': 0.3143, 'learning_rate': 1.615149715836797e-05, 'epoch': 0.46}
+{'loss': 0.2896, 'learning_rate': 1.487912460768513e-05, 'epoch': 0.51}
+{'eval_loss': 0.25385594367980957, 'eval_accuracy': 0.9028716216216216, 'eval_f1': 0.9024718934110625, 'eval_matthews_correlation': 0.8135830121455806, 'eval_precision': 0.9104204747889284, 'eval_recall': 0.9031946249710663, 'eval_runtime': 23.9884, 'eval_samples_per_second': 246.786, 'eval_steps_per_second': 61.696, 'epoch': 0.51}
+{'loss': 0.2916, 'learning_rate': 1.3609296802103656e-05, 'epoch': 0.55}
+{'loss': 0.2953, 'learning_rate': 1.2336924251420817e-05, 'epoch': 0.59}
+{'loss': 0.3114, 'learning_rate': 1.1064551700737977e-05, 'epoch': 0.63}
+{'loss': 0.2786, 'learning_rate': 9.794723895156502e-06, 'epoch': 0.68}
+{'eval_loss': 0.2846221327781677, 'eval_accuracy': 0.9258445945945946, 'eval_f1': 0.9258203615012905, 'eval_matthews_correlation': 0.85260472840954, 'eval_precision': 0.9266542234849848, 'eval_recall': 0.9259507951008765, 'eval_runtime': 24.0937, 'eval_samples_per_second': 245.707, 'eval_steps_per_second': 61.427, 'epoch': 0.68}
+{'loss': 0.3098, 'learning_rate': 8.522351344473662e-06, 'epoch': 0.72}
+{'loss': 0.2914, 'learning_rate': 7.249978793790823e-06, 'epoch': 0.76}
+{'loss': 0.2741, 'learning_rate': 5.977606243107982e-06, 'epoch': 0.8}
+{'loss': 0.2887, 'learning_rate': 4.705233692425142e-06, 'epoch': 0.84}
+{'eval_loss': 0.24501977860927582, 'eval_accuracy': 0.9277027027027027, 'eval_f1': 0.9276574886330984, 'eval_matthews_correlation': 0.8560785273309841, 'eval_precision': 0.9284737576232518, 'eval_recall': 0.927605210306476, 'eval_runtime': 24.8186, 'eval_samples_per_second': 238.531, 'eval_steps_per_second': 59.633, 'epoch': 0.84}
+{'loss': 0.2385, 'learning_rate': 3.4328611417423026e-06, 'epoch': 0.89}
+{'loss': 0.2501, 'learning_rate': 2.1604885910594623e-06, 'epoch': 0.93}
+{'loss': 0.2515, 'learning_rate': 8.881160403766223e-07, 'epoch': 0.97}
+{'train_runtime': 939.2043, 'train_samples_per_second': 50.421, 'train_steps_per_second': 12.605, 'train_loss': 0.3111554389165477, 'epoch': 1.0}
+---------------------------------------
+Begin Slurm Epilog: Nov-22-2026 17:11:55
+Job ID:        7244491
+User ID:       sathelli3
+Account:       coc
+Job name:      dnabert2-full-epoch
+Resources:     cpu=2,gres/gpu:v100=1,mem=32G,node=1
+Rsrc Used:     cput=00:34:00,vmem=0,walltime=00:17:00,mem=7497776K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-009-31-0
+---------------------------------------

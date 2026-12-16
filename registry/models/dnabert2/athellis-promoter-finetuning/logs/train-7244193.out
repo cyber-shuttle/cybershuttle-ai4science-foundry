@@ -1,0 +1,21 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-22-2026 16:22:13
+Job ID:    7244193
+User ID:   sathelli3
+Account:   coc
+Job name:  dnabert2-train
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+---------------------------------------
+Begin Slurm Epilog: Nov-22-2026 16:22:17
+Job ID:        7244193
+User ID:       sathelli3
+Account:       coc
+Job name:      dnabert2-train
+Resources:     cpu=2,gres/gpu:v100=1,mem=32G,node=1
+Rsrc Used:     cput=00:00:10,vmem=0,walltime=00:00:05,mem=239684K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-011-31-0
+---------------------------------------

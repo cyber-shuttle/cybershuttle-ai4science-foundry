@@ -1,0 +1,2 @@
+/usr/local/pace-apps/lmod/lmod/init/bash: line 112: mamba: command not found
+/var/lib/slurm/slurmd/job7246809/slurm_script: line 71: nvidia-smi: command not found

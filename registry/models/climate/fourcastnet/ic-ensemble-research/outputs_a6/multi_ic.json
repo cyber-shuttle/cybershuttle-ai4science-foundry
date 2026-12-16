@@ -1,0 +1,7 @@
+{
+  "torch": "2.2.2+cu121",
+  "gpu": "Tesla V100-PCIE-16GB",
+  "total_seconds": 424.07526087760925,
+  "n_ics": 35,
+  "peak_gpu_mem_MiB": 10389.80615234375
+}

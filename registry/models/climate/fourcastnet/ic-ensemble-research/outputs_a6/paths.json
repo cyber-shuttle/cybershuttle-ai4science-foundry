@@ -1,0 +1,6 @@
+{
+  "inf_data_path": "/home/hice1/sravela6/scratch/fcn-artifacts/ccai_demo/data/FCN_ERA5_data_v0/out_of_sample",
+  "global_means_path": "/home/hice1/sravela6/scratch/fcn-artifacts/ccai_demo/additional/stats_v0/global_means.npy",
+  "global_stds_path": "/home/hice1/sravela6/scratch/fcn-artifacts/ccai_demo/additional/stats_v0/global_stds.npy",
+  "time_means_path": "/home/hice1/sravela6/scratch/fcn-artifacts/ccai_demo/additional/stats_v0/time_means.npy"
+}

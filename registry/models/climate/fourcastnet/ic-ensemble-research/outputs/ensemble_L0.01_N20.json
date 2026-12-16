@@ -1,0 +1,24 @@
+{
+  "torch": "2.2.2+cu121",
+  "gpu": "Tesla V100-PCIE-16GB",
+  "argv": [
+    "/storage/ice1/0/5/sravela6/foundry-ens/experiments/fourcastnet-ic-ensemble/scripts/ensemble_inference.py",
+    "--fourcastnet-repo",
+    "/home/hice1/sravela6/FourCastNet",
+    "--weights",
+    "/home/hice1/sravela6/scratch/fcn-artifacts/ccai_demo/model_weights/FCN_weights_v0/backbone.ckpt",
+    "--out-dir",
+    "/home/hice1/sravela6/scratch/fcn-ens-7247582-1",
+    "--level",
+    "0.01",
+    "--members",
+    "20",
+    "--seed0",
+    "1000",
+    "--ic",
+    "0"
+  ],
+  "prediction_length": 40,
+  "total_seconds": 447.6840877532959,
+  "peak_gpu_mem_MiB": 10469.80615234375
+}

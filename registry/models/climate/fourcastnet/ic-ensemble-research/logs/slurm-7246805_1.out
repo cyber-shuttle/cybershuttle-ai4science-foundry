@@ -1,0 +1,27 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-22-2026 21:17:47
+Job ID:    7246807
+User ID:   sravela6
+Account:   coc
+Job name:  fcn-ic-ens
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+=== Array job 7246805_1 on atl1-1-01-005-17-0.pace.gatech.edu at 2026-11-23T02:17:58Z ===
+noise level=0.01 members=20
+experiment repo commit: d13a1e3fa5fad9c6fa41f67785c9bff751934ea3
+FourCastNet commit:     93360c1720a9f97aabf970689f21c9fad8737788
+torch 2.2.2+cu121 numpy 1.26.4 cuda False
+---------------------------------------
+Begin Slurm Epilog: Nov-22-2026 21:18:04
+Job ID:        7246807
+Array Job ID:  7246805_1
+User ID:       sravela6
+Account:       coc
+Job name:      fcn-ic-ens
+Resources:     cpu=8,gres/gpu:mi210=1,mem=64G,node=1
+Rsrc Used:     cput=00:02:16,vmem=0,walltime=00:00:17,mem=328788K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-17-0
+---------------------------------------

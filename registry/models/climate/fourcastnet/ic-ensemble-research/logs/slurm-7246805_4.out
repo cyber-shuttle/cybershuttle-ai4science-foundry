@@ -1,0 +1,51 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-22-2026 21:17:47
+Job ID:    7246805
+User ID:   sravela6
+Account:   coc
+Job name:  fcn-ic-ens
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+=== Array job 7246805_4 on atl1-1-02-010-34-0.pace.gatech.edu at 2026-11-23T02:17:56Z ===
+noise level=0.3 members=20
+experiment repo commit: d13a1e3fa5fad9c6fa41f67785c9bff751934ea3
+FourCastNet commit:     93360c1720a9f97aabf970689f21c9fad8737788
+torch 2.2.2+cu121 numpy 1.26.4 cuda True
+name, memory.total [MiB], driver_version
+Tesla V100-PCIE-16GB, 16384 MiB, 580.178.04
+meta: {"torch": "2.2.2+cu121", "gpu": "Tesla V100-PCIE-16GB", "argv": ["/storage/ice1/0/5/sravela6/foundry-ens/experiments/fourcastnet-ic-ensemble/scripts/ensemble_inference.py", "--fourcastnet-repo", "/home/hice1/sravela6/FourCastNet", "--weights", "/home/hice1/sravela6/scratch/fcn-artifacts/ccai_demo/model_weights/FCN_weights_v0/backbone.ckpt", "--out-dir", "/home/hice1/sravela6/scratch/fcn-ens-7246805-4", "--level", "0.3", "--members", "20", "--seed0", "1000", "--ic", "0"], "prediction_length": 40}
+[xcheck] z500: max |dRMSE|=1.182e-04 max |dACC|=6.622e-08
+[xcheck] t850: max |dRMSE|=2.137e-06 max |dACC|=1.136e-07
+member 1/20 seed=1000 22.6s Z500 ACC@24h=0.9899 ACC@last=0.3411
+member 2/20 seed=1001 19.2s Z500 ACC@24h=0.9898 ACC@last=0.1150
+member 3/20 seed=1002 19.2s Z500 ACC@24h=0.9893 ACC@last=0.2429
+member 4/20 seed=1003 19.2s Z500 ACC@24h=0.9900 ACC@last=0.3010
+member 5/20 seed=1004 19.2s Z500 ACC@24h=0.9901 ACC@last=0.3338
+member 6/20 seed=1005 19.2s Z500 ACC@24h=0.9887 ACC@last=0.2996
+member 7/20 seed=1006 19.2s Z500 ACC@24h=0.9889 ACC@last=0.1577
+member 8/20 seed=1007 19.2s Z500 ACC@24h=0.9893 ACC@last=0.2860
+member 9/20 seed=1008 19.2s Z500 ACC@24h=0.9891 ACC@last=0.3164
+member 10/20 seed=1009 19.2s Z500 ACC@24h=0.9894 ACC@last=0.1991
+member 11/20 seed=1010 19.2s Z500 ACC@24h=0.9899 ACC@last=0.2637
+member 12/20 seed=1011 19.2s Z500 ACC@24h=0.9897 ACC@last=0.1478
+member 13/20 seed=1012 19.2s Z500 ACC@24h=0.9897 ACC@last=0.2409
+member 14/20 seed=1013 19.2s Z500 ACC@24h=0.9892 ACC@last=0.2422
+member 15/20 seed=1014 19.2s Z500 ACC@24h=0.9897 ACC@last=0.3347
+member 16/20 seed=1015 19.2s Z500 ACC@24h=0.9890 ACC@last=0.1994
+member 17/20 seed=1016 19.2s Z500 ACC@24h=0.9891 ACC@last=0.2706
+member 18/20 seed=1017 19.2s Z500 ACC@24h=0.9893 ACC@last=0.3213
+member 19/20 seed=1018 19.2s Z500 ACC@24h=0.9899 ACC@last=0.1894
+---------------------------------------
+Begin Slurm Epilog: Nov-22-2026 21:24:44
+Job ID:        7246805
+Array Job ID:  7246805_4
+User ID:       sravela6
+Account:       coc
+Job name:      fcn-ic-ens
+Resources:     cpu=8,gres/gpu:mi210=1,mem=64G,node=1
+Rsrc Used:     cput=00:02:16,vmem=0,walltime=00:00:17,mem=411204K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-17-0
+---------------------------------------

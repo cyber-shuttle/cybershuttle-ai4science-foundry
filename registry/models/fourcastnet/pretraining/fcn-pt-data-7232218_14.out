@@ -1,0 +1,25 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 19:00:39
+Job ID:    7232234
+User ID:   xyang654
+Account:   coc
+Job name:  fcn-pt-data
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+date: 2026-11-21T19:00:45-05:00  host: atl1-1-03-007-21-1.pace.gatech.edu  repo commit: 2d398275dafb2b34270cca6d2a013d632e5cc707
+/var/lib/slurm/slurmd/job7232234/slurm_script: line 24: 2690147 Killed                  python scripts/fourcastnet_pretrain_prefetch.py $((2000 + SLURM_ARRAY_TASK_ID))
+[2026-11-21T19:08:09.322] error: Detected 1 oom_kill event in StepId=7232234.batch. Some of the step tasks have been OOM Killed.
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 19:08:09
+Job ID:        7232234
+Array Job ID:  7232218_14
+User ID:       xyang654
+Account:       coc
+Job name:      fcn-pt-data
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=00:30:00,vmem=0,walltime=00:07:30,mem=16777996K,energy_used=0
+Partition:     coc-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-007-21-1
+---------------------------------------

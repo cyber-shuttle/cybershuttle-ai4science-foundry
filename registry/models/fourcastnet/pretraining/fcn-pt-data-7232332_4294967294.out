@@ -1,0 +1,47 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 19:18:39
+Job ID:    7232332
+User ID:   xyang654
+Account:   coc
+Job name:  fcn-pt-data
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+date: 2026-11-21T19:18:44-05:00  host: atl1-1-02-003-19-2.pace.gatech.edu  repo commit: 2d398275dafb2b34270cca6d2a013d632e5cc707
+read 2000
+read 2001
+read 2002
+read 2003
+read 2004
+read 2005
+read 2006
+read 2007
+read 2008
+read 2009
+read 2010
+read 2011
+read 2012
+read 2013
+read 2014
+read 2015
+years 2000-2015, 5844 samples
+  channel  0  mean        -0.08  std       5.44
+  channel  1  mean         0.20  std       4.69
+  channel  2  mean       278.51  std      20.79
+  channel  3  mean     96821.21  std    9280.00
+  channel  4  mean    100976.92  std    1320.25
+  channel  5  mean       274.71  std      15.46
+  channel  6  mean        -0.06  std       6.04
+  channel  7  mean         0.20  std       5.24
+  channel  8  mean       755.26  std    1059.90
+  channel  9  mean         1.35  std       8.14
+  channel 10  mean         0.14  std       6.22
+  channel 11  mean     13770.80  std    1451.26
+  channel 12  mean         6.50  std      11.93
+  channel 13  mean        -0.03  std       9.12
+  channel 14  mean     54156.09  std    3325.13
+  channel 15  mean       253.08  std      13.00
+  channel 16  mean    199365.61  std    5801.00
+  channel 17  mean        40.45  std      25.38
+  channel 18  mean        60.44  std      25.90
+  channel 19  mean        18.39  std      16.33

@@ -1,0 +1,35 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 20:16:24
+Job ID:    7233087
+User ID:   xyang654
+Account:   coc
+Job name:  fcn-pt
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+date: 2026-11-21T20:16:30-05:00  host: atl1-1-02-011-31-0.pace.gatech.edu  job: 7233087  years: 1  steps: 200
+repo commit: b78707e3dfeb3f72e47203302911cd55061ad1f9
+FourCastNet commit: 93360c1720a9f97aabf970689f21c9fad8737788
+python 3.11.17 | torch 2.4.1+cu121 | numpy 1.26.4
+name, memory.total [MiB], driver_version
+Tesla V100-PCIE-16GB, 16384 MiB, 580.178.04
+/storage/ice1/5/3/xyang654/foundry/scripts/fourcastnet_pretrain.py:83: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=AMP == torch.float16)
+years 2015-2015: 1459 training pairs, loaded in 12s
+{"years": 1, "steps": 200, "batch": 16, "lr": 0.0005, "patch": 4, "eval_every": 500, "seed": 0, "out": "/home/hice1/xyang654/scratch/fourcastnet-work/pretrain/runs/1y-7233087", "train_years": [2015], "img": [120, 240], "n_pairs": 1459, "epochs": 2.1932830705962987}
+parameters: 62,158,080
+GPU: Tesla V100-PCIE-16GB | autocast dtype: torch.bfloat16
+200,2.19,0.64315,0.35283,0.00e+00,313
+done: best valid loss 0.35283, 314s, peak GPU memory 11.3 GB
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 20:25:03
+Job ID:        7233087
+User ID:       xyang654
+Account:       coc
+Job name:      fcn-pt
+Resources:     cpu=4,gres/gpu:v100=1,mem=32G,node=1
+Rsrc Used:     cput=00:34:40,vmem=0,walltime=00:08:40,mem=15003736K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-011-31-0
+---------------------------------------

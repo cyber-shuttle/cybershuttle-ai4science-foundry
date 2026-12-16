@@ -1,0 +1,19 @@
+{
+ "years": 1,
+ "steps": 200,
+ "batch": 16,
+ "lr": 0.0005,
+ "patch": 4,
+ "eval_every": 500,
+ "seed": 0,
+ "out": "/home/hice1/xyang654/scratch/fourcastnet-work/pretrain/runs/1y-7233087",
+ "train_years": [
+  2015
+ ],
+ "img": [
+  120,
+  240
+ ],
+ "n_pairs": 1459,
+ "epochs": 2.1932830705962987
+}

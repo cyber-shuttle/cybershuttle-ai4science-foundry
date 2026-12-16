@@ -1,0 +1,574 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-07-2026 14:43:14
+Job ID:    7621149
+User ID:   xyang654
+Account:   coc
+Job name:  fcn-hurricane
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+Run 'mamba init' to be able to run mamba activate/deactivate
+and start a new shell session. Or use conda to activate/deactivate.
+
+date: 2026-12-07T14:43:21-05:00  host: atl1-1-02-010-34-0.pace.gatech.edu  job: 7621149  init times: 2018-09-09T00:00:00 2018-09-10T00:00:00 2018-09-11T00:00:00 2018-10-07T00:00:00 2018-10-08T00:00:00
+repo commit: e231417bd9f5e1bf650371b655d516e08006437d
+FourCastNet commit: 93360c1720a9f97aabf970689f21c9fad8737788
+python 3.11.17 | torch 2.4.1+cu121 | numpy 1.26.4
+name, memory.total [MiB], driver_version
+Tesla V100-PCIE-16GB, 16384 MiB, 580.178.04
+2026-12-07 14:45:27,968 - root - INFO - --------------- Versions ---------------
+2026-12-07 14:45:28,099 - root - INFO - git branch: b'* (HEAD detached at 93360c1)\n  master'
+2026-12-07 14:45:28,104 - root - INFO - git hash: b'93360c1720a9f97aabf970689f21c9fad8737788'
+2026-12-07 14:45:28,105 - root - INFO - Torch: 2.4.1+cu121
+2026-12-07 14:45:28,105 - root - INFO - ----------------------------------------
+2026-12-07 14:45:28,105 - root - INFO - ------------------ Configuration ------------------
+2026-12-07 14:45:28,105 - root - INFO - Configuration file: /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-09-09T00/config.yaml
+2026-12-07 14:45:28,105 - root - INFO - Configuration name: pace_inference
+2026-12-07 14:45:28,105 - root - INFO - inf_data_path /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample
+2026-12-07 14:45:28,105 - root - INFO - global_means_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/global_means.npy
+2026-12-07 14:45:28,105 - root - INFO - global_stds_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/global_stds.npy
+2026-12-07 14:45:28,105 - root - INFO - time_means_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/time_means.npy
+2026-12-07 14:45:28,105 - root - INFO - prediction_length 21
+2026-12-07 14:45:28,105 - root - INFO - ics_type datetime
+2026-12-07 14:45:28,105 - root - INFO - date_strings ['2018-09-09 00:00:00']
+2026-12-07 14:45:28,105 - root - INFO - log_to_wandb False
+2026-12-07 14:45:28,105 - root - INFO - lr 0.0005
+2026-12-07 14:45:28,105 - root - INFO - batch_size 64
+2026-12-07 14:45:28,105 - root - INFO - max_epochs 150
+2026-12-07 14:45:28,106 - root - INFO - scheduler CosineAnnealingLR
+2026-12-07 14:45:28,106 - root - INFO - in_channels [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+2026-12-07 14:45:28,106 - root - INFO - out_channels [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+2026-12-07 14:45:28,106 - root - INFO - orography False
+2026-12-07 14:45:28,106 - root - INFO - orography_path None
+2026-12-07 14:45:28,106 - root - INFO - exp_dir /pscratch/sd/s/shas1693/results/era5_wind
+2026-12-07 14:45:28,106 - root - INFO - train_data_path /pscratch/sd/s/shas1693/data/era5/train
+2026-12-07 14:45:28,106 - root - INFO - valid_data_path /pscratch/sd/s/shas1693/data/era5/test
+2026-12-07 14:45:28,106 - root - INFO - loss l2
+2026-12-07 14:45:28,106 - root - INFO - num_data_workers 4
+2026-12-07 14:45:28,106 - root - INFO - dt 1
+2026-12-07 14:45:28,106 - root - INFO - n_history 0
+2026-12-07 14:45:28,106 - root - INFO - prediction_type iterative
+2026-12-07 14:45:28,106 - root - INFO - n_initial_conditions 5
+2026-12-07 14:45:28,106 - root - INFO - save_raw_forecasts True
+2026-12-07 14:45:28,106 - root - INFO - save_channel False
+2026-12-07 14:45:28,106 - root - INFO - masked_acc False
+2026-12-07 14:45:28,106 - root - INFO - maskpath None
+2026-12-07 14:45:28,107 - root - INFO - perturb False
+2026-12-07 14:45:28,107 - root - INFO - add_grid False
+2026-12-07 14:45:28,107 - root - INFO - N_grid_channels 0
+2026-12-07 14:45:28,107 - root - INFO - gridtype sinusoidal
+2026-12-07 14:45:28,107 - root - INFO - roll False
+2026-12-07 14:45:28,107 - root - INFO - num_blocks 8
+2026-12-07 14:45:28,107 - root - INFO - nettype afno
+2026-12-07 14:45:28,107 - root - INFO - patch_size 8
+2026-12-07 14:45:28,107 - root - INFO - width 56
+2026-12-07 14:45:28,107 - root - INFO - modes 32
+2026-12-07 14:45:28,107 - root - INFO - target default
+2026-12-07 14:45:28,107 - root - INFO - normalization zscore
+2026-12-07 14:45:28,107 - root - INFO - log_to_screen True
+2026-12-07 14:45:28,107 - root - INFO - save_checkpoint True
+2026-12-07 14:45:28,107 - root - INFO - enable_nhwc False
+2026-12-07 14:45:28,107 - root - INFO - optimizer_type FusedAdam
+2026-12-07 14:45:28,107 - root - INFO - crop_size_x None
+2026-12-07 14:45:28,107 - root - INFO - crop_size_y None
+2026-12-07 14:45:28,108 - root - INFO - two_step_training False
+2026-12-07 14:45:28,108 - root - INFO - plot_animations False
+2026-12-07 14:45:28,108 - root - INFO - add_noise False
+2026-12-07 14:45:28,108 - root - INFO - noise_std 0
+2026-12-07 14:45:28,108 - root - INFO - world_size 1
+2026-12-07 14:45:28,108 - root - INFO - interp 0
+2026-12-07 14:45:28,108 - root - INFO - use_daily_climatology False
+2026-12-07 14:45:28,108 - root - INFO - global_batch_size 64
+2026-12-07 14:45:28,108 - root - INFO - experiment_dir /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-09-09T00
+2026-12-07 14:45:28,108 - root - INFO - best_checkpoint_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/backbone.ckpt
+2026-12-07 14:45:28,108 - root - INFO - resuming False
+2026-12-07 14:45:28,108 - root - INFO - local_rank 0
+2026-12-07 14:45:28,108 - root - INFO - ---------------------------------------------------
+2026-12-07 14:45:28,112 - root - INFO - Inference for 1 initial conditions
+2026-12-07 14:45:29,027 - root - INFO - Getting file stats from /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample/2018.h5
+2026-12-07 14:45:29,029 - root - INFO - Number of samples per year: 1460
+2026-12-07 14:45:29,029 - root - INFO - Found data at path /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample. Number of examples: 1460. Image Shape: 720 x 1440 x 20
+2026-12-07 14:45:29,029 - root - INFO - Delta t: 6 hours
+2026-12-07 14:45:29,029 - root - INFO - Including 0 hours of past history in training at a frequency of 6 hours
+2026-12-07 14:45:29,029 - root - INFO - Loading trained model checkpoint from /home/hice1/xyang654/scratch/fourcastnet-work/weights/backbone.ckpt
+/storage/ice1/5/3/xyang654/fourcastnet-work/FourCastNet/inference/inference.py:90: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(checkpoint_fname)
+2026-12-07 14:45:36,676 - root - INFO - Loading inference data
+2026-12-07 14:45:36,677 - root - INFO - Inference data from /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample/2018.h5
+2026-12-07 14:45:36,678 - root - INFO - Initial condition 1 of 1
+2026-12-07 14:45:42,083 - root - INFO - Begin autoregressive inference
+2026-12-07 14:45:57,385 - root - INFO - Predicted timestep 0 of 21. z500 RMS Error: 0.0, ACC: 1.0
+2026-12-07 14:46:10,541 - root - INFO - Predicted timestep 1 of 21. z500 RMS Error: 37.94662094116211, ACC: 0.999201238155365
+2026-12-07 14:46:10,772 - root - INFO - Predicted timestep 2 of 21. z500 RMS Error: 51.24591827392578, ACC: 0.998534619808197
+2026-12-07 14:46:11,003 - root - INFO - Predicted timestep 3 of 21. z500 RMS Error: 65.65979766845703, ACC: 0.9975411891937256
+2026-12-07 14:46:11,233 - root - INFO - Predicted timestep 4 of 21. z500 RMS Error: 79.9895248413086, ACC: 0.9962584376335144
+2026-12-07 14:46:11,464 - root - INFO - Predicted timestep 5 of 21. z500 RMS Error: 92.0078125, ACC: 0.9950096607208252
+2026-12-07 14:46:11,695 - root - INFO - Predicted timestep 6 of 21. z500 RMS Error: 105.91881561279297, ACC: 0.9934730529785156
+2026-12-07 14:46:11,925 - root - INFO - Predicted timestep 7 of 21. z500 RMS Error: 117.3719711303711, ACC: 0.9920570850372314
+2026-12-07 14:46:12,156 - root - INFO - Predicted timestep 8 of 21. z500 RMS Error: 136.2910614013672, ACC: 0.989372968673706
+2026-12-07 14:46:12,386 - root - INFO - Predicted timestep 9 of 21. z500 RMS Error: 152.87338256835938, ACC: 0.9868922829627991
+2026-12-07 14:46:12,617 - root - INFO - Predicted timestep 10 of 21. z500 RMS Error: 178.8212890625, ACC: 0.9821053147315979
+2026-12-07 14:46:12,847 - root - INFO - Predicted timestep 11 of 21. z500 RMS Error: 206.4029541015625, ACC: 0.9764435291290283
+2026-12-07 14:46:13,078 - root - INFO - Predicted timestep 12 of 21. z500 RMS Error: 238.75357055664062, ACC: 0.9686557054519653
+2026-12-07 14:46:13,308 - root - INFO - Predicted timestep 13 of 21. z500 RMS Error: 269.9713439941406, ACC: 0.9605669379234314
+2026-12-07 14:46:13,538 - root - INFO - Predicted timestep 14 of 21. z500 RMS Error: 303.4724426269531, ACC: 0.9507488012313843
+2026-12-07 14:46:13,769 - root - INFO - Predicted timestep 15 of 21. z500 RMS Error: 330.5204162597656, ACC: 0.9422786831855774
+2026-12-07 14:46:14,000 - root - INFO - Predicted timestep 16 of 21. z500 RMS Error: 358.51361083984375, ACC: 0.9309688806533813
+2026-12-07 14:46:14,230 - root - INFO - Predicted timestep 17 of 21. z500 RMS Error: 381.3058776855469, ACC: 0.9197667837142944
+2026-12-07 14:46:14,461 - root - INFO - Predicted timestep 18 of 21. z500 RMS Error: 398.3284606933594, ACC: 0.910301923751831
+2026-12-07 14:46:14,692 - root - INFO - Predicted timestep 19 of 21. z500 RMS Error: 411.8572692871094, ACC: 0.9003592729568481
+2026-12-07 14:46:14,922 - root - INFO - Predicted timestep 20 of 21. z500 RMS Error: 427.3719787597656, ACC: 0.8879783153533936
+2026-12-07 14:46:16,107 - root - INFO - Saving files at /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-09-09T00/autoregressive_predictions_z500_vis.h5
+2026-12-07 14:46:26,896 - root - INFO - --------------- Versions ---------------
+2026-12-07 14:46:26,908 - root - INFO - git branch: b'* (HEAD detached at 93360c1)\n  master'
+2026-12-07 14:46:26,914 - root - INFO - git hash: b'93360c1720a9f97aabf970689f21c9fad8737788'
+2026-12-07 14:46:26,914 - root - INFO - Torch: 2.4.1+cu121
+2026-12-07 14:46:26,914 - root - INFO - ----------------------------------------
+2026-12-07 14:46:26,914 - root - INFO - ------------------ Configuration ------------------
+2026-12-07 14:46:26,914 - root - INFO - Configuration file: /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-09-10T00/config.yaml
+2026-12-07 14:46:26,914 - root - INFO - Configuration name: pace_inference
+2026-12-07 14:46:26,914 - root - INFO - inf_data_path /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample
+2026-12-07 14:46:26,914 - root - INFO - global_means_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/global_means.npy
+2026-12-07 14:46:26,914 - root - INFO - global_stds_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/global_stds.npy
+2026-12-07 14:46:26,914 - root - INFO - time_means_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/time_means.npy
+2026-12-07 14:46:26,914 - root - INFO - prediction_length 21
+2026-12-07 14:46:26,914 - root - INFO - ics_type datetime
+2026-12-07 14:46:26,914 - root - INFO - date_strings ['2018-09-10 00:00:00']
+2026-12-07 14:46:26,914 - root - INFO - log_to_wandb False
+2026-12-07 14:46:26,915 - root - INFO - lr 0.0005
+2026-12-07 14:46:26,915 - root - INFO - batch_size 64
+2026-12-07 14:46:26,915 - root - INFO - max_epochs 150
+2026-12-07 14:46:26,915 - root - INFO - scheduler CosineAnnealingLR
+2026-12-07 14:46:26,915 - root - INFO - in_channels [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+2026-12-07 14:46:26,915 - root - INFO - out_channels [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+2026-12-07 14:46:26,915 - root - INFO - orography False
+2026-12-07 14:46:26,915 - root - INFO - orography_path None
+2026-12-07 14:46:26,915 - root - INFO - exp_dir /pscratch/sd/s/shas1693/results/era5_wind
+2026-12-07 14:46:26,915 - root - INFO - train_data_path /pscratch/sd/s/shas1693/data/era5/train
+2026-12-07 14:46:26,915 - root - INFO - valid_data_path /pscratch/sd/s/shas1693/data/era5/test
+2026-12-07 14:46:26,915 - root - INFO - loss l2
+2026-12-07 14:46:26,915 - root - INFO - num_data_workers 4
+2026-12-07 14:46:26,915 - root - INFO - dt 1
+2026-12-07 14:46:26,915 - root - INFO - n_history 0
+2026-12-07 14:46:26,915 - root - INFO - prediction_type iterative
+2026-12-07 14:46:26,915 - root - INFO - n_initial_conditions 5
+2026-12-07 14:46:26,915 - root - INFO - save_raw_forecasts True
+2026-12-07 14:46:26,915 - root - INFO - save_channel False
+2026-12-07 14:46:26,915 - root - INFO - masked_acc False
+2026-12-07 14:46:26,916 - root - INFO - maskpath None
+2026-12-07 14:46:26,916 - root - INFO - perturb False
+2026-12-07 14:46:26,916 - root - INFO - add_grid False
+2026-12-07 14:46:26,916 - root - INFO - N_grid_channels 0
+2026-12-07 14:46:26,916 - root - INFO - gridtype sinusoidal
+2026-12-07 14:46:26,916 - root - INFO - roll False
+2026-12-07 14:46:26,916 - root - INFO - num_blocks 8
+2026-12-07 14:46:26,916 - root - INFO - nettype afno
+2026-12-07 14:46:26,916 - root - INFO - patch_size 8
+2026-12-07 14:46:26,916 - root - INFO - width 56
+2026-12-07 14:46:26,916 - root - INFO - modes 32
+2026-12-07 14:46:26,916 - root - INFO - target default
+2026-12-07 14:46:26,916 - root - INFO - normalization zscore
+2026-12-07 14:46:26,916 - root - INFO - log_to_screen True
+2026-12-07 14:46:26,916 - root - INFO - save_checkpoint True
+2026-12-07 14:46:26,916 - root - INFO - enable_nhwc False
+2026-12-07 14:46:26,916 - root - INFO - optimizer_type FusedAdam
+2026-12-07 14:46:26,916 - root - INFO - crop_size_x None
+2026-12-07 14:46:26,916 - root - INFO - crop_size_y None
+2026-12-07 14:46:26,916 - root - INFO - two_step_training False
+2026-12-07 14:46:26,916 - root - INFO - plot_animations False
+2026-12-07 14:46:26,916 - root - INFO - add_noise False
+2026-12-07 14:46:26,917 - root - INFO - noise_std 0
+2026-12-07 14:46:26,917 - root - INFO - world_size 1
+2026-12-07 14:46:26,917 - root - INFO - interp 0
+2026-12-07 14:46:26,917 - root - INFO - use_daily_climatology False
+2026-12-07 14:46:26,917 - root - INFO - global_batch_size 64
+2026-12-07 14:46:26,917 - root - INFO - experiment_dir /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-09-10T00
+2026-12-07 14:46:26,917 - root - INFO - best_checkpoint_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/backbone.ckpt
+2026-12-07 14:46:26,917 - root - INFO - resuming False
+2026-12-07 14:46:26,917 - root - INFO - local_rank 0
+2026-12-07 14:46:26,917 - root - INFO - ---------------------------------------------------
+2026-12-07 14:46:26,919 - root - INFO - Inference for 1 initial conditions
+2026-12-07 14:46:26,921 - root - INFO - Getting file stats from /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample/2018.h5
+2026-12-07 14:46:26,922 - root - INFO - Number of samples per year: 1460
+2026-12-07 14:46:26,922 - root - INFO - Found data at path /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample. Number of examples: 1460. Image Shape: 720 x 1440 x 20
+2026-12-07 14:46:26,922 - root - INFO - Delta t: 6 hours
+2026-12-07 14:46:26,922 - root - INFO - Including 0 hours of past history in training at a frequency of 6 hours
+2026-12-07 14:46:26,922 - root - INFO - Loading trained model checkpoint from /home/hice1/xyang654/scratch/fourcastnet-work/weights/backbone.ckpt
+/storage/ice1/5/3/xyang654/fourcastnet-work/FourCastNet/inference/inference.py:90: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(checkpoint_fname)
+2026-12-07 14:46:28,729 - root - INFO - Loading inference data
+2026-12-07 14:46:28,729 - root - INFO - Inference data from /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample/2018.h5
+2026-12-07 14:46:28,730 - root - INFO - Initial condition 1 of 1
+2026-12-07 14:46:33,166 - root - INFO - Begin autoregressive inference
+2026-12-07 14:46:33,763 - root - INFO - Predicted timestep 0 of 21. z500 RMS Error: 0.0, ACC: 1.0
+2026-12-07 14:46:35,062 - root - INFO - Predicted timestep 1 of 21. z500 RMS Error: 41.77501678466797, ACC: 0.9989810585975647
+2026-12-07 14:46:35,293 - root - INFO - Predicted timestep 2 of 21. z500 RMS Error: 56.26810073852539, ACC: 0.9981885552406311
+2026-12-07 14:46:35,523 - root - INFO - Predicted timestep 3 of 21. z500 RMS Error: 69.85342407226562, ACC: 0.9972320199012756
+2026-12-07 14:46:35,754 - root - INFO - Predicted timestep 4 of 21. z500 RMS Error: 87.21311950683594, ACC: 0.9957353472709656
+2026-12-07 14:46:35,984 - root - INFO - Predicted timestep 5 of 21. z500 RMS Error: 101.52594757080078, ACC: 0.9943429231643677
+2026-12-07 14:46:36,214 - root - INFO - Predicted timestep 6 of 21. z500 RMS Error: 120.91312408447266, ACC: 0.9919742941856384
+2026-12-07 14:46:36,445 - root - INFO - Predicted timestep 7 of 21. z500 RMS Error: 140.334228515625, ACC: 0.9892901182174683
+2026-12-07 14:46:36,676 - root - INFO - Predicted timestep 8 of 21. z500 RMS Error: 163.28672790527344, ACC: 0.9855943918228149
+2026-12-07 14:46:36,906 - root - INFO - Predicted timestep 9 of 21. z500 RMS Error: 185.18447875976562, ACC: 0.9818009734153748
+2026-12-07 14:46:37,136 - root - INFO - Predicted timestep 10 of 21. z500 RMS Error: 211.09542846679688, ACC: 0.9766125679016113
+2026-12-07 14:46:37,366 - root - INFO - Predicted timestep 11 of 21. z500 RMS Error: 233.8379669189453, ACC: 0.9716731905937195
+2026-12-07 14:46:37,597 - root - INFO - Predicted timestep 12 of 21. z500 RMS Error: 261.248779296875, ACC: 0.9638908505439758
+2026-12-07 14:46:37,827 - root - INFO - Predicted timestep 13 of 21. z500 RMS Error: 286.48565673828125, ACC: 0.9553427696228027
+2026-12-07 14:46:38,057 - root - INFO - Predicted timestep 14 of 21. z500 RMS Error: 309.4017639160156, ACC: 0.9466543197631836
+2026-12-07 14:46:38,288 - root - INFO - Predicted timestep 15 of 21. z500 RMS Error: 326.9351806640625, ACC: 0.9380877614021301
+2026-12-07 14:46:38,518 - root - INFO - Predicted timestep 16 of 21. z500 RMS Error: 344.5834045410156, ACC: 0.9281606674194336
+2026-12-07 14:46:38,749 - root - INFO - Predicted timestep 17 of 21. z500 RMS Error: 358.8890075683594, ACC: 0.9187157154083252
+2026-12-07 14:46:38,979 - root - INFO - Predicted timestep 18 of 21. z500 RMS Error: 370.34283447265625, ACC: 0.9100162982940674
+2026-12-07 14:46:39,209 - root - INFO - Predicted timestep 19 of 21. z500 RMS Error: 381.80145263671875, ACC: 0.9001216292381287
+2026-12-07 14:46:39,439 - root - INFO - Predicted timestep 20 of 21. z500 RMS Error: 395.2581481933594, ACC: 0.8890379071235657
+2026-12-07 14:46:40,624 - root - INFO - Saving files at /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-09-10T00/autoregressive_predictions_z500_vis.h5
+2026-12-07 14:46:48,949 - root - INFO - --------------- Versions ---------------
+2026-12-07 14:46:48,962 - root - INFO - git branch: b'* (HEAD detached at 93360c1)\n  master'
+2026-12-07 14:46:48,967 - root - INFO - git hash: b'93360c1720a9f97aabf970689f21c9fad8737788'
+2026-12-07 14:46:48,967 - root - INFO - Torch: 2.4.1+cu121
+2026-12-07 14:46:48,967 - root - INFO - ----------------------------------------
+2026-12-07 14:46:48,967 - root - INFO - ------------------ Configuration ------------------
+2026-12-07 14:46:48,967 - root - INFO - Configuration file: /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-09-11T00/config.yaml
+2026-12-07 14:46:48,967 - root - INFO - Configuration name: pace_inference
+2026-12-07 14:46:48,967 - root - INFO - inf_data_path /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample
+2026-12-07 14:46:48,967 - root - INFO - global_means_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/global_means.npy
+2026-12-07 14:46:48,968 - root - INFO - global_stds_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/global_stds.npy
+2026-12-07 14:46:48,968 - root - INFO - time_means_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/time_means.npy
+2026-12-07 14:46:48,968 - root - INFO - prediction_length 21
+2026-12-07 14:46:48,968 - root - INFO - ics_type datetime
+2026-12-07 14:46:48,968 - root - INFO - date_strings ['2018-09-11 00:00:00']
+2026-12-07 14:46:48,968 - root - INFO - log_to_wandb False
+2026-12-07 14:46:48,968 - root - INFO - lr 0.0005
+2026-12-07 14:46:48,968 - root - INFO - batch_size 64
+2026-12-07 14:46:48,968 - root - INFO - max_epochs 150
+2026-12-07 14:46:48,968 - root - INFO - scheduler CosineAnnealingLR
+2026-12-07 14:46:48,968 - root - INFO - in_channels [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+2026-12-07 14:46:48,968 - root - INFO - out_channels [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+2026-12-07 14:46:48,968 - root - INFO - orography False
+2026-12-07 14:46:48,968 - root - INFO - orography_path None
+2026-12-07 14:46:48,968 - root - INFO - exp_dir /pscratch/sd/s/shas1693/results/era5_wind
+2026-12-07 14:46:48,968 - root - INFO - train_data_path /pscratch/sd/s/shas1693/data/era5/train
+2026-12-07 14:46:48,968 - root - INFO - valid_data_path /pscratch/sd/s/shas1693/data/era5/test
+2026-12-07 14:46:48,968 - root - INFO - loss l2
+2026-12-07 14:46:48,968 - root - INFO - num_data_workers 4
+2026-12-07 14:46:48,968 - root - INFO - dt 1
+2026-12-07 14:46:48,968 - root - INFO - n_history 0
+2026-12-07 14:46:48,969 - root - INFO - prediction_type iterative
+2026-12-07 14:46:48,969 - root - INFO - n_initial_conditions 5
+2026-12-07 14:46:48,969 - root - INFO - save_raw_forecasts True
+2026-12-07 14:46:48,969 - root - INFO - save_channel False
+2026-12-07 14:46:48,969 - root - INFO - masked_acc False
+2026-12-07 14:46:48,969 - root - INFO - maskpath None
+2026-12-07 14:46:48,969 - root - INFO - perturb False
+2026-12-07 14:46:48,969 - root - INFO - add_grid False
+2026-12-07 14:46:48,969 - root - INFO - N_grid_channels 0
+2026-12-07 14:46:48,969 - root - INFO - gridtype sinusoidal
+2026-12-07 14:46:48,969 - root - INFO - roll False
+2026-12-07 14:46:48,969 - root - INFO - num_blocks 8
+2026-12-07 14:46:48,969 - root - INFO - nettype afno
+2026-12-07 14:46:48,969 - root - INFO - patch_size 8
+2026-12-07 14:46:48,969 - root - INFO - width 56
+2026-12-07 14:46:48,969 - root - INFO - modes 32
+2026-12-07 14:46:48,969 - root - INFO - target default
+2026-12-07 14:46:48,969 - root - INFO - normalization zscore
+2026-12-07 14:46:48,969 - root - INFO - log_to_screen True
+2026-12-07 14:46:48,969 - root - INFO - save_checkpoint True
+2026-12-07 14:46:48,969 - root - INFO - enable_nhwc False
+2026-12-07 14:46:48,969 - root - INFO - optimizer_type FusedAdam
+2026-12-07 14:46:48,970 - root - INFO - crop_size_x None
+2026-12-07 14:46:48,970 - root - INFO - crop_size_y None
+2026-12-07 14:46:48,970 - root - INFO - two_step_training False
+2026-12-07 14:46:48,970 - root - INFO - plot_animations False
+2026-12-07 14:46:48,970 - root - INFO - add_noise False
+2026-12-07 14:46:48,970 - root - INFO - noise_std 0
+2026-12-07 14:46:48,970 - root - INFO - world_size 1
+2026-12-07 14:46:48,970 - root - INFO - interp 0
+2026-12-07 14:46:48,970 - root - INFO - use_daily_climatology False
+2026-12-07 14:46:48,970 - root - INFO - global_batch_size 64
+2026-12-07 14:46:48,970 - root - INFO - experiment_dir /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-09-11T00
+2026-12-07 14:46:48,970 - root - INFO - best_checkpoint_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/backbone.ckpt
+2026-12-07 14:46:48,970 - root - INFO - resuming False
+2026-12-07 14:46:48,970 - root - INFO - local_rank 0
+2026-12-07 14:46:48,970 - root - INFO - ---------------------------------------------------
+2026-12-07 14:46:48,972 - root - INFO - Inference for 1 initial conditions
+2026-12-07 14:46:48,974 - root - INFO - Getting file stats from /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample/2018.h5
+2026-12-07 14:46:48,975 - root - INFO - Number of samples per year: 1460
+2026-12-07 14:46:48,975 - root - INFO - Found data at path /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample. Number of examples: 1460. Image Shape: 720 x 1440 x 20
+2026-12-07 14:46:48,975 - root - INFO - Delta t: 6 hours
+2026-12-07 14:46:48,975 - root - INFO - Including 0 hours of past history in training at a frequency of 6 hours
+2026-12-07 14:46:48,976 - root - INFO - Loading trained model checkpoint from /home/hice1/xyang654/scratch/fourcastnet-work/weights/backbone.ckpt
+/storage/ice1/5/3/xyang654/fourcastnet-work/FourCastNet/inference/inference.py:90: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(checkpoint_fname)
+2026-12-07 14:46:50,774 - root - INFO - Loading inference data
+2026-12-07 14:46:50,775 - root - INFO - Inference data from /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample/2018.h5
+2026-12-07 14:46:50,776 - root - INFO - Initial condition 1 of 1
+2026-12-07 14:46:55,225 - root - INFO - Begin autoregressive inference
+2026-12-07 14:46:55,831 - root - INFO - Predicted timestep 0 of 21. z500 RMS Error: 0.0, ACC: 1.0
+2026-12-07 14:46:57,154 - root - INFO - Predicted timestep 1 of 21. z500 RMS Error: 41.0926399230957, ACC: 0.9990770220756531
+2026-12-07 14:46:57,385 - root - INFO - Predicted timestep 2 of 21. z500 RMS Error: 52.93258285522461, ACC: 0.9984827041625977
+2026-12-07 14:46:57,616 - root - INFO - Predicted timestep 3 of 21. z500 RMS Error: 67.40298461914062, ACC: 0.9975707530975342
+2026-12-07 14:46:57,846 - root - INFO - Predicted timestep 4 of 21. z500 RMS Error: 84.5439224243164, ACC: 0.996239185333252
+2026-12-07 14:46:58,076 - root - INFO - Predicted timestep 5 of 21. z500 RMS Error: 100.14797973632812, ACC: 0.994828999042511
+2026-12-07 14:46:58,306 - root - INFO - Predicted timestep 6 of 21. z500 RMS Error: 119.86905670166016, ACC: 0.9926729798316956
+2026-12-07 14:46:58,536 - root - INFO - Predicted timestep 7 of 21. z500 RMS Error: 136.18368530273438, ACC: 0.990734875202179
+2026-12-07 14:46:58,767 - root - INFO - Predicted timestep 8 of 21. z500 RMS Error: 160.8998260498047, ACC: 0.9866113066673279
+2026-12-07 14:46:58,997 - root - INFO - Predicted timestep 9 of 21. z500 RMS Error: 181.1885986328125, ACC: 0.9824747443199158
+2026-12-07 14:46:59,227 - root - INFO - Predicted timestep 10 of 21. z500 RMS Error: 202.90623474121094, ACC: 0.9774269461631775
+2026-12-07 14:46:59,457 - root - INFO - Predicted timestep 11 of 21. z500 RMS Error: 218.18861389160156, ACC: 0.9727619886398315
+2026-12-07 14:46:59,688 - root - INFO - Predicted timestep 12 of 21. z500 RMS Error: 236.1295166015625, ACC: 0.9664327502250671
+2026-12-07 14:46:59,918 - root - INFO - Predicted timestep 13 of 21. z500 RMS Error: 251.45950317382812, ACC: 0.9602552652359009
+2026-12-07 14:47:00,148 - root - INFO - Predicted timestep 14 of 21. z500 RMS Error: 272.7689208984375, ACC: 0.9512126445770264
+2026-12-07 14:47:00,378 - root - INFO - Predicted timestep 15 of 21. z500 RMS Error: 290.4154968261719, ACC: 0.9420361518859863
+2026-12-07 14:47:00,609 - root - INFO - Predicted timestep 16 of 21. z500 RMS Error: 308.9058837890625, ACC: 0.9317450523376465
+2026-12-07 14:47:00,839 - root - INFO - Predicted timestep 17 of 21. z500 RMS Error: 320.9952697753906, ACC: 0.9238930344581604
+2026-12-07 14:47:01,069 - root - INFO - Predicted timestep 18 of 21. z500 RMS Error: 341.79864501953125, ACC: 0.9119541049003601
+2026-12-07 14:47:01,299 - root - INFO - Predicted timestep 19 of 21. z500 RMS Error: 368.9481201171875, ACC: 0.8954803943634033
+2026-12-07 14:47:01,529 - root - INFO - Predicted timestep 20 of 21. z500 RMS Error: 399.7066650390625, ACC: 0.875683605670929
+2026-12-07 14:47:02,736 - root - INFO - Saving files at /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-09-11T00/autoregressive_predictions_z500_vis.h5
+2026-12-07 14:47:11,239 - root - INFO - --------------- Versions ---------------
+2026-12-07 14:47:11,251 - root - INFO - git branch: b'* (HEAD detached at 93360c1)\n  master'
+2026-12-07 14:47:11,256 - root - INFO - git hash: b'93360c1720a9f97aabf970689f21c9fad8737788'
+2026-12-07 14:47:11,256 - root - INFO - Torch: 2.4.1+cu121
+2026-12-07 14:47:11,256 - root - INFO - ----------------------------------------
+2026-12-07 14:47:11,256 - root - INFO - ------------------ Configuration ------------------
+2026-12-07 14:47:11,256 - root - INFO - Configuration file: /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-10-07T00/config.yaml
+2026-12-07 14:47:11,256 - root - INFO - Configuration name: pace_inference
+2026-12-07 14:47:11,256 - root - INFO - inf_data_path /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample
+2026-12-07 14:47:11,256 - root - INFO - global_means_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/global_means.npy
+2026-12-07 14:47:11,257 - root - INFO - global_stds_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/global_stds.npy
+2026-12-07 14:47:11,257 - root - INFO - time_means_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/time_means.npy
+2026-12-07 14:47:11,257 - root - INFO - prediction_length 21
+2026-12-07 14:47:11,257 - root - INFO - ics_type datetime
+2026-12-07 14:47:11,257 - root - INFO - date_strings ['2018-10-07 00:00:00']
+2026-12-07 14:47:11,257 - root - INFO - log_to_wandb False
+2026-12-07 14:47:11,257 - root - INFO - lr 0.0005
+2026-12-07 14:47:11,257 - root - INFO - batch_size 64
+2026-12-07 14:47:11,257 - root - INFO - max_epochs 150
+2026-12-07 14:47:11,257 - root - INFO - scheduler CosineAnnealingLR
+2026-12-07 14:47:11,257 - root - INFO - in_channels [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+2026-12-07 14:47:11,257 - root - INFO - out_channels [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+2026-12-07 14:47:11,257 - root - INFO - orography False
+2026-12-07 14:47:11,257 - root - INFO - orography_path None
+2026-12-07 14:47:11,257 - root - INFO - exp_dir /pscratch/sd/s/shas1693/results/era5_wind
+2026-12-07 14:47:11,257 - root - INFO - train_data_path /pscratch/sd/s/shas1693/data/era5/train
+2026-12-07 14:47:11,257 - root - INFO - valid_data_path /pscratch/sd/s/shas1693/data/era5/test
+2026-12-07 14:47:11,257 - root - INFO - loss l2
+2026-12-07 14:47:11,258 - root - INFO - num_data_workers 4
+2026-12-07 14:47:11,258 - root - INFO - dt 1
+2026-12-07 14:47:11,258 - root - INFO - n_history 0
+2026-12-07 14:47:11,258 - root - INFO - prediction_type iterative
+2026-12-07 14:47:11,258 - root - INFO - n_initial_conditions 5
+2026-12-07 14:47:11,258 - root - INFO - save_raw_forecasts True
+2026-12-07 14:47:11,258 - root - INFO - save_channel False
+2026-12-07 14:47:11,258 - root - INFO - masked_acc False
+2026-12-07 14:47:11,258 - root - INFO - maskpath None
+2026-12-07 14:47:11,258 - root - INFO - perturb False
+2026-12-07 14:47:11,258 - root - INFO - add_grid False
+2026-12-07 14:47:11,258 - root - INFO - N_grid_channels 0
+2026-12-07 14:47:11,258 - root - INFO - gridtype sinusoidal
+2026-12-07 14:47:11,258 - root - INFO - roll False
+2026-12-07 14:47:11,258 - root - INFO - num_blocks 8
+2026-12-07 14:47:11,258 - root - INFO - nettype afno
+2026-12-07 14:47:11,258 - root - INFO - patch_size 8
+2026-12-07 14:47:11,258 - root - INFO - width 56
+2026-12-07 14:47:11,259 - root - INFO - modes 32
+2026-12-07 14:47:11,259 - root - INFO - target default
+2026-12-07 14:47:11,259 - root - INFO - normalization zscore
+2026-12-07 14:47:11,259 - root - INFO - log_to_screen True
+2026-12-07 14:47:11,259 - root - INFO - save_checkpoint True
+2026-12-07 14:47:11,259 - root - INFO - enable_nhwc False
+2026-12-07 14:47:11,259 - root - INFO - optimizer_type FusedAdam
+2026-12-07 14:47:11,259 - root - INFO - crop_size_x None
+2026-12-07 14:47:11,259 - root - INFO - crop_size_y None
+2026-12-07 14:47:11,259 - root - INFO - two_step_training False
+2026-12-07 14:47:11,259 - root - INFO - plot_animations False
+2026-12-07 14:47:11,259 - root - INFO - add_noise False
+2026-12-07 14:47:11,259 - root - INFO - noise_std 0
+2026-12-07 14:47:11,259 - root - INFO - world_size 1
+2026-12-07 14:47:11,259 - root - INFO - interp 0
+2026-12-07 14:47:11,259 - root - INFO - use_daily_climatology False
+2026-12-07 14:47:11,259 - root - INFO - global_batch_size 64
+2026-12-07 14:47:11,259 - root - INFO - experiment_dir /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-10-07T00
+2026-12-07 14:47:11,260 - root - INFO - best_checkpoint_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/backbone.ckpt
+2026-12-07 14:47:11,260 - root - INFO - resuming False
+2026-12-07 14:47:11,260 - root - INFO - local_rank 0
+2026-12-07 14:47:11,260 - root - INFO - ---------------------------------------------------
+2026-12-07 14:47:11,262 - root - INFO - Inference for 1 initial conditions
+2026-12-07 14:47:11,264 - root - INFO - Getting file stats from /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample/2018.h5
+2026-12-07 14:47:11,265 - root - INFO - Number of samples per year: 1460
+2026-12-07 14:47:11,265 - root - INFO - Found data at path /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample. Number of examples: 1460. Image Shape: 720 x 1440 x 20
+2026-12-07 14:47:11,265 - root - INFO - Delta t: 6 hours
+2026-12-07 14:47:11,265 - root - INFO - Including 0 hours of past history in training at a frequency of 6 hours
+2026-12-07 14:47:11,265 - root - INFO - Loading trained model checkpoint from /home/hice1/xyang654/scratch/fourcastnet-work/weights/backbone.ckpt
+/storage/ice1/5/3/xyang654/fourcastnet-work/FourCastNet/inference/inference.py:90: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(checkpoint_fname)
+2026-12-07 14:47:13,084 - root - INFO - Loading inference data
+2026-12-07 14:47:13,084 - root - INFO - Inference data from /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample/2018.h5
+2026-12-07 14:47:13,085 - root - INFO - Initial condition 1 of 1
+2026-12-07 14:47:18,055 - root - INFO - Begin autoregressive inference
+2026-12-07 14:47:18,659 - root - INFO - Predicted timestep 0 of 21. z500 RMS Error: 0.0, ACC: 1.0
+2026-12-07 14:47:19,990 - root - INFO - Predicted timestep 1 of 21. z500 RMS Error: 42.18597412109375, ACC: 0.998627245426178
+2026-12-07 14:47:20,221 - root - INFO - Predicted timestep 2 of 21. z500 RMS Error: 58.925167083740234, ACC: 0.9973253607749939
+2026-12-07 14:47:20,451 - root - INFO - Predicted timestep 3 of 21. z500 RMS Error: 70.52129364013672, ACC: 0.9961706399917603
+2026-12-07 14:47:20,682 - root - INFO - Predicted timestep 4 of 21. z500 RMS Error: 88.2958984375, ACC: 0.9940802454948425
+2026-12-07 14:47:20,912 - root - INFO - Predicted timestep 5 of 21. z500 RMS Error: 102.71448516845703, ACC: 0.9920980930328369
+2026-12-07 14:47:21,143 - root - INFO - Predicted timestep 6 of 21. z500 RMS Error: 121.87922668457031, ACC: 0.9890111684799194
+2026-12-07 14:47:21,373 - root - INFO - Predicted timestep 7 of 21. z500 RMS Error: 136.32684326171875, ACC: 0.9860738515853882
+2026-12-07 14:47:21,603 - root - INFO - Predicted timestep 8 of 21. z500 RMS Error: 159.16049194335938, ACC: 0.9807742834091187
+2026-12-07 14:47:21,834 - root - INFO - Predicted timestep 9 of 21. z500 RMS Error: 183.53778076171875, ACC: 0.974445104598999
+2026-12-07 14:47:22,064 - root - INFO - Predicted timestep 10 of 21. z500 RMS Error: 212.1671905517578, ACC: 0.9655175805091858
+2026-12-07 14:47:22,294 - root - INFO - Predicted timestep 11 of 21. z500 RMS Error: 240.0338897705078, ACC: 0.9553803205490112
+2026-12-07 14:47:22,524 - root - INFO - Predicted timestep 12 of 21. z500 RMS Error: 269.1104736328125, ACC: 0.9434592127799988
+2026-12-07 14:47:22,755 - root - INFO - Predicted timestep 13 of 21. z500 RMS Error: 301.2176818847656, ACC: 0.9297316670417786
+2026-12-07 14:47:22,985 - root - INFO - Predicted timestep 14 of 21. z500 RMS Error: 339.8510437011719, ACC: 0.9108699560165405
+2026-12-07 14:47:23,216 - root - INFO - Predicted timestep 15 of 21. z500 RMS Error: 377.7983703613281, ACC: 0.8882923722267151
+2026-12-07 14:47:23,446 - root - INFO - Predicted timestep 16 of 21. z500 RMS Error: 415.6919250488281, ACC: 0.8634892702102661
+2026-12-07 14:47:23,680 - root - INFO - Predicted timestep 17 of 21. z500 RMS Error: 450.3199462890625, ACC: 0.8395884037017822
+2026-12-07 14:47:23,910 - root - INFO - Predicted timestep 18 of 21. z500 RMS Error: 481.4393615722656, ACC: 0.8157172203063965
+2026-12-07 14:47:24,140 - root - INFO - Predicted timestep 19 of 21. z500 RMS Error: 507.16717529296875, ACC: 0.7937522530555725
+2026-12-07 14:47:24,370 - root - INFO - Predicted timestep 20 of 21. z500 RMS Error: 526.5843505859375, ACC: 0.7774151563644409
+2026-12-07 14:47:25,576 - root - INFO - Saving files at /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-10-07T00/autoregressive_predictions_z500_vis.h5
+2026-12-07 14:47:34,128 - root - INFO - --------------- Versions ---------------
+2026-12-07 14:47:34,140 - root - INFO - git branch: b'* (HEAD detached at 93360c1)\n  master'
+2026-12-07 14:47:34,146 - root - INFO - git hash: b'93360c1720a9f97aabf970689f21c9fad8737788'
+2026-12-07 14:47:34,146 - root - INFO - Torch: 2.4.1+cu121
+2026-12-07 14:47:34,146 - root - INFO - ----------------------------------------
+2026-12-07 14:47:34,146 - root - INFO - ------------------ Configuration ------------------
+2026-12-07 14:47:34,146 - root - INFO - Configuration file: /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-10-08T00/config.yaml
+2026-12-07 14:47:34,146 - root - INFO - Configuration name: pace_inference
+2026-12-07 14:47:34,146 - root - INFO - inf_data_path /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample
+2026-12-07 14:47:34,146 - root - INFO - global_means_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/global_means.npy
+2026-12-07 14:47:34,146 - root - INFO - global_stds_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/global_stds.npy
+2026-12-07 14:47:34,146 - root - INFO - time_means_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/stats_v0/time_means.npy
+2026-12-07 14:47:34,146 - root - INFO - prediction_length 21
+2026-12-07 14:47:34,146 - root - INFO - ics_type datetime
+2026-12-07 14:47:34,146 - root - INFO - date_strings ['2018-10-08 00:00:00']
+2026-12-07 14:47:34,147 - root - INFO - log_to_wandb False
+2026-12-07 14:47:34,147 - root - INFO - lr 0.0005
+2026-12-07 14:47:34,147 - root - INFO - batch_size 64
+2026-12-07 14:47:34,147 - root - INFO - max_epochs 150
+2026-12-07 14:47:34,147 - root - INFO - scheduler CosineAnnealingLR
+2026-12-07 14:47:34,147 - root - INFO - in_channels [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+2026-12-07 14:47:34,147 - root - INFO - out_channels [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+2026-12-07 14:47:34,147 - root - INFO - orography False
+2026-12-07 14:47:34,147 - root - INFO - orography_path None
+2026-12-07 14:47:34,147 - root - INFO - exp_dir /pscratch/sd/s/shas1693/results/era5_wind
+2026-12-07 14:47:34,147 - root - INFO - train_data_path /pscratch/sd/s/shas1693/data/era5/train
+2026-12-07 14:47:34,147 - root - INFO - valid_data_path /pscratch/sd/s/shas1693/data/era5/test
+2026-12-07 14:47:34,147 - root - INFO - loss l2
+2026-12-07 14:47:34,147 - root - INFO - num_data_workers 4
+2026-12-07 14:47:34,147 - root - INFO - dt 1
+2026-12-07 14:47:34,147 - root - INFO - n_history 0
+2026-12-07 14:47:34,147 - root - INFO - prediction_type iterative
+2026-12-07 14:47:34,147 - root - INFO - n_initial_conditions 5
+2026-12-07 14:47:34,147 - root - INFO - save_raw_forecasts True
+2026-12-07 14:47:34,148 - root - INFO - save_channel False
+2026-12-07 14:47:34,148 - root - INFO - masked_acc False
+2026-12-07 14:47:34,148 - root - INFO - maskpath None
+2026-12-07 14:47:34,148 - root - INFO - perturb False
+2026-12-07 14:47:34,148 - root - INFO - add_grid False
+2026-12-07 14:47:34,148 - root - INFO - N_grid_channels 0
+2026-12-07 14:47:34,148 - root - INFO - gridtype sinusoidal
+2026-12-07 14:47:34,148 - root - INFO - roll False
+2026-12-07 14:47:34,148 - root - INFO - num_blocks 8
+2026-12-07 14:47:34,148 - root - INFO - nettype afno
+2026-12-07 14:47:34,148 - root - INFO - patch_size 8
+2026-12-07 14:47:34,148 - root - INFO - width 56
+2026-12-07 14:47:34,148 - root - INFO - modes 32
+2026-12-07 14:47:34,148 - root - INFO - target default
+2026-12-07 14:47:34,148 - root - INFO - normalization zscore
+2026-12-07 14:47:34,148 - root - INFO - log_to_screen True
+2026-12-07 14:47:34,148 - root - INFO - save_checkpoint True
+2026-12-07 14:47:34,148 - root - INFO - enable_nhwc False
+2026-12-07 14:47:34,149 - root - INFO - optimizer_type FusedAdam
+2026-12-07 14:47:34,149 - root - INFO - crop_size_x None
+2026-12-07 14:47:34,149 - root - INFO - crop_size_y None
+2026-12-07 14:47:34,149 - root - INFO - two_step_training False
+2026-12-07 14:47:34,149 - root - INFO - plot_animations False
+2026-12-07 14:47:34,149 - root - INFO - add_noise False
+2026-12-07 14:47:34,149 - root - INFO - noise_std 0
+2026-12-07 14:47:34,149 - root - INFO - world_size 1
+2026-12-07 14:47:34,149 - root - INFO - interp 0
+2026-12-07 14:47:34,149 - root - INFO - use_daily_climatology False
+2026-12-07 14:47:34,149 - root - INFO - global_batch_size 64
+2026-12-07 14:47:34,149 - root - INFO - experiment_dir /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-10-08T00
+2026-12-07 14:47:34,149 - root - INFO - best_checkpoint_path /home/hice1/xyang654/scratch/fourcastnet-work/weights/backbone.ckpt
+2026-12-07 14:47:34,149 - root - INFO - resuming False
+2026-12-07 14:47:34,149 - root - INFO - local_rank 0
+2026-12-07 14:47:34,149 - root - INFO - ---------------------------------------------------
+2026-12-07 14:47:34,152 - root - INFO - Inference for 1 initial conditions
+2026-12-07 14:47:34,153 - root - INFO - Getting file stats from /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample/2018.h5
+2026-12-07 14:47:34,154 - root - INFO - Number of samples per year: 1460
+2026-12-07 14:47:34,154 - root - INFO - Found data at path /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample. Number of examples: 1460. Image Shape: 720 x 1440 x 20
+2026-12-07 14:47:34,155 - root - INFO - Delta t: 6 hours
+2026-12-07 14:47:34,155 - root - INFO - Including 0 hours of past history in training at a frequency of 6 hours
+2026-12-07 14:47:34,155 - root - INFO - Loading trained model checkpoint from /home/hice1/xyang654/scratch/fourcastnet-work/weights/backbone.ckpt
+/storage/ice1/5/3/xyang654/fourcastnet-work/FourCastNet/inference/inference.py:90: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(checkpoint_fname)
+2026-12-07 14:47:35,974 - root - INFO - Loading inference data
+2026-12-07 14:47:35,975 - root - INFO - Inference data from /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample/2018.h5
+2026-12-07 14:47:35,976 - root - INFO - Initial condition 1 of 1
+2026-12-07 14:47:40,402 - root - INFO - Begin autoregressive inference
+2026-12-07 14:47:41,004 - root - INFO - Predicted timestep 0 of 21. z500 RMS Error: 0.0, ACC: 1.0
+2026-12-07 14:47:42,327 - root - INFO - Predicted timestep 1 of 21. z500 RMS Error: 39.95830154418945, ACC: 0.9988122582435608
+2026-12-07 14:47:42,558 - root - INFO - Predicted timestep 2 of 21. z500 RMS Error: 57.35990524291992, ACC: 0.9975830912590027
+2026-12-07 14:47:42,788 - root - INFO - Predicted timestep 3 of 21. z500 RMS Error: 67.34751892089844, ACC: 0.9966186881065369
+2026-12-07 14:47:43,019 - root - INFO - Predicted timestep 4 of 21. z500 RMS Error: 85.53369903564453, ACC: 0.9944711327552795
+2026-12-07 14:47:43,249 - root - INFO - Predicted timestep 5 of 21. z500 RMS Error: 98.11016082763672, ACC: 0.9927883744239807
+2026-12-07 14:47:43,480 - root - INFO - Predicted timestep 6 of 21. z500 RMS Error: 118.6427230834961, ACC: 0.9894005656242371
+2026-12-07 14:47:43,711 - root - INFO - Predicted timestep 7 of 21. z500 RMS Error: 139.60946655273438, ACC: 0.9851705431938171
+2026-12-07 14:47:43,941 - root - INFO - Predicted timestep 8 of 21. z500 RMS Error: 161.63848876953125, ACC: 0.9800088405609131
+2026-12-07 14:47:44,171 - root - INFO - Predicted timestep 9 of 21. z500 RMS Error: 184.18487548828125, ACC: 0.9743791222572327
+2026-12-07 14:47:44,402 - root - INFO - Predicted timestep 10 of 21. z500 RMS Error: 212.574462890625, ACC: 0.9661757349967957
+2026-12-07 14:47:44,632 - root - INFO - Predicted timestep 11 of 21. z500 RMS Error: 240.53631591796875, ACC: 0.9561657309532166
+2026-12-07 14:47:44,862 - root - INFO - Predicted timestep 12 of 21. z500 RMS Error: 270.2774658203125, ACC: 0.9441820979118347
+2026-12-07 14:47:45,093 - root - INFO - Predicted timestep 13 of 21. z500 RMS Error: 299.8155212402344, ACC: 0.931147038936615
+2026-12-07 14:47:45,323 - root - INFO - Predicted timestep 14 of 21. z500 RMS Error: 331.6465759277344, ACC: 0.9153422713279724
+2026-12-07 14:47:45,553 - root - INFO - Predicted timestep 15 of 21. z500 RMS Error: 363.7859802246094, ACC: 0.8971450924873352
+2026-12-07 14:47:45,783 - root - INFO - Predicted timestep 16 of 21. z500 RMS Error: 394.7113952636719, ACC: 0.878951370716095
+2026-12-07 14:47:46,014 - root - INFO - Predicted timestep 17 of 21. z500 RMS Error: 415.5045166015625, ACC: 0.8664649128913879
+2026-12-07 14:47:46,244 - root - INFO - Predicted timestep 18 of 21. z500 RMS Error: 437.77069091796875, ACC: 0.8520330786705017
+2026-12-07 14:47:46,474 - root - INFO - Predicted timestep 19 of 21. z500 RMS Error: 458.12725830078125, ACC: 0.8383870720863342
+2026-12-07 14:47:46,705 - root - INFO - Predicted timestep 20 of 21. z500 RMS Error: 477.6682434082031, ACC: 0.826125979423523
+2026-12-07 14:47:47,905 - root - INFO - Saving files at /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/runs/7621149/2018-10-08T00/autoregressive_predictions_z500_vis.h5
+v0 forecast time: 198s
+2018-09-09T00:00:00 FLORENCE: ERA5 0.25° center 28 km from IBTrACS at lead 0, finite True
+2018-09-10T00:00:00 FLORENCE: ERA5 0.25° center 5 km from IBTrACS at lead 0, finite True
+2018-09-11T00:00:00 FLORENCE: ERA5 0.25° center 12 km from IBTrACS at lead 0, finite True
+2018-10-07T00:00:00 MICHAEL: ERA5 0.25° center 47 km from IBTrACS at lead 0, finite True
+2018-10-08T00:00:00 MICHAEL: ERA5 0.25° center 50 km from IBTrACS at lead 0, finite True
+Track error vs IBTrACS (km), mean of 5 start dates
+
+source           24h     48h     72h     96h    120h
+ERA5 0.25°        23      18      18      26      28
+ERA5 1.5°         49      51      57      69      97
+v0 0.25°          72     148     193     261     353
+no motion        389     889    1412    1897    2462
+16y-10k          285     766    1437    3170    4358
+16y-40k          149     278     460     536     665
+1y-10k           285     776    2541    4406    6453
+1y-40k           176     397     452     646     847
+2y-10k           239     718    1397    2600    3767
+4y-10k           252    1107    3224    5635    6470
+8y-10k           240     925    2552    3861    4734
+
+Intensity over each 5-day forecast: lowest sea-level pressure (hPa) / highest 10 m wind (kt)
+
+start          storm            IBTrACS    ERA5 0.25°     ERA5 1.5°      v0 0.25°       16y-10k       16y-40k        1y-10k        1y-40k        2y-10k        4y-10k        8y-10k
+2018-09-09T00  FLORENCE       937 / 130     971 /  64     984 /  46     974 /  58     988 /  28    1003 /  35     982 /  40     998 /  41     990 /  41    1003 /  26     999 /  41
+2018-09-10T00  FLORENCE       937 / 130     971 /  64     984 /  46     965 /  62     931 /  37     996 /  37     998 /  49     995 /  42     974 /  73     982 /  48     988 /  48
+2018-09-11T00  FLORENCE       937 / 130     971 /  64     984 /  46     976 /  56     967 /  42     996 /  40     996 /  40     996 /  43     996 /  41     996 /  44     987 /  41
+2018-10-07T00  MICHAEL        920 / 135     982 /  53     990 /  38     989 /  39    1006 /  34    1000 /  29     958 /  50     997 /  32    1003 /  20     994 /  27    1006 /  31
+2018-10-08T00  MICHAEL        920 / 135     979 /  53     982 /  44     987 /  40     981 /  31     995 /  32     997 /  32     985 /  42     996 /  36     992 /  32     997 /  28
+---------------------------------------
+Begin Slurm Epilog: Dec-07-2026 14:48:52
+Job ID:        7621149
+User ID:       xyang654
+Account:       coc
+Job name:      fcn-hurricane
+Resources:     cpu=4,gres/gpu:v100=1,mem=64G,node=1
+Rsrc Used:     cput=00:22:36,vmem=0,walltime=00:05:39,mem=30160340K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-010-34-0
+---------------------------------------

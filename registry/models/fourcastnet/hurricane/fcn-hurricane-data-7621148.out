@@ -1,0 +1,194 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-07-2026 14:36:09
+Job ID:    7621148
+User ID:   xyang654
+Account:   coc
+Job name:  fcn-hurricane-data
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+Run 'mamba init' to be able to run mamba activate/deactivate
+and start a new shell session. Or use conda to activate/deactivate.
+
+date: 2026-12-07T14:36:18-05:00  host: atl1-1-02-004-15-2.pace.gatech.edu  repo commit: e231417bd9f5e1bf650371b655d516e08006437d
+sha256: 666681be5b12caf5bad7a511bae5f6e5fa8b03789f7f6dd00ee2f0aaa41c2c97  ibtracs.NA.list.v04r01.csv
+wrote /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/land_sea_mask.npy
+sha256:
+  8a86a8c487a42283f97b9f119abcba11bc66b0103fc97854d881a0d6ace52827  backbone.ckpt
+  b30df4709018a0d06580a1990cf7815174c0b96be5a0f907e426903099e621dc  stats_v0/global_means.npy
+  71e3577b32c2fad146b7606691e7e47f8025df22802e3084fa74c69c7a6e29c3  stats_v0/global_stds.npy
+  57127bb7d922636b3fe9e8fb6fcf3d9f3a27ca3d331fcf9ae180393534134938  stats_v0/time_means.npy
+ERA5 source: gs://weatherbench2/datasets/era5/1959-2023_01_10-wb13-6h-1440x721_with_derived_variables.zarr
+init 2018-09-09 00:00:00 -> rows 1004..1024
+  fetched 10m_u_component_of_wind
+  fetched 10m_v_component_of_wind
+  fetched 2m_temperature
+  fetched surface_pressure
+  fetched mean_sea_level_pressure
+  fetched temperature
+  fetched u_component_of_wind
+  fetched v_component_of_wind
+  fetched geopotential
+  fetched relative_humidity
+  fetched total_column_water_vapour
+  u10    mean         0.44   training mean        -0.01   std       5.61   ok
+  v10    mean         0.35   training mean         0.29   std       4.78   ok
+  t2m    mean       279.82   training mean       279.02   std      21.42   ok
+  sp     mean     96555.95   training mean     96601.07   std    9669.02   ok
+  msl    mean    100856.60   training mean    100906.42   std    1386.30   ok
+  t850   mean       275.78   training mean       274.95   std      15.74   ok
+  u1000  mean         0.52   training mean         0.01   std       6.20   ok
+  v1000  mean         0.35   training mean         0.30   std       5.31   ok
+  z1000  mean       664.38   training mean       698.26   std    1129.48   ok
+  u850   mean         1.94   training mean         1.48   std       8.28   ok
+  v850   mean         0.19   training mean         0.22   std       6.25   ok
+  z850   mean     13752.64   training mean     13735.68   std    1560.23   ok
+  u500   mean         6.38   training mean         6.36   std      11.91   ok
+  v500   mean        -0.01   training mean        -0.04   std       9.15   ok
+  z500   mean     54306.79   training mean     54170.41   std    3439.80   ok
+  t500   mean       254.06   training mean       202.87   std      11.55   MISMATCH
+  z50    mean    198939.59   training mean    199242.69   std    6702.69   ok
+  r500   mean        40.05   training mean        49.95   std      33.51   ok
+  r850   mean        60.10   training mean        69.04   std      26.32   ok
+  tcwv   mean        19.69   training mean        18.72   std      16.25   ok
+init 2018-09-10 00:00:00 -> rows 1008..1028
+  fetched 10m_u_component_of_wind
+  fetched 10m_v_component_of_wind
+  fetched 2m_temperature
+  fetched surface_pressure
+  fetched mean_sea_level_pressure
+  fetched temperature
+  fetched u_component_of_wind
+  fetched v_component_of_wind
+  fetched geopotential
+  fetched relative_humidity
+  fetched total_column_water_vapour
+  u10    mean         0.17   training mean        -0.01   std       5.61   ok
+  v10    mean         0.35   training mean         0.29   std       4.78   ok
+  t2m    mean       279.67   training mean       279.02   std      21.42   ok
+  sp     mean     96608.28   training mean     96601.07   std    9669.02   ok
+  msl    mean    100919.65   training mean    100906.42   std    1386.30   ok
+  t850   mean       275.73   training mean       274.95   std      15.74   ok
+  u1000  mean         0.20   training mean         0.01   std       6.20   ok
+  v1000  mean         0.33   training mean         0.30   std       5.31   ok
+  z1000  mean       710.16   training mean       698.26   std    1129.48   ok
+  u850   mean         1.64   training mean         1.48   std       8.28   ok
+  v850   mean         0.36   training mean         0.22   std       6.25   ok
+  z850   mean     13795.82   training mean     13735.68   std    1560.23   ok
+  u500   mean         6.20   training mean         6.36   std      11.91   ok
+  v500   mean        -0.14   training mean        -0.04   std       9.15   ok
+  z500   mean     54348.98   training mean     54170.41   std    3439.80   ok
+  t500   mean       253.99   training mean       202.87   std      11.55   MISMATCH
+  z50    mean    198946.98   training mean    199242.69   std    6702.69   ok
+  r500   mean        39.30   training mean        49.95   std      33.51   ok
+  r850   mean        60.63   training mean        69.04   std      26.32   ok
+  tcwv   mean        19.64   training mean        18.72   std      16.25   ok
+init 2018-09-11 00:00:00 -> rows 1012..1032
+  fetched 10m_u_component_of_wind
+  fetched 10m_v_component_of_wind
+  fetched 2m_temperature
+  fetched surface_pressure
+  fetched mean_sea_level_pressure
+  fetched temperature
+  fetched u_component_of_wind
+  fetched v_component_of_wind
+  fetched geopotential
+  fetched relative_humidity
+  fetched total_column_water_vapour
+  u10    mean        -0.07   training mean        -0.01   std       5.61   ok
+  v10    mean         0.26   training mean         0.29   std       4.78   ok
+  t2m    mean       279.58   training mean       279.02   std      21.42   ok
+  sp     mean     96636.97   training mean     96601.07   std    9669.02   ok
+  msl    mean    100957.11   training mean    100906.42   std    1386.30   ok
+  t850   mean       275.75   training mean       274.95   std      15.74   ok
+  u1000  mean        -0.10   training mean         0.01   std       6.20   ok
+  v1000  mean         0.29   training mean         0.30   std       5.31   ok
+  z1000  mean       734.02   training mean       698.26   std    1129.48   ok
+  u850   mean         1.37   training mean         1.48   std       8.28   ok
+  v850   mean         0.39   training mean         0.22   std       6.25   ok
+  z850   mean     13817.34   training mean     13735.68   std    1560.23   ok
+  u500   mean         6.01   training mean         6.36   std      11.91   ok
+  v500   mean        -0.13   training mean        -0.04   std       9.15   ok
+  z500   mean     54381.95   training mean     54170.41   std    3439.80   ok
+  t500   mean       254.09   training mean       202.87   std      11.55   MISMATCH
+  z50    mean    198921.66   training mean    199242.69   std    6702.69   ok
+  r500   mean        39.00   training mean        49.95   std      33.51   ok
+  r850   mean        59.14   training mean        69.04   std      26.32   ok
+  tcwv   mean        19.59   training mean        18.72   std      16.25   ok
+init 2018-10-07 00:00:00 -> rows 1116..1136
+  fetched 10m_u_component_of_wind
+  fetched 10m_v_component_of_wind
+  fetched 2m_temperature
+  fetched surface_pressure
+  fetched mean_sea_level_pressure
+  fetched temperature
+  fetched u_component_of_wind
+  fetched v_component_of_wind
+  fetched geopotential
+  fetched relative_humidity
+  fetched total_column_water_vapour
+  u10    mean         0.18   training mean        -0.01   std       5.61   ok
+  v10    mean         0.32   training mean         0.29   std       4.78   ok
+  t2m    mean       279.48   training mean       279.02   std      21.42   ok
+  sp     mean     96545.70   training mean     96601.07   std    9669.02   ok
+  msl    mean    100873.31   training mean    100906.42   std    1386.30   ok
+  t850   mean       275.21   training mean       274.95   std      15.74   ok
+  u1000  mean         0.30   training mean         0.01   std       6.20   ok
+  v1000  mean         0.32   training mean         0.30   std       5.31   ok
+  z1000  mean       675.38   training mean       698.26   std    1129.48   ok
+  u850   mean         1.87   training mean         1.48   std       8.28   ok
+  v850   mean         0.12   training mean         0.22   std       6.25   ok
+  z850   mean     13732.46   training mean     13735.68   std    1560.23   ok
+  u500   mean         6.56   training mean         6.36   std      11.91   ok
+  v500   mean         0.00   training mean        -0.04   std       9.15   ok
+  z500   mean     54153.37   training mean     54170.41   std    3439.80   ok
+  t500   mean       253.19   training mean       202.87   std      11.55   MISMATCH
+  z50    mean    198578.45   training mean    199242.69   std    6702.69   ok
+  r500   mean        40.82   training mean        49.95   std      33.51   ok
+  r850   mean        60.32   training mean        69.04   std      26.32   ok
+  tcwv   mean        18.79   training mean        18.72   std      16.25   ok
+init 2018-10-08 00:00:00 -> rows 1120..1140
+  fetched 10m_u_component_of_wind
+  fetched 10m_v_component_of_wind
+  fetched 2m_temperature
+  fetched surface_pressure
+  fetched mean_sea_level_pressure
+  fetched temperature
+  fetched u_component_of_wind
+  fetched v_component_of_wind
+  fetched geopotential
+  fetched relative_humidity
+  fetched total_column_water_vapour
+  u10    mean         0.16   training mean        -0.01   std       5.61   ok
+  v10    mean         0.47   training mean         0.29   std       4.78   ok
+  t2m    mean       279.40   training mean       279.02   std      21.42   ok
+  sp     mean     96549.25   training mean     96601.07   std    9669.02   ok
+  msl    mean    100884.80   training mean    100906.42   std    1386.30   ok
+  t850   mean       275.04   training mean       274.95   std      15.74   ok
+  u1000  mean         0.28   training mean         0.01   std       6.20   ok
+  v1000  mean         0.49   training mean         0.30   std       5.31   ok
+  z1000  mean       684.94   training mean       698.26   std    1129.48   ok
+  u850   mean         1.74   training mean         1.48   std       8.28   ok
+  v850   mean         0.14   training mean         0.22   std       6.25   ok
+  z850   mean     13738.50   training mean     13735.68   std    1560.23   ok
+  u500   mean         6.78   training mean         6.36   std      11.91   ok
+  v500   mean         0.03   training mean        -0.04   std       9.15   ok
+  z500   mean     54135.18   training mean     54170.41   std    3439.80   ok
+  t500   mean       252.92   training mean       202.87   std      11.55   MISMATCH
+  z50    mean    198528.78   training mean    199242.69   std    6702.69   ok
+  r500   mean        40.13   training mean        49.95   std      33.51   ok
+  r850   mean        60.83   training mean        69.04   std      26.32   ok
+  tcwv   mean        18.76   training mean        18.72   std      16.25   ok
+wrote /home/hice1/xyang654/scratch/fourcastnet-work/hurricane/data/out_of_sample/2018.h5
+---------------------------------------
+Begin Slurm Epilog: Dec-07-2026 14:38:20
+Job ID:        7621148
+User ID:       xyang654
+Account:       coc
+Job name:      fcn-hurricane-data
+Resources:     cpu=4,mem=32G,node=1
+Rsrc Used:     cput=00:08:48,vmem=0,walltime=00:02:12,mem=10242344K,energy_used=0
+Partition:     coc-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

@@ -1,0 +1,2 @@
+step,epoch,train_loss,valid_loss,lr,seconds
+200,2.19,0.64315,0.35283,0.00e+00,313

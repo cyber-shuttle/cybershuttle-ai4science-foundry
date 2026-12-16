@@ -1,0 +1,6 @@
+target,length,top_hit,description,probability,aligned_columns,query_range,coverage
+9OUF_A,159,3GC6_A,Ecto-NAD+ glycohydrolas,99.6,122,23-150,0.77
+6KWC_1,191,2DFB_A,"Endo-1,4-beta-xylanase",100.0,189,3-191,0.99
+9Q5U_A,325,1V8H_A,SoxZ protein; lithotrop,33.5,45,140-185,0.14
+9NXH_A,500,3AKH_A,Putative secreted alpha,100.0,318,155-472,0.64
+9LB7_A,777,4KTP_A,Glycoside hydrolase fam,100.0,730,1-773,0.94

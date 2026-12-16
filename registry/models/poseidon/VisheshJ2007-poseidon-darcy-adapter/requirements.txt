@@ -1,0 +1,9 @@
+torch==2.0.1
+torchvision==0.15.2
+transformers==4.29.2
+numpy==1.26.4
+flit-core>=3.8.0
+safetensors
+scipy
+einops
+timm

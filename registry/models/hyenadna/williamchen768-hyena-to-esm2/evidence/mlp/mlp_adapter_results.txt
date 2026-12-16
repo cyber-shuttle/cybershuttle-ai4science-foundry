@@ -1,0 +1,20 @@
+Input features                                                        R2          Cosine         Top-1 %         Top-5 %
+------------------------------------------------------------------------------------------------------------------------
+Ridge: HyenaDNA embedding                                +0.326 +- 0.016 +0.497 +- 0.004     15.8 +- 2.0     37.7 +- 1.5
+Ridge + neural net: HyenaDNA embedding                   +0.326 +- 0.016 +0.497 +- 0.004     15.8 +- 2.0     37.7 +- 1.5
+Ridge: Codon frequencies                                 +0.370 +- 0.007 +0.575 +- 0.009     38.1 +- 2.3     61.0 +- 1.4
+Ridge + neural net: Codon frequencies                    +0.436 +- 0.035 +0.619 +- 0.024     48.4 +- 6.2     69.8 +- 5.6
+Ridge: HyenaDNA + codon frequencies                      +0.448 +- 0.011 +0.619 +- 0.006     49.5 +- 2.8     69.5 +- 1.2
+Ridge + neural net: HyenaDNA + codon frequencies         +0.448 +- 0.011 +0.619 +- 0.006     49.5 +- 2.8     69.5 +- 1.2
+Ridge + neural net, HyenaDNA, shuffled pairs (control)   -0.003 +- 0.005 -0.034 +- 0.055      0.1 +- 0.1      1.0 +- 0.4
+(retrieval chance is about 0.2% top-1)
+
+Ridge + neural net minus ridge alone, same input, split by split
+                                                              R2 mean +- std  splits > 0     top-1 pts
+HyenaDNA embedding                                           +0.000 +- 0.000         0/5          +0.0
+Codon frequencies                                            +0.066 +- 0.035         4/5         +10.3
+HyenaDNA + codon frequencies                                 +0.000 +- 0.000         0/5          +0.0
+
+Does HyenaDNA still add to codon frequencies with the neural net added? (HyenaDNA + codon) minus codon
+Ridge                                                        +0.078 +- 0.007         5/5
+Ridge + neural net                                           +0.012 +- 0.035         2/5

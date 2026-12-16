@@ -1,0 +1,24 @@
+{
+  "model": "facebook/esm2_t6_8M_UR50D",
+  "revision_requested": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+  "revision_resolved": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+  "fasta": "/storage/ice1/4/4/wchen768/hyena-exp/experiments/hyena-to-esm2/data/genes_protein.fasta",
+  "n_sequences": 500,
+  "d_model": 320,
+  "lm_head_maxdiff_max": 0.0,
+  "repeat_maxdiff": 0.0,
+  "per_residue_saved": true,
+  "per_residue_dtype": "float16",
+  "mean_offdiag_cosine": 0.8335756659507751,
+  "max_offdiag_cosine": 1.0,
+  "min_pairwise_distance": 0.00390625,
+  "checks": {
+    "lm_head reproduces logits from last_hidden_state": true,
+    "repeat run gives the same embedding": true,
+    "different proteins give different embeddings": true
+  },
+  "seconds": 9.364184856414795,
+  "torch": "2.5.1+cu121",
+  "transformers": "5.17.0",
+  "gpu": "Quadro RTX 6000"
+}

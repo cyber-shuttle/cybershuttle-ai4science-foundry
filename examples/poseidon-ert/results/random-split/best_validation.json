@@ -1,0 +1,12 @@
+{
+  "epoch": 19,
+  "train_normalized_mse": 0.007695885980346723,
+  "val_normalized_mse": 0.008824967909604312,
+  "val_relative_l2_mean": 0.19511234626173973,
+  "val_relative_l2_std": 0.09134144135728788,
+  "val_relative_l2_median": 0.16572082787752151,
+  "val_relative_l2_p95": 0.3937901332974434,
+  "val_relative_l2_max": 0.4841834008693695,
+  "val_num_samples": 100,
+  "epoch_seconds": 54.72153329849243
+}

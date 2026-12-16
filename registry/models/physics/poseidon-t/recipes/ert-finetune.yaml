@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../../../../../schemas/execution_recipe.schema.json
+
+id: poseidon-t-ert-finetune
+name: Poseidon-T — ERT fine-tuning
+model: poseidon-t
+task: fine-tuning
+description: >
+  Fine-tune the pretrained Poseidon-T scientific foundation model on
+  electrostatic resistive tomography fields using a reproducible train,
+  validation, and test split.
+
+upstream_recipe:
+  path: https://github.com/camlab-ethz/Poseidon
+  checkpoint: camlab-ethz/Poseidon-T
+
+input:
+  format: MATLAB HDF5 files
+  files:
+    - evalV.mat
+    - testV.mat
+  fields:
+    - coeff
+    - II
+    - sol
+  grid: [40, 100]
+  description: >
+    Inputs are normalized current injection (II) and reciprocal conductivity
+    coefficient (1/coeff). The prediction target is electric potential (sol).
+
+output:
+  format: PyTorch checkpoint and evaluation artifacts
+  artifacts:
+    - best_model/
+    - history.json
+    - test_metrics.json
+    - test_predictions.npz
+    - preprocessing.pt
+
+environment:
+  python: "3.10"
+  pytorch: "2.0.1"
+  dependencies:
+    - transformers==4.29.2
+    - accelerate==0.31.0
+    - h5py
+    - numpy
+    - matplotlib
+    - pyyaml
+
+steps:
+  - name: prepare_environment
+    description: Install dependencies and obtain the upstream Poseidon source.
+    commands:
+      - python -m pip install torch==2.0.1 transformers==4.29.2 accelerate==0.31.0 h5py numpy matplotlib pyyaml
+
+  - name: prepare_data
+    description: Load ERT fields and reproduce the fixed seeded data split.
+    script: scripts/poseidon_ert.py
+    args:
+      seed: 0
+      validation_fraction: 0.1
+      grid: [40, 100]
+      normalization: training-split-only
+
+  - name: fine_tune
+    description: Fine-tune the pretrained Poseidon-T checkpoint.
+    script: scripts/poseidon_ert.py
+    args:
+      epochs: 20
+      batch_size: 4
+      learning_rate: 0.00005
+      workers: 2
+
+  - name: evaluate
+    description: Evaluate the selected validation checkpoint on the held-out test set.
+    outputs:
+      - mean_relative_l2
+      - median_relative_l2
+      - standard_deviation_relative_l2
+      - p95_relative_l2
+      - maximum_relative_l2
+
+resource_requirements:
+  gpu_count: 1
+  recommended_gpu: NVIDIA GPU with sufficient memory for a 20.8M-parameter model
+  storage_gb: 10
+  notes: >
+    Actual GPU memory and runtime must be measured on the target system.
+    No GPU benchmark result is claimed by this recipe.
+
+compatible_resource_profiles: []
+
+notes: >
+  The experiment uses the same fixed 901/100 training-validation split
+  derived from 1001 evaluation samples, with the separate 1001-sample test
+  set. Normalization statistics are fitted only on the training split.
+  Full GPU training results are pending and must be recorded before this
+  recipe can be considered benchmarked.

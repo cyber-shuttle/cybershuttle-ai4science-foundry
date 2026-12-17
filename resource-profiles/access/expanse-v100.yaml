@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../schemas/resource_profile.schema.json
+
+id: expanse-v100
+name: SDSC Expanse GPU nodes (4x NVIDIA V100 SXM2 32 GB)
+system: access-expanse
+partition: gpu-shared
+
+gpu:
+  model: NVIDIA V100 SXM2
+  count: 4
+  vram_gb: 32
+  interconnect: NVLink
+
+cpu:
+  cores: 40
+  ram_gb: 384
+
+storage:
+  local_ssd_gb: 1600
+  parallel_fs: Lustre
+
+scheduler: slurm
+
+notes: >
+  SDSC Expanse, an ACCESS-allocated Dell cluster (52 GPU nodes). GPU nodes
+  carry 4x NVIDIA V100 SXM2 32 GB connected via NVLink, dual 20-core Intel
+  Xeon Gold 6248 CPUs (40 cores, 2.5 GHz), 384 GB DRAM and 1.6 TB NVMe,
+  backed by a 12 PB Lustre parallel filesystem. Specs per the official
+  system pages (https://www.sdsc.edu/systems/expanse/).
+
+  Partitions: gpu (whole nodes), gpu-shared (shared nodes, QOS
+  gpu-shared-normal) and gpu-debug (30 min walltime, suited to smoke tests).
+  Request GPUs with --gpus=N, not --gres=gpu:N. CUDA modules are
+  login-node only; PyTorch cu126 wheels bundle their own runtime.
+
+  V100 is sm_70: use native kernels only (no cuEquivariance or DeepSpeed
+  extras). OpenFold 3 runs at the 32 GB memory floor with the low_mem
+  preset; the 4 GPUs act as independent inference workers for multi-query
+  jobs. /expanse/lustre/scratch is subject to idle purge: environments and
+  checkpoints may need re-provisioning between runs.

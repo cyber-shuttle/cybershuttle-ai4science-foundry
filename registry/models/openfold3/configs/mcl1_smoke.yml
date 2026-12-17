@@ -1,0 +1,18 @@
+# OpenFold3 MCL1 SMOKE TEST on 1 Expanse V100 32GB
+# Minimal: 1 seed, 1 diffusion sample, MSA-free (fastest possible GPU validation)
+pl_trainer_args:
+  devices: 1
+  num_nodes: 1
+
+experiment_settings:
+  seeds:
+    - 42
+
+model_update:
+  presets:
+    - predict
+    - low_mem
+
+output_writer_settings:
+  structure_format: pdb
+  write_full_confidence_scores: true

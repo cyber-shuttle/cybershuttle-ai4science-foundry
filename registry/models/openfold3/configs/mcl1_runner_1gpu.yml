@@ -1,0 +1,25 @@
+# OpenFold3 MCL1 runner config for SDSC Expanse (1 GPU: 1x V100 32GB, validation run)
+# Reference examples: examples/example_runner_yamls/{affinity,low_mem,output_settings}.yml
+
+pl_trainer_args:
+  devices: 1      # single GPU
+  num_nodes: 1
+
+# Ensemble of independent predictions via different seeds
+experiment_settings:
+  seeds:
+    - 42
+    - 1337
+    - 2024
+    - 2026
+
+# Model update: predict preset + low-memory mode (V100 is at the 32 GB floor)
+model_update:
+  presets:
+    - predict
+    - low_mem
+
+# Output structures as PDB and save full confidence scores for the ranking analysis
+output_writer_settings:
+  structure_format: pdb
+  write_full_confidence_scores: true

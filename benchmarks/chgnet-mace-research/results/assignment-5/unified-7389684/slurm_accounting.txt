@@ -1,0 +1,13 @@
+JobID|JobName|State|ExitCode|Elapsed|AllocTRES|MaxRSS|NodeList
+7389649|prepare-mace|COMPLETED|0:0|00:03:37|billing=2,cpu=2,mem=8G,node=1||atl1-1-01-005-1-1
+7389649.batch|batch|COMPLETED|0:0|00:03:37|cpu=2,mem=8G,node=1|960792K|atl1-1-01-005-1-1
+7389649.extern|extern|COMPLETED|0:0|00:03:37|billing=2,cpu=2,mem=8G,node=1||atl1-1-01-005-1-1
+7389684|unified-mlip|COMPLETED|0:0|00:01:49|billing=4,cpu=4,gres/gpu:rtx_6000=1,gres/gpu=1,mem=16G,node=1||atl1-1-01-005-5-0
+7389684.batch|batch|COMPLETED|0:0|00:01:49|cpu=4,gres/gpu:rtx_6000=1,gres/gpu=1,mem=16G,node=1|178052K|atl1-1-01-005-5-0
+7389684.extern|extern|COMPLETED|0:0|00:01:49|billing=4,cpu=4,gres/gpu:rtx_6000=1,gres/gpu=1,mem=16G,node=1||atl1-1-01-005-5-0
+7389684.0|python|COMPLETED|0:0|00:00:25|cpu=4,gres/gpu:rtx_6000=1,gres/gpu=1,mem=16G,node=1|1291952K|atl1-1-01-005-5-0
+7389684.1|python|COMPLETED|0:0|00:00:25|cpu=4,gres/gpu:rtx_6000=1,gres/gpu=1,mem=16G,node=1|1210300K|atl1-1-01-005-5-0
+7389684.2|python|COMPLETED|0:0|00:00:10|cpu=4,gres/gpu:rtx_6000=1,gres/gpu=1,mem=16G,node=1|917532K|atl1-1-01-005-5-0
+7389684.3|python|COMPLETED|0:0|00:00:15|cpu=4,gres/gpu:rtx_6000=1,gres/gpu=1,mem=16G,node=1|992744K|atl1-1-01-005-5-0
+7389684.4|python|COMPLETED|0:0|00:00:07|cpu=4,gres/gpu:rtx_6000=1,gres/gpu=1,mem=16G,node=1|909792K|atl1-1-01-005-5-0
+7389684.5|python|COMPLETED|0:0|00:00:13|cpu=4,gres/gpu:rtx_6000=1,gres/gpu=1,mem=16G,node=1|1004172K|atl1-1-01-005-5-0

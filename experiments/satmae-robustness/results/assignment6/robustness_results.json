@@ -1,0 +1,339 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-03T19:27:46Z",
+    "foundry_repo_git_commit": "446e24ec0b2cb503a3045361eacdaf80b827a5ec",
+    "satmae_upstream_git_commit": "0b210aceb37a14bbbd897110db5b104b3271d818",
+    "checkpoint_path": "/storage/ice1/5/8/dpatel878/satmae/weights/finetune-vit-base-e7.pth",
+    "csv_path": "/storage/ice1/5/8/dpatel878/satmae-reproducible-inference/data/val_prepared.csv",
+    "data_root": "/storage/ice1/5/8/dpatel878/satmae-reproducible-inference/data",
+    "seed": 0,
+    "batch_size": 64,
+    "limit": 10000,
+    "checkpoint_missing_keys": [],
+    "checkpoint_unexpected_keys": [],
+    "python_version": "3.9.23",
+    "torch_version": "1.12.1",
+    "hostname": "atl1-1-03-004-27-0.pace.gatech.edu",
+    "gpu_name": "NVIDIA L40S",
+    "cuda_version": "11.3"
+  },
+  "conditions": [
+    {
+      "name": "baseline",
+      "type": "baseline"
+    },
+    {
+      "name": "mask_visible_nir",
+      "type": "mask",
+      "group": "visible_nir"
+    },
+    {
+      "name": "mask_red_edge",
+      "type": "mask",
+      "group": "red_edge"
+    },
+    {
+      "name": "mask_swir",
+      "type": "mask",
+      "group": "swir"
+    },
+    {
+      "name": "noise_visible_nir_s1",
+      "type": "noise",
+      "group": "visible_nir",
+      "sigma_scale": 1.0
+    },
+    {
+      "name": "noise_visible_nir_s2",
+      "type": "noise",
+      "group": "visible_nir",
+      "sigma_scale": 2.0
+    },
+    {
+      "name": "noise_visible_nir_s3",
+      "type": "noise",
+      "group": "visible_nir",
+      "sigma_scale": 3.0
+    },
+    {
+      "name": "noise_red_edge_s1",
+      "type": "noise",
+      "group": "red_edge",
+      "sigma_scale": 1.0
+    },
+    {
+      "name": "noise_red_edge_s2",
+      "type": "noise",
+      "group": "red_edge",
+      "sigma_scale": 2.0
+    },
+    {
+      "name": "noise_red_edge_s3",
+      "type": "noise",
+      "group": "red_edge",
+      "sigma_scale": 3.0
+    },
+    {
+      "name": "noise_swir_s1",
+      "type": "noise",
+      "group": "swir",
+      "sigma_scale": 1.0
+    },
+    {
+      "name": "noise_swir_s2",
+      "type": "noise",
+      "group": "swir",
+      "sigma_scale": 2.0
+    },
+    {
+      "name": "noise_swir_s3",
+      "type": "noise",
+      "group": "swir",
+      "sigma_scale": 3.0
+    }
+  ],
+  "results": [
+    {
+      "condition": "baseline",
+      "condition_spec": {
+        "name": "baseline",
+        "type": "baseline"
+      },
+      "n_images": 10000,
+      "top1_accuracy": 66.48,
+      "top5_accuracy": 87.74,
+      "mean_confidence": 0.603539764881134,
+      "runtime_seconds": 82.69077587127686,
+      "agreement_with_baseline": 1.0,
+      "mean_confidence_change_vs_baseline": 0.0,
+      "peak_gpu_memory_gb": 1.835156992,
+      "gpu_name": "NVIDIA L40S",
+      "device": "cuda"
+    },
+    {
+      "condition": "mask_visible_nir",
+      "condition_spec": {
+        "name": "mask_visible_nir",
+        "type": "mask",
+        "group": "visible_nir"
+      },
+      "n_images": 10000,
+      "top1_accuracy": 8.72,
+      "top5_accuracy": 48.75,
+      "mean_confidence": 0.48450982570648193,
+      "runtime_seconds": 33.557023763656616,
+      "agreement_with_baseline": 0.1303,
+      "mean_confidence_change_vs_baseline": -0.1190299391746521,
+      "peak_gpu_memory_gb": 1.835156992,
+      "gpu_name": "NVIDIA L40S",
+      "device": "cuda"
+    },
+    {
+      "condition": "mask_red_edge",
+      "condition_spec": {
+        "name": "mask_red_edge",
+        "type": "mask",
+        "group": "red_edge"
+      },
+      "n_images": 10000,
+      "top1_accuracy": 49.87,
+      "top5_accuracy": 73.15,
+      "mean_confidence": 0.42808130383491516,
+      "runtime_seconds": 33.72585654258728,
+      "agreement_with_baseline": 0.5781,
+      "mean_confidence_change_vs_baseline": -0.17545846104621887,
+      "peak_gpu_memory_gb": 1.835156992,
+      "gpu_name": "NVIDIA L40S",
+      "device": "cuda"
+    },
+    {
+      "condition": "mask_swir",
+      "condition_spec": {
+        "name": "mask_swir",
+        "type": "mask",
+        "group": "swir"
+      },
+      "n_images": 10000,
+      "top1_accuracy": 44.91,
+      "top5_accuracy": 70.2,
+      "mean_confidence": 0.3890068829059601,
+      "runtime_seconds": 33.761088609695435,
+      "agreement_with_baseline": 0.5398,
+      "mean_confidence_change_vs_baseline": -0.21453288197517395,
+      "peak_gpu_memory_gb": 1.835156992,
+      "gpu_name": "NVIDIA L40S",
+      "device": "cuda"
+    },
+    {
+      "condition": "noise_visible_nir_s1",
+      "condition_spec": {
+        "name": "noise_visible_nir_s1",
+        "type": "noise",
+        "group": "visible_nir",
+        "sigma_scale": 1.0
+      },
+      "n_images": 10000,
+      "top1_accuracy": 18.87,
+      "top5_accuracy": 30.36,
+      "mean_confidence": 0.41914063692092896,
+      "runtime_seconds": 35.2792534828186,
+      "agreement_with_baseline": 0.1952,
+      "mean_confidence_change_vs_baseline": -0.18439912796020508,
+      "peak_gpu_memory_gb": 1.835156992,
+      "gpu_name": "NVIDIA L40S",
+      "device": "cuda"
+    },
+    {
+      "condition": "noise_visible_nir_s2",
+      "condition_spec": {
+        "name": "noise_visible_nir_s2",
+        "type": "noise",
+        "group": "visible_nir",
+        "sigma_scale": 2.0
+      },
+      "n_images": 10000,
+      "top1_accuracy": 30.8,
+      "top5_accuracy": 48.79,
+      "mean_confidence": 0.3387519121170044,
+      "runtime_seconds": 35.150652170181274,
+      "agreement_with_baseline": 0.329,
+      "mean_confidence_change_vs_baseline": -0.26478785276412964,
+      "peak_gpu_memory_gb": 1.835156992,
+      "gpu_name": "NVIDIA L40S",
+      "device": "cuda"
+    },
+    {
+      "condition": "noise_visible_nir_s3",
+      "condition_spec": {
+        "name": "noise_visible_nir_s3",
+        "type": "noise",
+        "group": "visible_nir",
+        "sigma_scale": 3.0
+      },
+      "n_images": 10000,
+      "top1_accuracy": 37.02,
+      "top5_accuracy": 57.51,
+      "mean_confidence": 0.3435564339160919,
+      "runtime_seconds": 35.425053358078,
+      "agreement_with_baseline": 0.4028,
+      "mean_confidence_change_vs_baseline": -0.2599833309650421,
+      "peak_gpu_memory_gb": 1.835156992,
+      "gpu_name": "NVIDIA L40S",
+      "device": "cuda"
+    },
+    {
+      "condition": "noise_red_edge_s1",
+      "condition_spec": {
+        "name": "noise_red_edge_s1",
+        "type": "noise",
+        "group": "red_edge",
+        "sigma_scale": 1.0
+      },
+      "n_images": 10000,
+      "top1_accuracy": 60.98,
+      "top5_accuracy": 83.91,
+      "mean_confidence": 0.5009000897407532,
+      "runtime_seconds": 35.169039726257324,
+      "agreement_with_baseline": 0.7379,
+      "mean_confidence_change_vs_baseline": -0.10263967514038086,
+      "peak_gpu_memory_gb": 1.835156992,
+      "gpu_name": "NVIDIA L40S",
+      "device": "cuda"
+    },
+    {
+      "condition": "noise_red_edge_s2",
+      "condition_spec": {
+        "name": "noise_red_edge_s2",
+        "type": "noise",
+        "group": "red_edge",
+        "sigma_scale": 2.0
+      },
+      "n_images": 10000,
+      "top1_accuracy": 62.32,
+      "top5_accuracy": 84.49,
+      "mean_confidence": 0.5040744543075562,
+      "runtime_seconds": 35.314677715301514,
+      "agreement_with_baseline": 0.754,
+      "mean_confidence_change_vs_baseline": -0.09946531057357788,
+      "peak_gpu_memory_gb": 1.835156992,
+      "gpu_name": "NVIDIA L40S",
+      "device": "cuda"
+    },
+    {
+      "condition": "noise_red_edge_s3",
+      "condition_spec": {
+        "name": "noise_red_edge_s3",
+        "type": "noise",
+        "group": "red_edge",
+        "sigma_scale": 3.0
+      },
+      "n_images": 10000,
+      "top1_accuracy": 62.26,
+      "top5_accuracy": 84.81,
+      "mean_confidence": 0.5028242468833923,
+      "runtime_seconds": 35.11180663108826,
+      "agreement_with_baseline": 0.7552,
+      "mean_confidence_change_vs_baseline": -0.1007155179977417,
+      "peak_gpu_memory_gb": 1.835156992,
+      "gpu_name": "NVIDIA L40S",
+      "device": "cuda"
+    },
+    {
+      "condition": "noise_swir_s1",
+      "condition_spec": {
+        "name": "noise_swir_s1",
+        "type": "noise",
+        "group": "swir",
+        "sigma_scale": 1.0
+      },
+      "n_images": 10000,
+      "top1_accuracy": 53.41,
+      "top5_accuracy": 81.1,
+      "mean_confidence": 0.4652683734893799,
+      "runtime_seconds": 34.476497173309326,
+      "agreement_with_baseline": 0.676,
+      "mean_confidence_change_vs_baseline": -0.13827139139175415,
+      "peak_gpu_memory_gb": 1.835156992,
+      "gpu_name": "NVIDIA L40S",
+      "device": "cuda"
+    },
+    {
+      "condition": "noise_swir_s2",
+      "condition_spec": {
+        "name": "noise_swir_s2",
+        "type": "noise",
+        "group": "swir",
+        "sigma_scale": 2.0
+      },
+      "n_images": 10000,
+      "top1_accuracy": 51.37,
+      "top5_accuracy": 80.63,
+      "mean_confidence": 0.4577203094959259,
+      "runtime_seconds": 34.43675351142883,
+      "agreement_with_baseline": 0.6432,
+      "mean_confidence_change_vs_baseline": -0.14581945538520813,
+      "peak_gpu_memory_gb": 1.835156992,
+      "gpu_name": "NVIDIA L40S",
+      "device": "cuda"
+    },
+    {
+      "condition": "noise_swir_s3",
+      "condition_spec": {
+        "name": "noise_swir_s3",
+        "type": "noise",
+        "group": "swir",
+        "sigma_scale": 3.0
+      },
+      "n_images": 10000,
+      "top1_accuracy": 50.57,
+      "top5_accuracy": 80.64,
+      "mean_confidence": 0.4554390013217926,
+      "runtime_seconds": 34.33366131782532,
+      "agreement_with_baseline": 0.6318,
+      "mean_confidence_change_vs_baseline": -0.14810076355934143,
+      "peak_gpu_memory_gb": 1.835156992,
+      "gpu_name": "NVIDIA L40S",
+      "device": "cuda"
+    }
+  ]
+}

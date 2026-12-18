@@ -1,0 +1,80 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-14-2026 22:18:26
+Job ID:    7067996
+User ID:   dpatel878
+Account:   coc
+Job name:  satmae-robustness
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== job: satmae-robustness  job_id: 7067996  node: atl1-1-03-004-23-0.pace.gatech.edu ==
+Sat Nov 14 10:18:26 PM EST 2026
+DATA_ROOT=/storage/ice1/5/8/dpatel878/satmae-reproducible-inference/data
+CSV_PATH=/storage/ice1/5/8/dpatel878/satmae-reproducible-inference/data/val_prepared.csv
+CHECKPOINT_PATH=/storage/ice1/5/8/dpatel878/satmae-reproducible-inference/weights/finetune-vit-base-e7.pth
+SATMAE_REPO=/storage/ice1/5/8/dpatel878/satmae-reproducible-inference/third_party/SatMAE
+OUT_DIR=experiments/satmae-robustness/results
+== nvidia-smi ==
+Sat Nov 14 22:18:26 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.71.09              KMD Version: 615.71.09     CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L40S                    On  |   00000000:41:00.0 Off |                    0 |
+| N/A   43C    P8             35W /  350W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+== torch/CUDA versions ==
+torch 1.12.1
+cuda 11.3
+cuda_available True
+Missing keys (0): []
+Unexpected keys (0): []
+== running condition: baseline ==
+  n_images=84939 top1=62.65% top5=85.79% agreement=1.0000 mean_conf=0.5656 runtime=437.5s
+== running condition: mask_visible_nir ==
+  n_images=84939 top1=13.76% top5=35.74% agreement=0.1525 mean_conf=0.5047 runtime=241.7s
+== running condition: mask_red_edge ==
+  n_images=84939 top1=43.27% top5=73.48% agreement=0.5362 mean_conf=0.3700 runtime=240.9s
+== running condition: mask_swir ==
+  n_images=84939 top1=42.98% top5=70.18% agreement=0.5160 mean_conf=0.3715 runtime=243.0s
+== running condition: noise_visible_nir_s3 ==
+  n_images=84939 top1=29.38% top5=56.38% agreement=0.3406 mean_conf=0.2896 runtime=249.2s
+== running condition: noise_red_edge_s3 ==
+  n_images=84939 top1=56.00% top5=81.43% agreement=0.7188 mean_conf=0.4570 runtime=248.2s
+== running condition: noise_swir_s3 ==
+  n_images=84939 top1=50.01% top5=77.32% agreement=0.6249 mean_conf=0.4305 runtime=245.1s
+Wrote /home/hice1/dpatel878/cybershuttle-ai4science-foundry/experiments/satmae-robustness/results/robustness_results.json
+Wrote /home/hice1/dpatel878/cybershuttle-ai4science-foundry/experiments/satmae-robustness/results/robustness_summary.csv
+Wall time (s): 1971
+== sacct ==
+JobID           JobName  Partition      State ExitCode    Elapsed     MaxRSS  MaxVMSize 
+------------ ---------- ---------- ---------- -------- ---------- ---------- ---------- 
+7067996      satmae-ro+    coc-gpu    RUNNING      0:0   00:33:52                       
+7067996.bat+      batch               RUNNING      0:0   00:33:52                       
+7067996.ext+     extern               RUNNING      0:0   00:33:52                       
+Sat Nov 14 10:52:18 PM EST 2026
+== done ==
+---------------------------------------
+Begin Slurm Epilog: Nov-14-2026 22:52:19
+Job ID:        7067996
+User ID:       dpatel878
+Account:       coc
+Job name:      satmae-robustness
+Resources:     cpu=8,gres/gpu:l40s=1,mem=96G,node=1
+Rsrc Used:     cput=04:30:56,vmem=0,walltime=00:33:52,mem=86410076K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-23-0
+---------------------------------------

@@ -1,3 +1,9 @@
 benchmarks/results/.DS_Store
 registry/.DS_Store
 registry/models/.DS_Store
+
+# Local YAML-language-server stubs. Foundry does not ship schemas/.
+schemas/
+
+__pycache__/
+*.pyc

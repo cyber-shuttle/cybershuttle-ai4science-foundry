@@ -1,0 +1,15 @@
+logs/*.out
+logs/*.err
+logs/*_nvidia-smi.txt
+logs/*_versions.txt
+logs/*_sacct.txt
+logs/*_walltime.txt
+
+*.pth
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+.DS_Store
+__pycache__/
+*.pyc

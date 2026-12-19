@@ -1,0 +1,101 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-05-2026 13:57:02
+Job ID:    7575146
+User ID:   sjin308
+Account:   coc
+Job name:  poc-followup-probes
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+== poc-followup-probes  job=7575146  node=atl1-1-03-007-23-1.pace.gatech.edu  start=2026-12-05T13:57:02-05:00
+== commit 5b36a81  folder tree 6c72d6bbfc74c9593e78db1a09709425edcb0e42  uncommitted code changes: 0
+== Label efficiency
+== 183 probes (4 fits each) on 24 parallel workers
+== all probes done in 119 s
+==    1%     162 labels  clay 0.9025  satmae 0.7649  spectral 0.7561  clay-satmae +13.76 pts, clay ahead in 10/10
+==    2%     324 labels  clay 0.9291  satmae 0.8177  spectral 0.8023  clay-satmae +11.14 pts, clay ahead in 10/10
+==    5%     810 labels  clay 0.9485  satmae 0.8703  spectral 0.8426  clay-satmae +7.82 pts, clay ahead in 10/10
+==   10%   1,620 labels  clay 0.9574  satmae 0.8969  spectral 0.8605  clay-satmae +6.06 pts, clay ahead in 10/10
+==   25%   4,050 labels  clay 0.9686  satmae 0.9230  spectral 0.8698  clay-satmae +4.57 pts, clay ahead in 10/10
+==   50%   8,100 labels  clay 0.9737  satmae 0.9363  spectral 0.8736  clay-satmae +3.73 pts, clay ahead in 10/10
+==  100%  16,200 labels  clay 0.9776  satmae 0.9474  spectral 0.8759  clay-satmae +3.02 pts, clay ahead in 1/1
+LABEL EFFICIENCY COMPLETED
+== Location
+== 12 fits on 12 parallel workers
+== all fits done in 8 s
+== clay                     test accuracy 0.9776  best C 0.01
+== clay_location            test accuracy 0.9787  best C 0.1
+== clay_location_shuffled   test accuracy 0.9781  best C 0.1
+== location only: 1-nearest training images on the map, test accuracy 0.7654; median distance to the nearest training image 1.19 km
+LOCATION PROBES COMPLETED
+== Results
+# Label efficiency (test split, 5400 images; 10 draws per fraction)
+
+Test accuracy in %, mean ± standard deviation over the draws. Clay - SatMAE in percentage points, mean [lowest, highest draw]; sign test: exact, two-sided, over the draws.
+
+| Labels | Train / validation images | Clay | SatMAE | Spectral | Clay - SatMAE | Clay ahead | Sign test p |
+|---|---|---|---|---|---|---|---|
+| 1% | 162 / 54 | 90.3 ± 1.0 | 76.5 ± 1.6 | 75.6 ± 1.7 | +13.8 [+11.6, +16.3] | 10 of 10 | 0.002 |
+| 2% | 324 / 108 | 92.9 ± 0.5 | 81.8 ± 1.1 | 80.2 ± 1.7 | +11.1 [+10.3, +13.9] | 10 of 10 | 0.002 |
+| 5% | 810 / 270 | 94.8 ± 0.3 | 87.0 ± 0.5 | 84.3 ± 0.7 | +7.8 [+6.9, +8.8] | 10 of 10 | 0.002 |
+| 10% | 1,620 / 540 | 95.7 ± 0.2 | 89.7 ± 0.5 | 86.1 ± 0.2 | +6.1 [+5.4, +7.0] | 10 of 10 | 0.002 |
+| 25% | 4,050 / 1,350 | 96.9 ± 0.2 | 92.3 ± 0.3 | 87.0 ± 0.2 | +4.6 [+4.1, +5.1] | 10 of 10 | 0.002 |
+| 50% | 8,100 / 2,700 | 97.4 ± 0.1 | 93.6 ± 0.2 | 87.4 ± 0.1 | +3.7 [+3.2, +4.1] | 10 of 10 | 0.002 |
+| 100% | 16,200 / 5,400 | 97.8 | 94.7 | 87.6 | +3.0 | 1 of 1 | - |
+
+# Clay with and without its location input (test split, 5400 images)
+
+| Features | Best C | Test accuracy [95% CI] | Macro-F1 |
+|---|---|---|---|
+| clay: zeros for location (Assignment 5) | 0.01 | 0.9776 [0.9737, 0.9817] | 0.9765 |
+| clay_location: each image's own location | 0.1 | 0.9787 [0.9748, 0.9826] | 0.9777 |
+| clay_location_shuffled: real locations given to the wrong images | 0.1 | 0.9781 [0.9741, 0.9820] | 0.9772 |
+| location only: class of the 1 nearest training images on the map | - | 0.7654 [0.7541, 0.7765] | - |
+
+## Paired differences (exact McNemar test, Bonferroni x3)
+
+| A vs B | A right, B wrong | A wrong, B right | p | p corrected |
+|---|---|---|---|---|
+| clay_location vs clay | 24 | 18 | 4.41e-01 | 1.00e+00 |
+| clay_location_shuffled vs clay | 22 | 19 | 7.55e-01 | 1.00e+00 |
+| clay_location vs clay_location_shuffled | 14 | 11 | 6.90e-01 | 1.00e+00 |
+
+## Accuracy per class
+
+| Class | clay | clay_location | clay_location_shuffled | location - zeros (points) |
+|---|---|---|---|---|
+| AnnualCrop | 0.9916 | 0.9916 | 0.9849 | +0.0 |
+| Forest | 0.9967 | 0.9951 | 0.9951 | -0.2 |
+| HerbaceousVegetation | 0.9668 | 0.9703 | 0.9721 | +0.3 |
+| Highway | 0.9456 | 0.9516 | 0.9516 | +0.6 |
+| Industrial | 0.9741 | 0.9780 | 0.9760 | +0.4 |
+| Pasture | 0.9545 | 0.9545 | 0.9596 | +0.0 |
+| PermanentCrop | 0.9591 | 0.9591 | 0.9554 | +0.0 |
+| Residential | 0.9946 | 0.9946 | 0.9946 | +0.0 |
+| River | 0.9773 | 0.9792 | 0.9811 | +0.2 |
+| SeaLake | 1.0000 | 0.9984 | 0.9984 | -0.2 |
+
+## How far the location input moves the features (cosine similarity, same image)
+
+| Pair | Mean | Lowest |
+|---|---|---|
+| clay vs clay_location | 0.9897 | 0.9296 |
+| clay vs clay_location_shuffled | 0.9899 | 0.9346 |
+| clay_location vs clay_location_shuffled | 0.9981 | 0.9521 |
+
+## Distance from each test image to the nearest training image
+
+Median 1.19 km; same spot (under 10 m): 0.0%; under 1 km: 47.3%; under 5 km: 90.7%; under 50 km: 100.0%.
+== FOLLOW-UP PROBES COMPLETED  end=2026-12-05T14:00:06-05:00
+---------------------------------------
+Begin Slurm Epilog: Dec-05-2026 14:00:15
+Job ID:        7575146
+User ID:       sjin308
+Account:       coc
+Job name:      poc-followup-probes
+Resources:     cpu=24,mem=64G,node=1
+Rsrc Used:     cput=01:17:36,vmem=0,walltime=00:03:14,mem=8129732K,energy_used=0
+Partition:     coc-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-007-23-1
+---------------------------------------

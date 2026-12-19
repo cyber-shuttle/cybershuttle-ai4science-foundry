@@ -1,0 +1,74 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-08-2026 19:42:03
+Job ID:    7648269
+User ID:   asrivastava405
+Account:   coc
+Job name:  dimenet_ablation
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+Tue Dec  8 19:42:06 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.71.09              KMD Version: 615.71.09     CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L40S                    On  |   00000000:1B:00.0 Off |                    0 |
+| N/A   42C    P8             36W /  350W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+/home/hice1/asrivastava405/.conda/envs/dimenet-env/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:284: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796776942.529507 1284831 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796776942.557226 1284831 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796776953.008835 1284831 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796776953.019628 1284831 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Device: cuda | PyTorch: 2.1.2+cu118
+{
+  "config": "Config A: Pre-Permuted Target Index (Assignment 5)",
+  "load_time_s": 34.33,
+  "n10_mae_mev": 3594.9608,
+  "n10_cold_first_ms": 1223.1,
+  "n10_warm_avg_ms": 10.07,
+  "full_test_n": 10831,
+  "full_test_mae_ev": 3.095071,
+  "full_test_mae_mev": 3095.0707,
+  "full_test_time_s": 5.48,
+  "throughput_mol_per_s": 1978.0
+}
+{
+  "config": "Config B: Canonical Unpermuted QM9 Input (Aligned with Custos Gateway)",
+  "load_time_s": 15.09,
+  "n10_mae_mev": 11650486.8656,
+  "n10_cold_first_ms": 10.62,
+  "n10_warm_avg_ms": 10.03,
+  "full_test_n": 10831,
+  "full_test_mae_ev": 11114.126016,
+  "full_test_mae_mev": 11114126.0156,
+  "full_test_time_s": 5.39,
+  "throughput_mol_per_s": 2007.8
+}
+---------------------------------------
+Begin Slurm Epilog: Dec-08-2026 19:43:23
+Job ID:        7648269
+User ID:       asrivastava405
+Account:       coc
+Job name:      dimenet_ablation
+Resources:     cpu=4,gres/gpu:l40s=1,mem=16G,node=1
+Rsrc Used:     cput=00:05:24,vmem=0,walltime=00:01:21,mem=2474488K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-21-0
+---------------------------------------

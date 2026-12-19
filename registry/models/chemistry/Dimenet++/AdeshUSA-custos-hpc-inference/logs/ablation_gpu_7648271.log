@@ -1,0 +1,53 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-08-2026 19:49:53
+Job ID:    7648271
+User ID:   asrivastava405
+Account:   coc
+Job name:  dimenet_ablation
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+/var/lib/slurm/slurmd/job7648271/slurm_script: line 16: nvidia-smi: command not found
+/home/hice1/asrivastava405/.conda/envs/dimenet-env/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:284: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796777412.878409 1224961 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796777423.484691 1224961 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Device: cpu | PyTorch: 2.1.2+cu118
+{
+  "config": "Config A: Pre-Permuted Target Index (Assignment 5)",
+  "load_time_s": 33.71,
+  "n10_mae_mev": 3594.9604,
+  "n10_cold_first_ms": 96.02,
+  "n10_warm_avg_ms": 11.99,
+  "full_test_n": 10831,
+  "full_test_mae_ev": 3.09507,
+  "full_test_mae_mev": 3095.0704,
+  "full_test_time_s": 76.54,
+  "throughput_mol_per_s": 141.5
+}
+{
+  "config": "Config B: Canonical Unpermuted QM9 Input (Aligned with Custos Gateway)",
+  "load_time_s": 14.29,
+  "n10_mae_mev": 11650486.8652,
+  "n10_cold_first_ms": 11.87,
+  "n10_warm_avg_ms": 12.14,
+  "full_test_n": 10831,
+  "full_test_mae_ev": 11114.126085,
+  "full_test_mae_mev": 11114126.0848,
+  "full_test_time_s": 76.97,
+  "throughput_mol_per_s": 140.7
+}
+---------------------------------------
+Begin Slurm Epilog: Dec-08-2026 19:53:34
+Job ID:        7648271
+User ID:       asrivastava405
+Account:       coc
+Job name:      dimenet_ablation
+Resources:     cpu=4,gres/gpu:mi210=1,mem=16G,node=1
+Rsrc Used:     cput=00:14:44,vmem=0,walltime=00:03:41,mem=2447184K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-19-0
+---------------------------------------

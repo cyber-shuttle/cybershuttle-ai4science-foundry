@@ -1,0 +1,31 @@
+JobID	JobName	Partition	State	ExitCode	Submit	Start	End	Elapsed	Timelimit	NodeList	AllocTRES
+7301864	plmpoc-setup	ice-cpu	COMPLETED	0:0	2026-11-24T22:18:07	2026-11-24T22:18:20	2026-11-24T22:21:16	00:02:56	02:00:00	atl1-1-01-002-36-0	billing=4,cpu=4,mem=32G,node=1
+7301866	plmpoc-embed	ice-gpu	FAILED	1:0	2026-11-24T22:18:07	2026-11-24T22:32:32	2026-11-24T22:32:50	00:00:18	00:40:00	atl1-1-03-017-9-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=64G,node=1
+7301865_0	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:18:07	2026-11-24T22:33:02	2026-11-24T22:48:09	00:15:07	00:40:00	atl1-1-03-017-9-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7301865_1	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:18:07	2026-11-24T22:48:15	2026-11-24T23:04:53	00:16:38	00:40:00	atl1-1-03-017-9-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7301865_2	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:18:07	2026-11-24T22:50:16	2026-11-24T23:05:07	00:14:51	00:55:00	atl1-1-03-017-9-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7301865_3	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:18:07	2026-11-24T23:04:58	2026-11-24T23:21:04	00:16:06	00:55:00	atl1-1-03-017-9-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7301865_4	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:18:07	2026-11-24T23:05:28	2026-11-24T23:21:04	00:15:36	00:55:00	atl1-1-03-017-9-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7301865_5	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:18:07	2026-11-24T23:08:00	2026-11-24T23:23:25	00:15:25	00:55:00	atl1-1-03-017-30-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7301865_6	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:18:07	2026-11-24T23:08:00	2026-11-24T23:49:51	00:41:51	00:55:00	atl1-1-03-017-30-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7301865_7	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:18:07	2026-11-24T23:15:36	2026-11-24T23:33:44	00:18:08	00:55:00	atl1-1-03-013-13-0	billing=1,cpu=1,gres/gpu:h100=1,gres/gpu=1,mem=48G,node=1
+7301865_8	plmpoc-arm	ice-gpu	TIMEOUT	0:0	2026-11-24T22:18:07	2026-11-24T23:16:37	2026-11-25T00:11:51	00:55:14	00:55:00	atl1-1-03-017-16-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7301865_9	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:18:07	2026-11-24T23:16:37	2026-11-24T23:39:59	00:23:22	00:55:00	atl1-1-03-017-16-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7301867_[10-17]	plmpoc-arm	ice-gpu	CANCELLED by 3475453	0:0	2026-11-24T22:18:07	None	2026-11-24T22:34:02	00:00:00	00:30:00	None assigned	
+7302388	plmpoc-embed	ice-gpu	COMPLETED	0:0	2026-11-24T22:34:02	2026-11-24T22:34:33	2026-11-24T22:47:37	00:13:04	00:40:00	atl1-1-02-011-32-0	billing=1,cpu=1,gres/gpu:v100=1,gres/gpu=1,mem=64G,node=1
+7302389_10	plmpoc-arm	ice-gpu	CANCELLED by 3475453	0:0	2026-11-24T22:34:02	2026-11-24T22:48:15	2026-11-24T22:48:56	00:00:41	00:30:00	atl1-1-03-013-13-0	billing=1,cpu=1,gres/gpu:h100=1,gres/gpu=1,mem=48G,node=1
+7302389_11	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:34:02	2026-11-24T23:16:37	2026-11-24T23:27:47	00:11:10	00:55:00	atl1-1-03-017-16-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7302389_12	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:34:02	2026-11-24T23:19:40	2026-11-24T23:30:26	00:10:46	00:55:00	atl1-1-03-012-28-0	billing=1,cpu=1,gres/gpu:h100=1,gres/gpu=1,mem=48G,node=1
+7302389_13	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:34:02	2026-11-24T23:21:11	2026-11-24T23:31:28	00:10:17	00:55:00	atl1-1-03-017-9-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7302389_14	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:34:02	2026-11-24T23:21:11	2026-11-24T23:31:28	00:10:17	00:55:00	atl1-1-03-017-9-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7302389_15	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:34:02	2026-11-24T23:22:12	2026-11-24T23:33:03	00:10:51	00:55:00	atl1-1-03-013-3-0	billing=1,cpu=1,gres/gpu:h100=1,gres/gpu=1,mem=48G,node=1
+7302389_16	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:34:02	2026-11-24T23:22:42	2026-11-24T23:33:23	00:10:41	00:55:00	atl1-1-03-012-28-0	billing=1,cpu=1,gres/gpu:h100=1,gres/gpu=1,mem=48G,node=1
+7302389_17	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:34:02	2026-11-24T23:23:43	2026-11-24T23:33:49	00:10:06	00:55:00	atl1-1-03-017-30-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7302746_10	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T22:48:56	2026-11-24T23:28:17	2026-11-24T23:38:27	00:10:10	00:55:00	atl1-1-03-017-16-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7302831	plmpoc-mlp	ice-gpu	COMPLETED	0:0	2026-11-24T22:52:10	2026-11-24T23:25:45	2026-11-24T23:26:29	00:00:44	00:30:00	atl1-1-03-017-30-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1
+7302832_[18]	plmpoc-arm	ice-gpu	CANCELLED by 3475453	0:0	2026-11-24T22:52:10	None	2026-11-24T23:27:13	00:00:00	00:55:00	None assigned	
+7303564	plmpoc-score	ice-cpu	COMPLETED	0:0	2026-11-24T23:21:24	2026-11-25T00:13:53	2026-11-25T00:16:40	00:02:47	00:25:00	atl1-1-02-004-15-2	billing=4,cpu=4,mem=32G,node=1
+7303666	plmpoc-mlp	ice-gpu	COMPLETED	0:0	2026-11-24T23:27:51	2026-11-24T23:31:50	2026-11-24T23:32:31	00:00:41	00:30:00	atl1-1-03-017-30-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=32G,node=1
+7303667_18	plmpoc-arm	ice-gpu	COMPLETED	0:0	2026-11-24T23:27:51	2026-11-24T23:32:50	2026-11-24T23:42:50	00:10:00	00:55:00	atl1-1-03-017-30-0	billing=1,cpu=1,gres/gpu:h200=1,gres/gpu=1,mem=48G,node=1
+7304341	plmpoc-rngcheck	ice-gpu	COMPLETED	0:0	2026-11-25T00:03:30	2026-11-25T00:03:45	2026-11-25T00:08:00	00:04:15	00:20:00	atl1-1-03-013-3-0	billing=1,cpu=1,gres/gpu:h100=1,gres/gpu=1,mem=32G,node=1
+7304819	plmpoc-score	ice-cpu	COMPLETED	0:0	2026-11-25T00:20:24	2026-11-25T00:20:28	2026-11-25T00:22:19	00:01:51	00:25:00	atl1-1-01-002-36-0	billing=4,cpu=4,mem=32G,node=1

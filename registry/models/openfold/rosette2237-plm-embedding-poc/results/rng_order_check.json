@@ -1,0 +1,20 @@
+{
+  "7lew_B": {
+    "byte_identical": true,
+    "lddt_ca_in_109_target_run": 0.9593300819396973,
+    "lddt_ca_alone": 0.9593300819396973,
+    "diff": 0.0
+  },
+  "7bcj_A": {
+    "byte_identical": false,
+    "lddt_ca_in_109_target_run": 0.5840593576431274,
+    "lddt_ca_alone": 0.5577605366706848,
+    "diff": -0.026298820972442627
+  },
+  "7dck_A": {
+    "byte_identical": false,
+    "lddt_ca_in_109_target_run": 0.9759312868118286,
+    "lddt_ca_alone": 0.9768078327178955,
+    "diff": 0.0008765459060668945
+  }
+}

@@ -1,0 +1,65 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-09-2026 20:16:31
+Job ID:    7668204
+User ID:   bgong36
+Account:   coc
+Job name:  plmpoc-verify-final
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+provenance: host=atl1-1-01-005-1-2 date=2026-12-09T20:16:55-05:00 poc_commit=d734cb2+uncommitted code_sha256=66bf6244c3ab1573 job=7668204 POC_DATA=/home/hice1/bgong36/scratch/openfold-repro/plm-poc/data POC_RUNS=/home/hice1/bgong36/scratch/openfold-repro/plm-poc/runs POC_RESULTS=/home/hice1/bgong36/cybershuttle-ai4science-foundry/registry/models/openfold/rosette2237-plm-embedding-poc/results
+PASS  arms.tsv: task ids are 0..N-1 without gaps  (19 tasks)
+PASS  arms.tsv: the two recipe reference arms are present  (['msa_full', 'msa_full_templates'])
+PASS  poc_manifest.tsv: 181 unique chains  (181)
+PASS  poc_manifest.tsv: 109 msa109 + 72 post72  ({'msa109': 109, 'post72': 72})
+PASS  poc_manifest.tsv: sequence and MSA checksums recorded
+PASS  metrics.csv: arms match config/arms.tsv  (21 arms; missing [], unknown [])
+PASS  metrics.csv: 2,865 rows  (2865)
+PASS  metrics.csv: every prediction scored  (0 missing [])
+PASS  metrics.csv: each arm covers exactly its target set (109 or 181)
+PASS  metrics.csv: group column matches poc_manifest.tsv
+PASS  metrics.csv: lDDT-Ca, GDT-TS in [0, 1], RMSD >= 0, pLDDT in [0, 100]
+PASS  metrics.csv: every prediction has a sha256
+PASS  control: msa_full_rewrite is byte-identical to the recipe's msa_full  (109/109)
+PASS  summary.json: per-arm means recompute from metrics.csv (lDDT-Ca rounded to 4 decimals)  (max |diff| 0.00e+00)
+PASS  summary.json: complete arms, CIs contain the mean
+PASS  summary.json: paired differences vs full MSA recompute  (max |diff| 3.47e-16)
+PASS  summary.json: control recorded as 109/109  ({'identical': 109, 'of': 109})
+PASS  summary.json: ESM-1b MSA-equivalent depth inside its CI  (25.83912140558015 [20.689174256332414, 31.339491615464258])
+PASS  summary.json: a log is recorded for every PoC arm  (19 arms)
+PASS  logs: every arm's final log reports all predictions  (19 arms)
+PASS  logs: setup log present
+PASS  logs: embeddings log present
+PASS  logs: MLP adapter log present
+PASS  logs: RNG check log present
+PASS  logs: scoring log present
+PASS  embedding_check.json: our ESM-1b equals OpenFold's SoloSeq training embeddings  (10 chains, max |diff| 9.5e-06)
+PASS  soloseq_leakage_check.json: no test chain in SoloSeq's training set, training ends before the test window  (latest 2021-08-18 < 2021-10-23)
+PASS  rng_order_check.json: 3 chains; the first-processed chain (positive control) is byte-identical  ({'7lew_B': True, '7bcj_A': False, '7dck_A': False})
+PASS  msa_stats.tsv: 109 chains; N_seq equals the deduplicated MSA size in the manifest
+PASS  adapter_train_chains.tsv: 2,000 unique chains released by the cutoff, 50-600 residues, no test entry  (cutoff 2021-08-18)
+PASS  adapter_metrics.json: four ESM-2 sizes; chosen penalty is the best on validation
+PASS  adapter_metrics_mlp.json: MLP starts from the train-split ridge map (validation R^2 equals ridge's)  (0.3345 vs 0.3345)
+PASS  adapter_diagnostics.json: all SoloSeq input arms diagnosed  (['esm2_150m_adapter', 'esm2_35m_adapter', 'esm2_3b_adapter', 'esm2_650m_adapter', 'esm2_650m_mlp_adapter', 'esm2_650m_raw', 'zeros'])
+PASS  weights.sha256: SoloSeq + 5 ESM checkpoints (+ contact heads) recorded  (11 files)
+PASS  figures: three PNG figures present
+PASS  job_accounting.tsv: Slurm accounting of the runs recorded  ({'COMPLETED': 25, 'FAILED': 1, 'TIMEOUT': 1, 'CANCELLED': 3})
+PASS  data: every predicted structure on disk matches metrics.csv  (2865/2865 [])
+PASS  data: full MSAs match poc_manifest.tsv
+PASS  data: test sequences match poc_manifest.tsv
+PASS  data: adapter training FASTA matches poc_inputs.json
+PASS  data: weights match weights.sha256
+
+41/41 checks passed
+---------------------------------------
+Begin Slurm Epilog: Dec-09-2026 20:19:07
+Job ID:        7668204
+User ID:       bgong36
+Account:       coc
+Job name:      plmpoc-verify-final
+Resources:     cpu=1,mem=4G,node=1
+Rsrc Used:     cput=00:02:37,vmem=0,walltime=00:02:37,mem=3825916K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-1-2
+---------------------------------------

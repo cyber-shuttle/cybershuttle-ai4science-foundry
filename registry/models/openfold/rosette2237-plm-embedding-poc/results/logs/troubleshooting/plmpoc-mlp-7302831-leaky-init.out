@@ -1,0 +1,63 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 23:25:45
+Job ID:    7302831
+User ID:   bgong36
+Account:   coc
+Job name:  plmpoc-mlp
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+host=atl1-1-03-017-30-0.pace.gatech.edu
+name, driver_version, memory.total [MiB]
+NVIDIA H200, 615.71.09, 143771 MiB
+/home/hice1/bgong36/cybershuttle-ai4science-foundry/registry/models/openfold/rosette2237-plm-embedding-poc/scripts/fit_mlp_adapter.py:25: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(POC_DATA / "adapter" / f"{name}_train.pt")
+/home/hice1/bgong36/cybershuttle-ai4science-foundry/registry/models/openfold/rosette2237-plm-embedding-poc/scripts/fit_mlp_adapter.py:67: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ridge = torch.load(POC_DATA / "adapter" / f"{SHORT}_ridge.pt")
+{"epoch": 1, "train_loss": 0.6630581617355347, "r2": 0.3540595769882202, "mean_cosine": 0.9255878329277039}
+{"epoch": 2, "train_loss": 0.598359227180481, "r2": 0.38861578702926636, "mean_cosine": 0.9295711517333984}
+{"epoch": 3, "train_loss": 0.5636415481567383, "r2": 0.4064600467681885, "mean_cosine": 0.9316410422325134}
+{"epoch": 4, "train_loss": 0.5432890057563782, "r2": 0.4159258008003235, "mean_cosine": 0.9327403903007507}
+{"epoch": 5, "train_loss": 0.5179750919342041, "r2": 0.4214651584625244, "mean_cosine": 0.9333741664886475}
+{"epoch": 6, "train_loss": 0.5128030776977539, "r2": 0.42503106594085693, "mean_cosine": 0.933792769908905}
+{"epoch": 7, "train_loss": 0.49994322657585144, "r2": 0.4265304207801819, "mean_cosine": 0.9339635968208313}
+{"epoch": 8, "train_loss": 0.49612170457839966, "r2": 0.42835038900375366, "mean_cosine": 0.9341724514961243}
+{"epoch": 9, "train_loss": 0.488890141248703, "r2": 0.42997485399246216, "mean_cosine": 0.9343611598014832}
+{"epoch": 10, "train_loss": 0.4844529330730438, "r2": 0.43102318048477173, "mean_cosine": 0.9344806671142578}
+{"epoch": 11, "train_loss": 0.4833498001098633, "r2": 0.4317551255226135, "mean_cosine": 0.9345693588256836}
+{"epoch": 12, "train_loss": 0.4716876447200775, "r2": 0.4320966601371765, "mean_cosine": 0.934604823589325}
+{"epoch": 13, "train_loss": 0.4652824103832245, "r2": 0.43273597955703735, "mean_cosine": 0.9346775412559509}
+{"epoch": 14, "train_loss": 0.4684150815010071, "r2": 0.4333093762397766, "mean_cosine": 0.9347442388534546}
+{"epoch": 15, "train_loss": 0.4625887870788574, "r2": 0.43335115909576416, "mean_cosine": 0.9347518086433411}
+{"epoch": 16, "train_loss": 0.4681300222873688, "r2": 0.4334469437599182, "mean_cosine": 0.93476402759552}
+{"epoch": 17, "train_loss": 0.4615511894226074, "r2": 0.43358534574508667, "mean_cosine": 0.9347796440124512}
+{"epoch": 18, "train_loss": 0.45663633942604065, "r2": 0.43364644050598145, "mean_cosine": 0.9347878098487854}
+{"epoch": 19, "train_loss": 0.4519348740577698, "r2": 0.43391913175582886, "mean_cosine": 0.9348140358924866}
+{"epoch": 20, "train_loss": 0.4499383866786957, "r2": 0.43378758430480957, "mean_cosine": 0.9348036646842957}
+{"epoch": 21, "train_loss": 0.4505269229412079, "r2": 0.4338229298591614, "mean_cosine": 0.9348089694976807}
+{"epoch": 22, "train_loss": 0.44366762042045593, "r2": 0.4336968660354614, "mean_cosine": 0.9347954988479614}
+{"epoch": 23, "train_loss": 0.44269275665283203, "r2": 0.4337801933288574, "mean_cosine": 0.9348020553588867}
+{"epoch": 24, "train_loss": 0.4369204044342041, "r2": 0.43359941244125366, "mean_cosine": 0.9347854256629944}
+{"epoch": 25, "train_loss": 0.4419684410095215, "r2": 0.4335346221923828, "mean_cosine": 0.9347794055938721}
+{"epoch": 26, "train_loss": 0.4436161518096924, "r2": 0.4334222674369812, "mean_cosine": 0.9347671866416931}
+{"epoch": 27, "train_loss": 0.43348726630210876, "r2": 0.43338918685913086, "mean_cosine": 0.9347630143165588}
+{"epoch": 28, "train_loss": 0.44054481387138367, "r2": 0.4333227872848511, "mean_cosine": 0.9347561001777649}
+{"epoch": 29, "train_loss": 0.4357151687145233, "r2": 0.43328601121902466, "mean_cosine": 0.9347521066665649}
+{"epoch": 30, "train_loss": 0.4339878261089325, "r2": 0.4332848787307739, "mean_cosine": 0.9347522258758545}
+/home/hice1/bgong36/cybershuttle-ai4science-foundry/registry/models/openfold/rosette2237-plm-embedding-poc/scripts/fit_mlp_adapter.py:93: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  x_test = {t: torch.load(POC_DATA / "emb_raw" / SOURCE / f"{t}.pt") for t in tags}
+/home/hice1/bgong36/cybershuttle-ai4science-foundry/registry/models/openfold/rosette2237-plm-embedding-poc/scripts/fit_mlp_adapter.py:94: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  y_test = torch.cat([torch.load(POC_DATA / "emb_raw" / TARGET / f"{t}.pt") for t in tags]).to(DEV)
+test_181 {"r2": 0.35577380657196045, "mean_cosine": 0.9308049082756042}
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 23:26:29
+Job ID:        7302831
+User ID:       bgong36
+Account:       coc
+Job name:      plmpoc-mlp
+Resources:     cpu=1,gres/gpu:h200=1,mem=32G,node=1
+Rsrc Used:     cput=00:00:44,vmem=0,walltime=00:00:44,mem=7411160K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-017-30-0
+---------------------------------------

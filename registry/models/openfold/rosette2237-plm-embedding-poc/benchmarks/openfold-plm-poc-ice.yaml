@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=../../../../../schemas/benchmark.schema.json
+
+id: openfold-plm-poc-ice
+name: OpenFold without an MSA — SoloSeq with ESM-1b / ESM-2 embeddings vs MSA depth on CAMEO (ICE)
+model: openfold
+model_version: "2.2.0"
+status: complete
+date_run: "2026-11-24"   # all runs 2026-11-24/25; verification re-runs 2026-12-09
+submitted_by: Boyang Gong
+
+description: >
+  Research proof of concept on the inference recipe's CAMEO targets. OpenFold's MSA model is run with MSAs
+  subsampled to 1..256 sequences; OpenFold SoloSeq replaces the MSA with an ESM-1b embedding, or with ESM-2
+  (35M-3B) mapped into ESM-1b space by a ridge or MLP adapter. Every number below is in
+  registry/models/openfold/rosette2237-plm-embedding-poc/results/ (summary.json, benchmark.json, metrics.csv).
+
+environment:
+  resource_profile: registry/models/openfold/rosette2237-cameo-inference/resource-profiles/ice-h100-h200.yaml
+  container: null   # conda env of the inference recipe + requirements-poc.txt (pip --target)
+  software:
+    openfold_commit: e938c184a291bf053af3b14c1e3e8bb29aee57e2   # tag v2.2.0
+    python_version: "3.10.22"
+    pytorch_version: "2.5.1"
+    cuda_version: "12.4"
+    fair_esm_version: "2.0.0"
+    nvidia_driver: "615.71.09"   # H100/H200 nodes; V100 node 580.178.04
+  hardware_notes: >
+    OpenFold arms: one H100 80GB or H200 141GB per Slurm array task, 1 CPU, 48 GB RAM (H100 and H200 give
+    byte-identical OpenFold output; see the inference recipe). Embeddings and ridge adapters: one V100 16GB.
+
+# ── Infrastructure benchmarks (results/benchmark.json, from sacct and per-target timings) ─────────────────
+
+infrastructure:
+  gpu_hours_all_jobs: 5.77            # incl. failed / cancelled / superseded jobs; h200 4.63, h100 0.92, v100 0.22
+  cpu_job_wall_min: 7.6               # setup + scoring jobs (incl. the superseded scoring run)
+  openfold_seconds_per_target_median:
+    msa_model_h200: 6.09               # 981 predictions; arms on two slow GPUs included
+    msa_model_h100: 5.59               # 109 predictions
+    soloseq_h200: 1.67                 # 1,014 predictions
+    soloseq_h100: 1.75                 # 543 predictions
+  embedding_ms_per_chain_v100:         # 181 test chains, batches of <= 4,096 tokens, FP32
+    esm1b_650m: 58.1
+    esm2_35m: 9.3
+    esm2_150m: 15.0
+    esm2_650m: 41.5
+    esm2_3b: 153.6
+  embedding_peak_gpu_memory_gib: {esm1b_650m: 3.03, esm2_3b: 11.73}
+  mlp_adapter_training_s: 21.2         # H200, 30 epochs (ridge fits are closed-form; not timed separately)
+  storage_gb: 27                       # weights 17, inputs + embeddings 10, predictions 0.4
+  notes: >
+    Two OpenFold arms ran on GPUs about 3x slower than the rest (41.9 and 55.2 min instead of ~15 min; the
+    second hit its time limit right after its last prediction). Predictions are unaffected; medians are reported.
+
+# ── Structure quality (results/summary.json; mean lDDT-Ca, 95% bootstrap CI over targets) ────────────────
+
+science_metrics:
+  dataset:
+    name: CAMEO 3D weekly targets 2021-10-23..2022-01-15, <= 700 residues (the inference recipe's window)
+    msa109: 109 chains with OpenProteinSet MSAs (all arms)
+    post72: 72 chains released after OpenProteinSet's snapshot (SoloSeq arms only; no MSA baseline)
+    manifest: registry/models/openfold/rosette2237-plm-embedding-poc/results/poc_manifest.tsv
+    predictions_scored: 2865
+    predictions_missing: 0
+
+  msa109:
+    openfold_full_msa: {mean_lddt_ca: 0.909, ci95: [0.891, 0.925], median_msa_sequences: 10869}
+    openfold_msa_depth: {n1: 0.309, n2: 0.404, n4: 0.516, n8: 0.646, n16: 0.777, n32: 0.834, n64: 0.859, n128: 0.880, n256: 0.890}
+    soloseq_esm1b: {mean_lddt_ca: 0.817, ci95: [0.792, 0.840], paired_vs_full_msa: -0.093, paired_ci95: [-0.115, -0.071]}
+    soloseq_esm1b_templates: {mean_lddt_ca: 0.858, paired_vs_full_msa: -0.051}
+    soloseq_zero_embedding: 0.262
+    esm1b_equivalent_msa_depth: {sequences: 25.8, ci95: [20.7, 31.3]}
+    gap_vs_neff_spearman: {rho: -0.152, p: 0.114}   # MSA-minus-SoloSeq gap does not depend on MSA depth
+
+  all181:
+    soloseq_esm1b: {mean_lddt_ca: 0.795, ci95: [0.772, 0.817]}
+    soloseq_esm2_raw_650m_no_adapter: 0.270
+    soloseq_esm2_ridge_adapter: {35m: 0.652, 150m: 0.753, 650m: 0.811, 3b: 0.819}
+    soloseq_esm2_650m_mlp_adapter: 0.803
+    paired_vs_esm1b: {esm2_650m_ridge: [0.016, 0.004, 0.028], esm2_3b_ridge: [0.023, 0.013, 0.035], esm2_650m_mlp: [0.008, -0.003, 0.020]}   # mean, 95% CI
+    paired_mlp_minus_ridge_650m: [-0.008, -0.013, -0.003]
+    soloseq_plddt_vs_lddt_pearson_r: 0.93
+
+  adapter_fidelity_r2_test181:   # raw ESM-1b space / through SoloSeq's 512-row input projection
+    esm2_35m_ridge: [0.238, 0.428]
+    esm2_150m_ridge: [0.292, 0.513]
+    esm2_650m_ridge: [0.321, 0.543]
+    esm2_3b_ridge: [0.336, 0.546]
+    esm2_650m_mlp: [0.355, 0.566]
+
+  controls:
+    msa_rewrite_byte_identical_to_recipe: 109/109
+    esm1b_vs_openfold_soloseq_training_embeddings_max_abs_diff: 9.5e-6   # 10 chains
+    test_chains_in_soloseq_training_set: 0   # training embeddings end 2021-08-18
+    rerun_alone_byte_identical: {7lew_B: true, 7bcj_A: false, 7dck_A: false}   # OpenFold's per-run RNG stream
+
+cost_and_energy:
+  gpu_hours: 5.77
+  notes: ICE is an instructional cluster with no per-hour charge; energy accounting is not reported (energy_used=0).
+
+notes: >
+  One seed per arm and one subsample per depth: CIs cover target sampling only. Verification re-runs of the
+  finalized code are in results/verification/. Cite Ahdritz et al., Nature Methods 21, 1514-1524 (2024);
+  Rives et al., PNAS 118, e2016239118 (2021); Lin et al., Science 379, 1123-1130 (2023).

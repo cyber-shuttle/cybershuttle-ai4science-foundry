@@ -1,0 +1,84 @@
+{
+  "n_residues": 47452,
+  "projection_rows": 512,
+  "esm1b_variance_share_top_dims": {
+    "1": 0.03535089432295492,
+    "10": 0.06932644640012582,
+    "50": 0.11211047221011969,
+    "128": 0.1830282911166973,
+    "512": 0.48778267342148984
+  },
+  "variance_gain_soloseq_projection_vs_random": 1.9218719901685586,
+  "arms": {
+    "esm2_35m_adapter": {
+      "raw_space": {
+        "r2": 0.23771575659229882,
+        "mean_cosine": 0.9172958940577154
+      },
+      "soloseq_projection": {
+        "r2": 0.4275541006702852,
+        "mean_cosine": 0.8797613576764869
+      }
+    },
+    "esm2_150m_adapter": {
+      "raw_space": {
+        "r2": 0.29157654945269895,
+        "mean_cosine": 0.9234829945441627
+      },
+      "soloseq_projection": {
+        "r2": 0.5133802345946826,
+        "mean_cosine": 0.8985857520712558
+      }
+    },
+    "esm2_650m_adapter": {
+      "raw_space": {
+        "r2": 0.32096575998547505,
+        "mean_cosine": 0.92682472707048
+      },
+      "soloseq_projection": {
+        "r2": 0.5433866895735395,
+        "mean_cosine": 0.9052235136550876
+      }
+    },
+    "esm2_3b_adapter": {
+      "raw_space": {
+        "r2": 0.33560504002881186,
+        "mean_cosine": 0.9283943134174357
+      },
+      "soloseq_projection": {
+        "r2": 0.5460258918479559,
+        "mean_cosine": 0.905716999977916
+      }
+    },
+    "esm2_650m_mlp_adapter": {
+      "raw_space": {
+        "r2": 0.35541436468862597,
+        "mean_cosine": 0.9307706022360405
+      },
+      "soloseq_projection": {
+        "r2": 0.5659685887883353,
+        "mean_cosine": 0.9103934970003054
+      }
+    },
+    "esm2_650m_raw": {
+      "raw_space": {
+        "r2": -4.87004720576689,
+        "mean_cosine": -0.007662773724277457
+      },
+      "soloseq_projection": {
+        "r2": -2.04554724067659,
+        "mean_cosine": 0.015072016094699204
+      }
+    },
+    "zeros": {
+      "raw_space": {
+        "r2": -3.6753172108771777,
+        "mean_cosine": 0.0
+      },
+      "soloseq_projection": {
+        "r2": -1.4864230258836906,
+        "mean_cosine": 0.0
+      }
+    }
+  }
+}

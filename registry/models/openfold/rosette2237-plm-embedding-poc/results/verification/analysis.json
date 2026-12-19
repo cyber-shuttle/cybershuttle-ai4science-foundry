@@ -1,0 +1,36 @@
+{
+  "stage": "analysis",
+  "verify_dir": "/home/hice1/bgong36/scratch/openfold-repro/plm-poc/verify/analysis",
+  "original_data": "/home/hice1/bgong36/scratch/openfold-repro/plm-poc/data",
+  "n": 6,
+  "n_failed": 0,
+  "comparisons": [
+    {
+      "comparison": "results/metrics.csv",
+      "ok": true
+    },
+    {
+      "comparison": "results/adapter_diagnostics.json",
+      "ok": true
+    },
+    {
+      "comparison": "results/summary.json",
+      "ok": true
+    },
+    {
+      "comparison": "results/figures/adapter_scaling.png (informational: same pixels need the same matplotlib/freetype)",
+      "ok": true,
+      "identical_bytes": true
+    },
+    {
+      "comparison": "results/figures/msa_depth_curve.png (informational: same pixels need the same matplotlib/freetype)",
+      "ok": true,
+      "identical_bytes": true
+    },
+    {
+      "comparison": "results/figures/per_target_neff.png (informational: same pixels need the same matplotlib/freetype)",
+      "ok": true,
+      "identical_bytes": true
+    }
+  ]
+}

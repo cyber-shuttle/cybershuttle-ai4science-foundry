@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=../../schemas/execution_recipe.schema.json
+#
+# Standalone research configuration. This directory is intentionally
+# self-contained (no depends_on_recipes against registry/models/hyenadna/
+# vishram1123-genomics/) so this research pull request has no dependency
+# on the original inference pull request (#27) being merged first.
+
+id: hyenadna-dnabert2-bridge-research
+name: HyenaDNA consuming DNABERT-2 embeddings (cross-model representation hand-off)
+model: hyenadna
+task: research
+
+description: >
+  Assignments 5-6 research contribution. Feeds a pretrained DNABERT-2
+  (117M params, BPE tokenization, PR #43 of this Foundry) per-token hidden
+  states into HyenaDNA's own Hyena-operator stack through a small trainable
+  linear projection, bypassing HyenaDNA's native per-nucleotide embedding
+  lookup entirely. This is the representation hand-off pattern described in
+  the assignment (one sequence model trained or run on another model's
+  output representations, e.g. BENDR on CEBRA's latents), applied to two
+  DNA foundation models already present in this Foundry (see README).
+
+input:
+  format: raw DNA sequence / FASTA (scripts/dnabert2_hyenadna_bridge.py), or
+    cached GenomicBenchmarks sequence files, one sequence per .txt file
+    (scripts/probe_genomic_benchmark.py)
+  notes: >
+    Both models tokenize the same raw sequence independently: HyenaDNA at
+    single-nucleotide resolution (vocab size 12), DNABERT-2 with BPE (vocab
+    size ~4096, variable span per token).
+
+output:
+  bridge_validation:
+    format: PyTorch tensor (.pt), results/bridge-embedding.pt
+    description: >
+      HyenaDNA-backbone output when its input is DNABERT-2's (resampled,
+      projected) hidden states instead of HyenaDNA's own embedding lookup,
+      plus HyenaDNA's own native embedding of the same sequence for
+      comparison. Produced by scripts/dnabert2_hyenadna_bridge.py.
+  probe_results:
+    format: stdout log, logs/genomic-benchmark-probe-<jobid>.out
+    description: >
+      Test accuracy of a linear-probe classifier trained on top of (a)
+      HyenaDNA's native mean-pooled embedding and (b) the DNABERT-2-bridged
+      mean-pooled embedding, on the same GenomicBenchmarks enhancer-
+      classification task used for the Assignment 2 from-scratch baseline
+      (val/accuracy 0.711). Produced by scripts/probe_genomic_benchmark.py.
+
+environment:
+  conda_env: dna-bridge (Python 3.10)
+  pytorch: "1.13.1+cu117 -- constrained to Ampere-or-older GPUs"
+  packages: transformers==4.29.2, einops==0.6.1, numpy==1.24.4, torchvision==0.14.1+cu117,
+    omegaconf, huggingface_hub, regex, scikit-learn
+
+steps:
+  - name: bridge_forward_pass
+    description: >
+      Load both pretrained models, run DNABERT-2 on the input sequence,
+      resample+project its hidden states to HyenaDNA's embedding space,
+      run them through HyenaDNA's layers, and validate: shape/NaN check,
+      determinism across repeated runs, sensitivity to a shuffled sequence,
+      and an L2-distance comparison against HyenaDNA's own native embedding
+      of the same input.
+    script: scripts/dnabert2_hyenadna_bridge.py
+    args:
+      fasta: data/example.fasta
+      output: results/bridge-embedding.pt
+  - name: genomic_benchmark_probe
+    description: >
+      Fit a linear probe on each of the two embedding types (native,
+      bridged) against the dummy_mouse_enhancers_ensembl GenomicBenchmarks
+      enhancer-classification task, and report test accuracy for both
+      against the existing 0.711 from-scratch training baseline.
+    script: scripts/probe_genomic_benchmark.py
+    args:
+      data-dir: "<path to>/dummy_mouse_enhancers_ensembl"
+      train-per-class: 150
+      test-per-class: 75
+
+resource_requirements:
+  gpu_memory_gb: 8
+  gpu_count: 1
+  recommended_gpu: V100/A100/L40S/A40 (nvidia-gpu constraint; torch==1.13.1+cu117 has no kernels on Hopper H100/H200)
+  storage_gb: 2
+
+compatible_resource_profiles:
+  - resource-profiles/pace-ice/ice-gpu.yaml
+
+compatible_optimization_profiles: []
+
+notes: >
+  See README.md for the full writeup: motivation, the BPE-to-nucleotide
+  alignment gap, execution evidence for both the forward-pass validation
+  and the probe experiment, and observations/limitations/next steps.

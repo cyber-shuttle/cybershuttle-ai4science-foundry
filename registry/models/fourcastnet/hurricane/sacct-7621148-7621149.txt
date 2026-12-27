@@ -1,0 +1,8 @@
+JobID           JobName  Partition  AllocTRES    Elapsed     MaxRSS      State ExitCode 
+------------ ---------- ---------- ---------- ---------- ---------- ---------- -------- 
+7621148      fcn-hurri+    coc-cpu billing=4+   00:02:12             COMPLETED      0:0 
+7621148.bat+      batch            cpu=4,mem+   00:02:12  10242344K  COMPLETED      0:0 
+7621148.ext+     extern            billing=4+   00:02:12             COMPLETED      0:0 
+7621149      fcn-hurri+    coc-gpu billing=4+   00:05:39             COMPLETED      0:0 
+7621149.bat+      batch            cpu=4,gre+   00:05:39  30160340K  COMPLETED      0:0 
+7621149.ext+     extern            billing=4+   00:05:39             COMPLETED      0:0 

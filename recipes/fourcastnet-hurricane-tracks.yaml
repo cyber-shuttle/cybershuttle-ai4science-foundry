@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schemas/execution_recipe.schema.json
+
+id: fourcastnet-hurricane-tracks
+name: FourCastNet — hurricane tracks vs IBTrACS
+model: fourcastnet
+task: evaluation
+description: >
+  Tracks Florence and Michael (2018) in 5-day forecasts from the v0 paper
+  weights (0.25°) and the pretrained 1.5° models, and scores track and
+  intensity against IBTrACS best tracks. No retraining: a sea-level pressure
+  tracker reads the storm from each forecast.
+
+input:
+  forecasts: v0 weights (fourcastnet-inference-era5) and checkpoints from fourcastnet-pretrain-era5-1.5deg
+  era5: gs://weatherbench2/datasets/era5/1959-2023_01_10-wb13-6h-1440x721_with_derived_variables.zarr, start dates only
+  best_tracks: https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.NA.list.v04r01.csv
+  init_times: ["2018-09-09T00:00", "2018-09-10T00:00", "2018-09-11T00:00", "2018-10-07T00:00", "2018-10-08T00:00"]
+
+output:
+  results: results.txt, tracks.json, tracks.png, intensity.png, track_error.png in registry/models/fourcastnet/hurricane/<jobid>/
+
+environment:
+  config: scripts/fourcastnet_research_config.env
+
+steps:
+  - name: prefetch
+    description: IBTrACS, land-sea mask and 0.25° ERA5 for the start dates (CPU job).
+    script: scripts/fourcastnet_hurricane_prefetch.sbatch
+
+  - name: forecast_and_track
+    description: v0 inference, rollouts of the pretrained models, tracking and scoring.
+    script: scripts/fourcastnet_hurricane.sbatch
+
+resource_requirements:
+  gpu_count: 1
+  gpu_memory_gb: 16
+  ram_gb: 64
+  recommended_gpu: V100 or A100
+  storage_gb: 30
+  runtime: about 6 min on a V100
+
+compatible_resource_profiles:
+  - resource-profiles/pace-ice/coc-gpu-a100.yaml
+
+compatible_optimization_profiles: []
+
+slurm_example: |
+  source scripts/fourcastnet_research_config.env
+  JID=$(env -u SBATCH_PARTITION -u SBATCH_GRES sbatch -A coc -q coc-ice --parsable scripts/fourcastnet_hurricane_prefetch.sbatch)
+  sbatch --dependency=afterok:$JID scripts/fourcastnet_hurricane.sbatch

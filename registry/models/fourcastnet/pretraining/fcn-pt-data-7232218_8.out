@@ -1,0 +1,45 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-21-2026 19:00:34
+Job ID:    7232228
+User ID:   xyang654
+Account:   coc
+Job name:  fcn-pt-data
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+date: 2026-11-21T19:00:44-05:00  host: atl1-1-02-010-5-2.pace.gatech.edu  repo commit: 2d398275dafb2b34270cca6d2a013d632e5cc707
+2008: 1464 times, lat 90.0 to -88.49999999999996
+  u10    mean        -0.09  nan 0
+  v10    mean         0.18  nan 0
+  t2m    mean       278.70  nan 0
+  sp     mean     96796.15  nan 0
+  msl    mean    100946.30  nan 0
+  t850   mean       274.51  nan 0
+  t500   mean       252.80  nan 0
+  u1000  mean        -0.08  nan 0
+  u850   mean         1.34  nan 0
+  u500   mean         6.49  nan 0
+  v1000  mean         0.17  nan 0
+  v850   mean         0.15  nan 0
+  v500   mean        -0.04  nan 0
+  z1000  mean       732.06  nan 0
+  z850   mean     13742.23  nan 0
+  z500   mean     54088.56  nan 0
+  z50    mean    199176.11  nan 0
+  r500   mean        40.46  nan 0
+  r850   mean        60.76  nan 0
+  tcwv   mean        18.18  nan 0
+wrote /home/hice1/xyang654/scratch/fourcastnet-work/pretrain/data/2008.npy
+---------------------------------------
+Begin Slurm Epilog: Nov-21-2026 19:03:00
+Job ID:        7232228
+Array Job ID:  7232218_8
+User ID:       xyang654
+Account:       coc
+Job name:      fcn-pt-data
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=00:09:44,vmem=0,walltime=00:02:26,mem=16778052K,energy_used=0
+Partition:     coc-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-010-5-2
+---------------------------------------

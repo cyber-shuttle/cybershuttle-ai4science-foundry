@@ -1,0 +1,14 @@
+# Applies to this recipe directory only (the repo-root .gitignore is left unchanged).
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Slurm output from jobs submitted without -o
+slurm-*.out
+
+# Partial downloads (prepare_data.py)
+*.part

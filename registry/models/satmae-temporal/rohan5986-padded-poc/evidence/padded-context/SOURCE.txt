@@ -1,0 +1,6 @@
+tight_subset500_6197584.json is a copy of the inference recipe's
+evidence/subset500/metrics.json (job 6197584, 1x L40S, seed 0, n=500,
+tight JSON crops). It is here so the pad-versus-tight class table can be
+rebuilt without opening pull request #38.
+
+metrics.json is the padded run, job 7245811.

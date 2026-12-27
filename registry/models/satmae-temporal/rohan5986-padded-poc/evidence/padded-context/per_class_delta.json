@@ -1,0 +1,387 @@
+{
+  "tight_job": 6197584,
+  "padded_job": 7245811,
+  "n": 500,
+  "seed": 0,
+  "tight_top1": 61.0,
+  "padded_top1": 65.2,
+  "tight_top5": 77.8,
+  "padded_top5": 84.6,
+  "n_up": 25,
+  "n_down": 22,
+  "n_unchanged": 15,
+  "classes": [
+    {
+      "class": "airport",
+      "tight": 0.625,
+      "padded": 0.25,
+      "delta": -0.375
+    },
+    {
+      "class": "airport_hangar",
+      "tight": 0.5,
+      "padded": 0.375,
+      "delta": -0.125
+    },
+    {
+      "class": "airport_terminal",
+      "tight": 0.75,
+      "padded": 0.875,
+      "delta": 0.125
+    },
+    {
+      "class": "amusement_park",
+      "tight": 0.75,
+      "padded": 0.75,
+      "delta": 0.0
+    },
+    {
+      "class": "aquaculture",
+      "tight": 0.75,
+      "padded": 0.875,
+      "delta": 0.125
+    },
+    {
+      "class": "archaeological_site",
+      "tight": 0.375,
+      "padded": 0.5,
+      "delta": 0.125
+    },
+    {
+      "class": "barn",
+      "tight": 0.625,
+      "padded": 0.875,
+      "delta": 0.25
+    },
+    {
+      "class": "border_checkpoint",
+      "tight": 0.0,
+      "padded": 0.375,
+      "delta": 0.375
+    },
+    {
+      "class": "burial_site",
+      "tight": 0.75,
+      "padded": 0.875,
+      "delta": 0.125
+    },
+    {
+      "class": "car_dealership",
+      "tight": 0.375,
+      "padded": 1.0,
+      "delta": 0.625
+    },
+    {
+      "class": "construction_site",
+      "tight": 0.25,
+      "padded": 0.125,
+      "delta": -0.125
+    },
+    {
+      "class": "crop_field",
+      "tight": 1.0,
+      "padded": 1.0,
+      "delta": 0.0
+    },
+    {
+      "class": "dam",
+      "tight": 0.625,
+      "padded": 0.75,
+      "delta": 0.125
+    },
+    {
+      "class": "debris_or_rubble",
+      "tight": 0.5,
+      "padded": 0.125,
+      "delta": -0.375
+    },
+    {
+      "class": "educational_institution",
+      "tight": 0.3333333333333333,
+      "padded": 0.6666666666666666,
+      "delta": 0.3333333333333333
+    },
+    {
+      "class": "electric_substation",
+      "tight": 0.875,
+      "padded": 1.0,
+      "delta": 0.125
+    },
+    {
+      "class": "factory_or_powerplant",
+      "tight": 0.375,
+      "padded": 0.375,
+      "delta": 0.0
+    },
+    {
+      "class": "fire_station",
+      "tight": 0.125,
+      "padded": 0.625,
+      "delta": 0.5
+    },
+    {
+      "class": "flooded_road",
+      "tight": 0.625,
+      "padded": 0.625,
+      "delta": 0.0
+    },
+    {
+      "class": "fountain",
+      "tight": 0.75,
+      "padded": 0.625,
+      "delta": -0.125
+    },
+    {
+      "class": "gas_station",
+      "tight": 0.875,
+      "padded": 0.875,
+      "delta": 0.0
+    },
+    {
+      "class": "golf_course",
+      "tight": 1.0,
+      "padded": 0.75,
+      "delta": -0.25
+    },
+    {
+      "class": "ground_transportation_station",
+      "tight": 0.5555555555555556,
+      "padded": 0.7777777777777778,
+      "delta": 0.2222222222222222
+    },
+    {
+      "class": "helipad",
+      "tight": 0.75,
+      "padded": 0.625,
+      "delta": -0.125
+    },
+    {
+      "class": "hospital",
+      "tight": 0.5,
+      "padded": 0.5,
+      "delta": 0.0
+    },
+    {
+      "class": "impoverished_settlement",
+      "tight": 0.75,
+      "padded": 0.5,
+      "delta": -0.25
+    },
+    {
+      "class": "interchange",
+      "tight": 0.875,
+      "padded": 0.875,
+      "delta": 0.0
+    },
+    {
+      "class": "lake_or_pond",
+      "tight": 1.0,
+      "padded": 0.875,
+      "delta": -0.125
+    },
+    {
+      "class": "lighthouse",
+      "tight": 0.625,
+      "padded": 0.5,
+      "delta": -0.125
+    },
+    {
+      "class": "military_facility",
+      "tight": 0.5555555555555556,
+      "padded": 0.5555555555555556,
+      "delta": 0.0
+    },
+    {
+      "class": "multi-unit_residential",
+      "tight": 0.0,
+      "padded": 0.625,
+      "delta": 0.625
+    },
+    {
+      "class": "nuclear_powerplant",
+      "tight": 0.625,
+      "padded": 0.0,
+      "delta": -0.625
+    },
+    {
+      "class": "office_building",
+      "tight": 0.125,
+      "padded": 0.125,
+      "delta": 0.0
+    },
+    {
+      "class": "oil_or_gas_facility",
+      "tight": 0.75,
+      "padded": 0.875,
+      "delta": 0.125
+    },
+    {
+      "class": "park",
+      "tight": 0.5,
+      "padded": 1.0,
+      "delta": 0.5
+    },
+    {
+      "class": "parking_lot_or_garage",
+      "tight": 0.7777777777777778,
+      "padded": 0.7777777777777778,
+      "delta": 0.0
+    },
+    {
+      "class": "place_of_worship",
+      "tight": 0.25,
+      "padded": 0.5,
+      "delta": 0.25
+    },
+    {
+      "class": "police_station",
+      "tight": 0.0,
+      "padded": 0.5,
+      "delta": 0.5
+    },
+    {
+      "class": "port",
+      "tight": 0.875,
+      "padded": 0.75,
+      "delta": -0.125
+    },
+    {
+      "class": "prison",
+      "tight": 0.875,
+      "padded": 0.75,
+      "delta": -0.125
+    },
+    {
+      "class": "race_track",
+      "tight": 0.875,
+      "padded": 0.875,
+      "delta": 0.0
+    },
+    {
+      "class": "railway_bridge",
+      "tight": 0.875,
+      "padded": 0.75,
+      "delta": -0.125
+    },
+    {
+      "class": "recreational_facility",
+      "tight": 1.0,
+      "padded": 1.0,
+      "delta": 0.0
+    },
+    {
+      "class": "road_bridge",
+      "tight": 0.75,
+      "padded": 0.875,
+      "delta": 0.125
+    },
+    {
+      "class": "runway",
+      "tight": 1.0,
+      "padded": 0.75,
+      "delta": -0.25
+    },
+    {
+      "class": "shipyard",
+      "tight": 0.25,
+      "padded": 0.0,
+      "delta": -0.25
+    },
+    {
+      "class": "shopping_mall",
+      "tight": 0.375,
+      "padded": 0.75,
+      "delta": 0.375
+    },
+    {
+      "class": "single-unit_residential",
+      "tight": 0.375,
+      "padded": 0.625,
+      "delta": 0.25
+    },
+    {
+      "class": "smokestack",
+      "tight": 0.625,
+      "padded": 0.875,
+      "delta": 0.25
+    },
+    {
+      "class": "solar_farm",
+      "tight": 0.875,
+      "padded": 0.5,
+      "delta": -0.375
+    },
+    {
+      "class": "space_facility",
+      "tight": 0.375,
+      "padded": 0.25,
+      "delta": -0.125
+    },
+    {
+      "class": "stadium",
+      "tight": 1.0,
+      "padded": 0.875,
+      "delta": -0.125
+    },
+    {
+      "class": "storage_tank",
+      "tight": 0.625,
+      "padded": 1.0,
+      "delta": 0.375
+    },
+    {
+      "class": "surface_mine",
+      "tight": 0.875,
+      "padded": 0.875,
+      "delta": 0.0
+    },
+    {
+      "class": "swimming_pool",
+      "tight": 1.0,
+      "padded": 0.875,
+      "delta": -0.125
+    },
+    {
+      "class": "toll_booth",
+      "tight": 0.75,
+      "padded": 0.875,
+      "delta": 0.125
+    },
+    {
+      "class": "tower",
+      "tight": 0.375,
+      "padded": 0.125,
+      "delta": -0.25
+    },
+    {
+      "class": "tunnel_opening",
+      "tight": 0.75,
+      "padded": 0.75,
+      "delta": 0.0
+    },
+    {
+      "class": "waste_disposal",
+      "tight": 0.125,
+      "padded": 0.125,
+      "delta": 0.0
+    },
+    {
+      "class": "water_treatment_facility",
+      "tight": 0.5,
+      "padded": 0.875,
+      "delta": 0.375
+    },
+    {
+      "class": "wind_farm",
+      "tight": 0.75,
+      "padded": 1.0,
+      "delta": 0.25
+    },
+    {
+      "class": "zoo",
+      "tight": 0.5,
+      "padded": 0.375,
+      "delta": -0.125
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-22-2026 22:29:22
+Job ID:    7247583
+User ID:   sravela6
+Account:   coc
+Job name:  fcn-ic-ens
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+=== Array job 7247582_0 on atl1-1-02-009-32-0.pace.gatech.edu at 2026-11-23T03:29:31Z ===
+noise level=0 members=1
+experiment repo commit: d13a1e3fa5fad9c6fa41f67785c9bff751934ea3
+FourCastNet commit:     93360c1720a9f97aabf970689f21c9fad8737788
+torch 2.2.2+cu121 numpy 1.26.4 cuda True
+name, memory.total [MiB], driver_version
+Tesla V100-PCIE-16GB, 16384 MiB, 580.178.04
+meta: {"torch": "2.2.2+cu121", "gpu": "Tesla V100-PCIE-16GB", "argv": ["/storage/ice1/0/5/sravela6/foundry-ens/experiments/fourcastnet-ic-ensemble/scripts/ensemble_inference.py", "--fourcastnet-repo", "/home/hice1/sravela6/FourCastNet", "--weights", "/home/hice1/sravela6/scratch/fcn-artifacts/ccai_demo/model_weights/FCN_weights_v0/backbone.ckpt", "--out-dir", "/home/hice1/sravela6/scratch/fcn-ens-7247582-0", "--level", "0", "--members", "1", "--seed0", "1000", "--ic", "0"], "prediction_length": 40}
+[xcheck] z500: max |dRMSE|=1.020e-04 max |dACC|=9.119e-08
+[xcheck] t850: max |dRMSE|=5.578e-07 max |dACC|=9.953e-08
+member 1/1 seed=1000 51.9s Z500 ACC@24h=0.9952 ACC@last=0.2874
+saved /home/hice1/sravela6/scratch/fcn-ens-7247582-0/ensemble_L0_N1.npz
+{"torch": "2.2.2+cu121", "gpu": "Tesla V100-PCIE-16GB", "argv": ["/storage/ice1/0/5/sravela6/foundry-ens/experiments/fourcastnet-ic-ensemble/scripts/ensemble_inference.py", "--fourcastnet-repo", "/home/hice1/sravela6/FourCastNet", "--weights", "/home/hice1/sravela6/scratch/fcn-artifacts/ccai_demo/model_weights/FCN_weights_v0/backbone.ckpt", "--out-dir", "/home/hice1/sravela6/scratch/fcn-ens-7247582-0", "--level", "0", "--members", "1", "--seed0", "1000", "--ic", "0"], "prediction_length": 40, "total_seconds": 66.44251275062561, "peak_gpu_mem_MiB": 10389.80615234375}
+=== Done at 2026-11-23T03:33:00Z ===
+---------------------------------------
+Begin Slurm Epilog: Nov-22-2026 22:33:01
+Job ID:        7247583
+Array Job ID:  7247582_0
+User ID:       sravela6
+Account:       coc
+Job name:      fcn-ic-ens
+Resources:     cpu=8,gres/gpu:v100=1,mem=64G,node=1
+Rsrc Used:     cput=00:29:12,vmem=0,walltime=00:03:39,mem=21917208K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-009-32-0
+---------------------------------------

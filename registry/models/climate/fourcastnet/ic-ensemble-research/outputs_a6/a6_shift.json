@@ -1,0 +1,13 @@
+{
+  "torch": "2.2.2+cu121",
+  "gpu": "Tesla V100-PCIE-16GB",
+  "total_seconds": 137.28093433380127,
+  "fractions": [
+    -0.5,
+    0.0,
+    0.5,
+    1.0,
+    1.5
+  ],
+  "channel": 15
+}

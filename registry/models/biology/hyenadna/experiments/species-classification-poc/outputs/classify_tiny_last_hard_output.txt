@@ -1,0 +1,55 @@
+Loaded embeddings: X=(30, 128), species=[('Drosophila_melanogaster', 10), ('Drosophila_sechellia', 10), ('Drosophila_simulans', 10)]
+k-mer (k=4) baseline features: X=(30, 256)
+
+=== HyenaDNA mean-pooled embeddings (dim=128) ===
+5-fold CV accuracy: 1.0000  (30/30 correct)
+                         precision    recall  f1-score   support
+
+Drosophila_melanogaster       1.00      1.00      1.00        10
+   Drosophila_sechellia       1.00      1.00      1.00        10
+    Drosophila_simulans       1.00      1.00      1.00        10
+
+               accuracy                           1.00        30
+              macro avg       1.00      1.00      1.00        30
+           weighted avg       1.00      1.00      1.00        30
+
+Confusion matrix (rows=true, cols=pred): ['Drosophila_melanogaster', 'Drosophila_sechellia', 'Drosophila_simulans']
+[[10  0  0]
+ [ 0 10  0]
+ [ 0  0 10]]
+
+=== 4-mer frequency baseline (dim=256) ===
+5-fold CV accuracy: 1.0000  (30/30 correct)
+                         precision    recall  f1-score   support
+
+Drosophila_melanogaster       1.00      1.00      1.00        10
+   Drosophila_sechellia       1.00      1.00      1.00        10
+    Drosophila_simulans       1.00      1.00      1.00        10
+
+               accuracy                           1.00        30
+              macro avg       1.00      1.00      1.00        30
+           weighted avg       1.00      1.00      1.00        30
+
+Confusion matrix (rows=true, cols=pred): ['Drosophila_melanogaster', 'Drosophila_sechellia', 'Drosophila_simulans']
+[[10  0  0]
+ [ 0 10  0]
+ [ 0  0 10]]
+
+=== Control: HyenaDNA embeddings vs. SHUFFLED labels ===
+5-fold CV accuracy: 0.1333  (4/30 correct)
+                         precision    recall  f1-score   support
+
+Drosophila_melanogaster       0.22      0.20      0.21        10
+   Drosophila_sechellia       0.10      0.10      0.10        10
+    Drosophila_simulans       0.09      0.10      0.10        10
+
+               accuracy                           0.13        30
+              macro avg       0.14      0.13      0.14        30
+           weighted avg       0.14      0.13      0.14        30
+
+Confusion matrix (rows=true, cols=pred): ['Drosophila_melanogaster', 'Drosophila_sechellia', 'Drosophila_simulans']
+[[2 3 5]
+ [4 1 5]
+ [3 6 1]]
+
+Saved results to outputs/classification_results_tiny_last_hard.json

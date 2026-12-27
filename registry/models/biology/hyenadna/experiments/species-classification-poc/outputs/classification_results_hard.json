@@ -1,0 +1,77 @@
+{
+  "hyenadna_embeddings": {
+    "accuracy": 1.0,
+    "labels": [
+      "Drosophila_melanogaster",
+      "Drosophila_sechellia",
+      "Drosophila_simulans"
+    ],
+    "confusion_matrix": [
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        10
+      ]
+    ]
+  },
+  "kmer_baseline": {
+    "accuracy": 1.0,
+    "labels": [
+      "Drosophila_melanogaster",
+      "Drosophila_sechellia",
+      "Drosophila_simulans"
+    ],
+    "confusion_matrix": [
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        10
+      ]
+    ]
+  },
+  "random_label_control": {
+    "accuracy": 0.2,
+    "labels": [
+      "Drosophila_melanogaster",
+      "Drosophila_sechellia",
+      "Drosophila_simulans"
+    ],
+    "confusion_matrix": [
+      [
+        3,
+        3,
+        4
+      ],
+      [
+        5,
+        0,
+        5
+      ],
+      [
+        3,
+        4,
+        3
+      ]
+    ]
+  }
+}

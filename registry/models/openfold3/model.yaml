@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=../../../schemas/model.schema.json
+
+$schema_version: "1.0"
+id: openfold3
+name: OpenFold 3
+description: >
+  OpenFold 3 is an open-source reproduction of AlphaFold 3 developed by the
+  AlQuraishi Lab at Columbia University and the OpenFold consortium. It is a
+  diffusion-based structure prediction model covering proteins, nucleic acids,
+  small molecule ligands, ions and covalent modifications, with the same input
+  feature set and JSON input dialect as AlphaFold 3. Code and model weights
+  are Apache-2.0 and openly downloadable, with no access gating, and inference
+  runs on a single 32 GB GPU. Since release 0.5.0 the default parameters are
+  OpenBind-0 (of3-ob-2025-06-30-174k.pt).
+
+domain:
+  - biology
+  - structural-biology
+  - drug-discovery
+  - protein-science
+
+model_family:
+  - diffusion-transformer
+  - structure-prediction
+  - foundation-model
+  - protein-ligand
+
+tasks:
+  - inference
+  - evaluation
+
+upstream:
+  github: https://github.com/aqlaboratory/openfold-3
+  huggingface: OpenFold/OpenFold3
+  paper: https://portal.openfold.omsf.io/reports/of3p2_technical_report.pdf
+  other:
+    - "The OpenFold3 Team. OpenFold3-preview. Zenodo. https://doi.org/10.5281/zenodo.19001000 (the software citation requested upstream)"
+    - "Abramson et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature 630, 493-500 (2024). https://doi.org/10.1038/s41586-024-07487-w (upstream requests that any work citing OpenFold3 also cites AlphaFold 3)"
+    - "OpenBind-0 announcement, the default parameters since 0.5.0: https://openbind.uk/news/blog-openbind-0-advancing-open-molecular-structure-prediction/"
+    - https://openfold-3.readthedocs.io/en/latest/
+    - https://openfold-3.readthedocs.io/en/latest/parameters_reference.html
+    - https://portal.openfold.omsf.io
+
+lifecycle:
+  supported_stages:
+    - inference
+    - evaluation
+
+datasets:
+  recommended:
+    - openfold3-mcl1-official-example
+
+resource_profiles:
+  recommended:
+    - resource-profiles/access/expanse-v100.yaml
+    - resource-profiles/nexus/nexus-rtx6000.yaml
+    - resource-profiles/nexus/nexus-b200.yaml
+
+cybershuttle:
+  enabled: false
+
+readiness:
+  registry_status: benchmarked
+  nexus_validation: untested
+  benchmark_status: complete
+  optimization_status: not-started
+  workflow_status: candidate
+
+maintainers:
+  - name: Andrea Zonca
+    github: zonca
+    affiliation: San Diego Supercomputer Center
+
+notes: >
+  Open weights and an Apache-2.0 license make this the practical open
+  alternative to the AlphaFold 3 entry in this registry: no gated weight
+  access, no per-user request form, no ~1 TB database requirement for
+  MSA-free inference, and a 32 GB GPU memory floor instead of 80 GB.
+  Validated end to end on SDSC Expanse (see recipe
+  openfold3-inference-protein-ligand and benchmark record
+  openfold3-expanse-v100-mcl1).
+
+  Version and checkpoint pairing matters: each parameter set is compatible
+  with a specific range of OpenFold3 releases. Release 0.5.1 defaults to
+  OpenBind-0 and cannot load the older OpenFold3-preview2 checkpoint
+  (of3-p2-155k.pt); release 0.4.5 requires that older checkpoint but does
+  not run against pytorch-lightning 2.6.x. Pin the environment and use
+  setup_openfold to fetch the parameters matching the installed release.
+
+  Access note: the model parameters are openly downloadable from the
+  project's S3 bucket (verified with an unauthenticated download), which is
+  what the recipe uses; the HuggingFace model repository
+  (OpenFold/OpenFold3), which also hosts the official example queries,
+  requires access approval, so the recipe links the same examples from the
+  open GitHub repository instead.

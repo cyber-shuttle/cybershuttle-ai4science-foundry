@@ -1,0 +1,91 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-06-2026 19:59:10
+Job ID:    7601032
+User ID:   bak8
+Account:   ece
+Job name:  astropt-a6
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+========================================
+AstroPT Assignment 6 Frozen-Embedding Probes
+========================================
+Date: Sun Dec  6 07:59:16 PM EST 2026
+Hostname: atl1-1-02-004-15-2.pace.gatech.edu
+SLURM Job ID: 7601032
+Embedding archive: outputs/multitask_embeddings.npz
+Python 3.10.22
+scikit-learn: 1.7.2
+NumPy: 2.2.6
+=== AstroPT Assignment 6 Probe Results ===
+Embeddings: (3000, 768); source: outputs/multitask_embeddings.npz
+Usable redshift: 2789; stellar mass: 209
+Morphology threshold: 0.7; class counts: {'smooth': 1977, 'featured_or_disk': 127, 'ambiguous_excluded': 896, 'invalid_vote_fractions_excluded': 0}
+Seed 42:
+  redshift linear_probe: MSE=0.003527, MAE=0.046650, R²=0.449117
+  redshift mean_baseline: MSE=0.006422, MAE=0.065762, R²=-0.003009
+  stellar_mass linear_probe: MSE=0.309633, MAE=0.425654, R²=-0.010884
+  stellar_mass ridge_probe: MSE=0.175184, MAE=0.316677, R²=0.428062, alpha=100
+  stellar_mass mean_baseline: MSE=0.306694, MAE=0.434797, R²=-0.001292
+  morphology logistic_probe: accuracy=0.960076, balanced accuracy=0.788778, F1=0.644068, ROC-AUC=0.943763
+  morphology majority_baseline: accuracy=0.939163, balanced accuracy=0.500000, F1=0.000000
+Seed 123:
+  redshift linear_probe: MSE=0.003762, MAE=0.046609, R²=0.439868
+  redshift mean_baseline: MSE=0.006723, MAE=0.065847, R²=-0.001012
+  stellar_mass linear_probe: MSE=0.234196, MAE=0.386302, R²=0.360748
+  stellar_mass ridge_probe: MSE=0.210063, MAE=0.371609, R²=0.426620, alpha=100
+  stellar_mass mean_baseline: MSE=0.366461, MAE=0.466318, R²=-0.000281
+  morphology logistic_probe: accuracy=0.958175, balanced accuracy=0.729314, F1=0.576923, ROC-AUC=0.915423
+  morphology majority_baseline: accuracy=0.939163, balanced accuracy=0.500000, F1=0.000000
+Seed 456:
+  redshift linear_probe: MSE=0.003670, MAE=0.046811, R²=0.469335
+  redshift mean_baseline: MSE=0.006922, MAE=0.066340, R²=-0.000890
+  stellar_mass linear_probe: MSE=0.324446, MAE=0.422701, R²=-0.041501
+  stellar_mass ridge_probe: MSE=0.145888, MAE=0.294324, R²=0.531687, alpha=100
+  stellar_mass mean_baseline: MSE=0.317847, MAE=0.447608, R²=-0.020317
+  morphology logistic_probe: accuracy=0.980989, balanced accuracy=0.858363, F1=0.821429, ROC-AUC=0.977290
+  morphology majority_baseline: accuracy=0.939163, balanced accuracy=0.500000, F1=0.000000
+Seed 789:
+  redshift linear_probe: MSE=0.004149, MAE=0.047313, R²=0.383181
+  redshift mean_baseline: MSE=0.006759, MAE=0.067285, R²=-0.004897
+  stellar_mass linear_probe: MSE=0.340862, MAE=0.451293, R²=0.040025
+  stellar_mass ridge_probe: MSE=0.256572, MAE=0.371127, R²=0.277412, alpha=100
+  stellar_mass mean_baseline: MSE=0.361845, MAE=0.471365, R²=-0.019071
+  morphology logistic_probe: accuracy=0.961977, balanced accuracy=0.833629, F1=0.687500, ROC-AUC=0.954706
+  morphology majority_baseline: accuracy=0.939163, balanced accuracy=0.500000, F1=0.000000
+Seed 2026:
+  redshift linear_probe: MSE=0.003286, MAE=0.045373, R²=0.527373
+  redshift mean_baseline: MSE=0.006968, MAE=0.067633, R²=-0.002172
+  stellar_mass linear_probe: MSE=0.309019, MAE=0.415781, R²=-0.201088
+  stellar_mass ridge_probe: MSE=0.259388, MAE=0.375899, R²=-0.008183, alpha=10
+  stellar_mass mean_baseline: MSE=0.262251, MAE=0.427252, R²=-0.019311
+  morphology logistic_probe: accuracy=0.961977, balanced accuracy=0.804403, F1=0.666667, ROC-AUC=0.959324
+  morphology majority_baseline: accuracy=0.939163, balanced accuracy=0.500000, F1=0.000000
+Mean ± sample SD across seeds:
+  redshift linear_probe: mse=0.003679 ± 0.000318, mae=0.046551 ± 0.000716, r2=0.453774 ± 0.052099
+  redshift mean_baseline: mse=0.006759 ± 0.000215, mae=0.066574 ± 0.000847, r2=-0.002396 ± 0.001648
+  stellar_mass linear_probe: mse=0.303631 ± 0.040944, mae=0.420346 ± 0.023299, r2=0.029460 ± 0.205960
+  stellar_mass ridge_probe: mse=0.209419 ± 0.049822, mae=0.345928 ± 0.037787, r2=0.331120 ± 0.210212
+  stellar_mass mean_baseline: mse=0.323020 ± 0.042955, mae=0.449468 ± 0.019207, r2=-0.012054 ± 0.010303
+  morphology logistic_probe: accuracy=0.964639 ± 0.009275, balanced_accuracy=0.802897 ± 0.049084, f1_featured_or_disk=0.679317 ± 0.089652, roc_auc=0.950101 ± 0.022849
+  morphology majority_baseline: accuracy=0.939163 ± 0.000000, balanced_accuracy=0.500000 ± 0.000000, f1_featured_or_disk=0.000000 ± 0.000000
+Ridge lower MSE than OLS on 5 of 5 splits
+Runtime: 16.51 s
+Saved: outputs/a6_results.json
+Saved: outputs/a6_stellar_mass_mse_by_seed.png
+Saved: outputs/a6_split_stability.png
+=== ASSIGNMENT 6 VALIDATION COMPLETE ===
+ASSIGNMENT 6 WORKFLOW COMPLETED SUCCESSFULLY
+Finished: Sun Dec  6 08:00:24 PM EST 2026
+---------------------------------------
+Begin Slurm Epilog: Dec-06-2026 20:00:26
+Job ID:        7601032
+User ID:       bak8
+Account:       ece
+Job name:      astropt-a6
+Resources:     cpu=4,mem=16G,node=1
+Rsrc Used:     cput=00:05:04,vmem=0,walltime=00:01:16,mem=358036K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-004-15-2
+---------------------------------------

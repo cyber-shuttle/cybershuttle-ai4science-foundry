@@ -1,0 +1,784 @@
+{
+  "timestamp_utc": "2026-12-09T06:58:44.101050+00:00",
+  "python": "3.12.16",
+  "platform": "macOS-14.4.1-arm64-arm-64bit",
+  "numpy": "2.3.5",
+  "scan_sha256": "2a60b1f38e3d402674e4281e150401e5c88342a229cfec0719bbec6cd784b948",
+  "script_sha256": "b3c59b6ada7dca5bef0c897b22adc69755dcf99873656963e0c4bcc9d62761b6",
+  "fits": [
+    {
+      "material": "LiMnO2",
+      "mode": "frozen",
+      "points": 5,
+      "model": "quadratic",
+      "first_index": 6,
+      "last_index": 10,
+      "volume_A3_atom": 9.703671174035989,
+      "stiffness_GPa": 125.89831782432076,
+      "fit_rmse_meV_atom": 0.03560452638978358,
+      "interior_loo_rmse_meV_atom": 0.06881003658931426
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "frozen",
+      "points": 5,
+      "model": "birch-murnaghan",
+      "first_index": 6,
+      "last_index": 10,
+      "volume_A3_atom": 9.698350085233187,
+      "stiffness_GPa": 125.33477172447897,
+      "fit_rmse_meV_atom": 0.0163595758959221,
+      "interior_loo_rmse_meV_atom": 0.06920719503789745
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "frozen",
+      "points": 9,
+      "model": "quadratic",
+      "first_index": 4,
+      "last_index": 12,
+      "volume_A3_atom": 9.718073517534743,
+      "stiffness_GPa": 133.3097511965412,
+      "fit_rmse_meV_atom": 0.35685773931350206,
+      "interior_loo_rmse_meV_atom": 0.41061556305947305
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "frozen",
+      "points": 9,
+      "model": "birch-murnaghan",
+      "first_index": 4,
+      "last_index": 12,
+      "volume_A3_atom": 9.692970450239216,
+      "stiffness_GPa": 131.54746041347673,
+      "fit_rmse_meV_atom": 0.13371874408857365,
+      "interior_loo_rmse_meV_atom": 0.20685028004080858
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "frozen",
+      "points": 13,
+      "model": "quadratic",
+      "first_index": 2,
+      "last_index": 14,
+      "volume_A3_atom": 9.744642666306943,
+      "stiffness_GPa": 144.21684821428292,
+      "fit_rmse_meV_atom": 1.2164762087899728,
+      "interior_loo_rmse_meV_atom": 1.2111126068703564
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "frozen",
+      "points": 13,
+      "model": "birch-murnaghan",
+      "first_index": 2,
+      "last_index": 14,
+      "volume_A3_atom": 9.689923847869254,
+      "stiffness_GPa": 140.20760647314063,
+      "fit_rmse_meV_atom": 0.35265672309580515,
+      "interior_loo_rmse_meV_atom": 0.4425106444332659
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "frozen",
+      "points": 17,
+      "model": "quadratic",
+      "first_index": 0,
+      "last_index": 16,
+      "volume_A3_atom": 9.778089996064494,
+      "stiffness_GPa": 151.21056539436643,
+      "fit_rmse_meV_atom": 2.624066143927917,
+      "interior_loo_rmse_meV_atom": 2.4917346193851695
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "frozen",
+      "points": 17,
+      "model": "birch-murnaghan",
+      "first_index": 0,
+      "last_index": 16,
+      "volume_A3_atom": 9.69122506129994,
+      "stiffness_GPa": 144.51669186052936,
+      "fit_rmse_meV_atom": 0.4813867327838491,
+      "interior_loo_rmse_meV_atom": 0.5680603695444238
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "relaxed",
+      "points": 5,
+      "model": "quadratic",
+      "first_index": 6,
+      "last_index": 10,
+      "volume_A3_atom": 9.718588784477927,
+      "stiffness_GPa": 87.58846278942283,
+      "fit_rmse_meV_atom": 0.02621705037271013,
+      "interior_loo_rmse_meV_atom": 0.05505068030629952
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "relaxed",
+      "points": 5,
+      "model": "birch-murnaghan",
+      "first_index": 6,
+      "last_index": 10,
+      "volume_A3_atom": 9.71464240697958,
+      "stiffness_GPa": 86.85530529018877,
+      "fit_rmse_meV_atom": 0.02004050375789643,
+      "interior_loo_rmse_meV_atom": 0.08477891242749644
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "relaxed",
+      "points": 9,
+      "model": "quadratic",
+      "first_index": 4,
+      "last_index": 12,
+      "volume_A3_atom": 9.727935878860578,
+      "stiffness_GPa": 88.33959165603893,
+      "fit_rmse_meV_atom": 0.1375995256395376,
+      "interior_loo_rmse_meV_atom": 0.1538610570985899
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "relaxed",
+      "points": 9,
+      "model": "birch-murnaghan",
+      "first_index": 4,
+      "last_index": 12,
+      "volume_A3_atom": 9.712697746365905,
+      "stiffness_GPa": 87.2379038366157,
+      "fit_rmse_meV_atom": 0.026158114384818597,
+      "interior_loo_rmse_meV_atom": 0.04295497464393433
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "relaxed",
+      "points": 13,
+      "model": "quadratic",
+      "first_index": 2,
+      "last_index": 14,
+      "volume_A3_atom": 9.75140216844605,
+      "stiffness_GPa": 92.9847017544616,
+      "fit_rmse_meV_atom": 0.6927164996450481,
+      "interior_loo_rmse_meV_atom": 0.6567845074253535
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "relaxed",
+      "points": 13,
+      "model": "birch-murnaghan",
+      "first_index": 2,
+      "last_index": 14,
+      "volume_A3_atom": 9.702715898190034,
+      "stiffness_GPa": 90.1809507700434,
+      "fit_rmse_meV_atom": 0.17128021362759632,
+      "interior_loo_rmse_meV_atom": 0.21189340847114846
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "relaxed",
+      "points": 17,
+      "model": "quadratic",
+      "first_index": 0,
+      "last_index": 16,
+      "volume_A3_atom": 9.788539574155786,
+      "stiffness_GPa": 98.85227826792435,
+      "fit_rmse_meV_atom": 1.9051268142385516,
+      "interior_loo_rmse_meV_atom": 1.756232629882139
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "relaxed",
+      "points": 17,
+      "model": "birch-murnaghan",
+      "first_index": 0,
+      "last_index": 16,
+      "volume_A3_atom": 9.692477174399292,
+      "stiffness_GPa": 93.64667487793737,
+      "fit_rmse_meV_atom": 0.38878802744090185,
+      "interior_loo_rmse_meV_atom": 0.4343338427847194
+    },
+    {
+      "material": "Si",
+      "mode": "frozen",
+      "points": 5,
+      "model": "quadratic",
+      "first_index": 7,
+      "last_index": 11,
+      "volume_A3_atom": 20.448231168159435,
+      "stiffness_GPa": 85.9589851415642,
+      "fit_rmse_meV_atom": 0.34791694209769286,
+      "interior_loo_rmse_meV_atom": 0.6428092068967024
+    },
+    {
+      "material": "Si",
+      "mode": "frozen",
+      "points": 5,
+      "model": "birch-murnaghan",
+      "first_index": 7,
+      "last_index": 11,
+      "volume_A3_atom": 20.364030566791467,
+      "stiffness_GPa": 75.9748384511663,
+      "fit_rmse_meV_atom": 0.042287828932679294,
+      "interior_loo_rmse_meV_atom": 0.17888293518420695
+    },
+    {
+      "material": "Si",
+      "mode": "frozen",
+      "points": 9,
+      "model": "quadratic",
+      "first_index": 5,
+      "last_index": 13,
+      "volume_A3_atom": 20.51726164345315,
+      "stiffness_GPa": 85.10037940023426,
+      "fit_rmse_meV_atom": 0.7358010632913858,
+      "interior_loo_rmse_meV_atom": 0.9104043570066553
+    },
+    {
+      "material": "Si",
+      "mode": "frozen",
+      "points": 9,
+      "model": "birch-murnaghan",
+      "first_index": 5,
+      "last_index": 13,
+      "volume_A3_atom": 20.44182881494862,
+      "stiffness_GPa": 78.12794656191049,
+      "fit_rmse_meV_atom": 0.2684695609124542,
+      "interior_loo_rmse_meV_atom": 0.43295009188588485
+    },
+    {
+      "material": "Si",
+      "mode": "frozen",
+      "points": 13,
+      "model": "quadratic",
+      "first_index": 3,
+      "last_index": 15,
+      "volume_A3_atom": 20.61222943041705,
+      "stiffness_GPa": 79.98070335083956,
+      "fit_rmse_meV_atom": 1.8893351495830946,
+      "interior_loo_rmse_meV_atom": 1.8705787314823916
+    },
+    {
+      "material": "Si",
+      "mode": "frozen",
+      "points": 13,
+      "model": "birch-murnaghan",
+      "first_index": 3,
+      "last_index": 15,
+      "volume_A3_atom": 20.470973439221883,
+      "stiffness_GPa": 71.58776765332635,
+      "fit_rmse_meV_atom": 0.5810265223155006,
+      "interior_loo_rmse_meV_atom": 0.761886696324918
+    },
+    {
+      "material": "Si",
+      "mode": "frozen",
+      "points": 17,
+      "model": "quadratic",
+      "first_index": 0,
+      "last_index": 16,
+      "volume_A3_atom": 20.661343790490577,
+      "stiffness_GPa": 92.10858383318175,
+      "fit_rmse_meV_atom": 4.525513244279599,
+      "interior_loo_rmse_meV_atom": 4.24796768951512
+    },
+    {
+      "material": "Si",
+      "mode": "frozen",
+      "points": 17,
+      "model": "birch-murnaghan",
+      "first_index": 0,
+      "last_index": 16,
+      "volume_A3_atom": 20.479915646346406,
+      "stiffness_GPa": 70.94602798290263,
+      "fit_rmse_meV_atom": 0.5456643313234096,
+      "interior_loo_rmse_meV_atom": 0.671869127138769
+    },
+    {
+      "material": "Si",
+      "mode": "relaxed",
+      "points": 5,
+      "model": "quadratic",
+      "first_index": 7,
+      "last_index": 11,
+      "volume_A3_atom": 20.448231168159435,
+      "stiffness_GPa": 85.9589851415642,
+      "fit_rmse_meV_atom": 0.34791694209769286,
+      "interior_loo_rmse_meV_atom": 0.6428092068967024
+    },
+    {
+      "material": "Si",
+      "mode": "relaxed",
+      "points": 5,
+      "model": "birch-murnaghan",
+      "first_index": 7,
+      "last_index": 11,
+      "volume_A3_atom": 20.364030566791467,
+      "stiffness_GPa": 75.9748384511663,
+      "fit_rmse_meV_atom": 0.042287828932679294,
+      "interior_loo_rmse_meV_atom": 0.17888293518420695
+    },
+    {
+      "material": "Si",
+      "mode": "relaxed",
+      "points": 9,
+      "model": "quadratic",
+      "first_index": 5,
+      "last_index": 13,
+      "volume_A3_atom": 20.51726164345315,
+      "stiffness_GPa": 85.10037940023426,
+      "fit_rmse_meV_atom": 0.7358010632913858,
+      "interior_loo_rmse_meV_atom": 0.9104043570066553
+    },
+    {
+      "material": "Si",
+      "mode": "relaxed",
+      "points": 9,
+      "model": "birch-murnaghan",
+      "first_index": 5,
+      "last_index": 13,
+      "volume_A3_atom": 20.44182881494862,
+      "stiffness_GPa": 78.12794656191049,
+      "fit_rmse_meV_atom": 0.2684695609124542,
+      "interior_loo_rmse_meV_atom": 0.43295009188588485
+    },
+    {
+      "material": "Si",
+      "mode": "relaxed",
+      "points": 13,
+      "model": "quadratic",
+      "first_index": 3,
+      "last_index": 15,
+      "volume_A3_atom": 20.61222943041705,
+      "stiffness_GPa": 79.98070335083956,
+      "fit_rmse_meV_atom": 1.8893351495830946,
+      "interior_loo_rmse_meV_atom": 1.8705787314823916
+    },
+    {
+      "material": "Si",
+      "mode": "relaxed",
+      "points": 13,
+      "model": "birch-murnaghan",
+      "first_index": 3,
+      "last_index": 15,
+      "volume_A3_atom": 20.470973439221883,
+      "stiffness_GPa": 71.58776765332635,
+      "fit_rmse_meV_atom": 0.5810265223155006,
+      "interior_loo_rmse_meV_atom": 0.761886696324918
+    },
+    {
+      "material": "Si",
+      "mode": "relaxed",
+      "points": 17,
+      "model": "quadratic",
+      "first_index": 0,
+      "last_index": 16,
+      "volume_A3_atom": 20.661343790490577,
+      "stiffness_GPa": 92.10858383318175,
+      "fit_rmse_meV_atom": 4.525513244279599,
+      "interior_loo_rmse_meV_atom": 4.24796768951512
+    },
+    {
+      "material": "Si",
+      "mode": "relaxed",
+      "points": 17,
+      "model": "birch-murnaghan",
+      "first_index": 0,
+      "last_index": 16,
+      "volume_A3_atom": 20.479915646346406,
+      "stiffness_GPa": 70.94602798290263,
+      "fit_rmse_meV_atom": 0.5456643313234096,
+      "interior_loo_rmse_meV_atom": 0.671869127138769
+    }
+  ],
+  "stress_analysis": [
+    {
+      "material": "LiMnO2",
+      "mode": "frozen",
+      "zero_pressure_volume_A3_atom": 9.698046792989878,
+      "zero_pressure_von_mises_GPa": 0.4191502548525788,
+      "pressure_bracket_GPa": [
+        0.0628294696410497,
+        -1.785739501317342
+      ],
+      "points": [
+        {
+          "volume_A3_atom": 8.52993242640085,
+          "pressure_GPa": 25.150588353474934,
+          "von_mises_GPa": 17.41907744898331
+        },
+        {
+          "volume_A3_atom": 8.67532900185086,
+          "pressure_GPa": 21.13682810465495,
+          "von_mises_GPa": 15.262543666248103
+        },
+        {
+          "volume_A3_atom": 8.82072557730088,
+          "pressure_GPa": 17.20673370361328,
+          "von_mises_GPa": 12.559260823042962
+        },
+        {
+          "volume_A3_atom": 8.966122152750886,
+          "pressure_GPa": 13.801474889119467,
+          "von_mises_GPa": 10.699626635823583
+        },
+        {
+          "volume_A3_atom": 9.111518728200904,
+          "pressure_GPa": 10.354067325592041,
+          "von_mises_GPa": 8.299745076806328
+        },
+        {
+          "volume_A3_atom": 9.256915303650926,
+          "pressure_GPa": 6.784283876419067,
+          "von_mises_GPa": 5.489537541093641
+        },
+        {
+          "volume_A3_atom": 9.402311879100933,
+          "pressure_GPa": 4.005374948183696,
+          "von_mises_GPa": 3.2989006077063774
+        },
+        {
+          "volume_A3_atom": 9.547708454550946,
+          "pressure_GPa": 2.0334547559420266,
+          "von_mises_GPa": 1.7823561034009578
+        },
+        {
+          "volume_A3_atom": 9.693105030000957,
+          "pressure_GPa": 0.0628294696410497,
+          "von_mises_GPa": 0.4614337044505304
+        },
+        {
+          "volume_A3_atom": 9.838501605450974,
+          "pressure_GPa": -1.785739501317342,
+          "von_mises_GPa": 0.8152635060202694
+        },
+        {
+          "volume_A3_atom": 9.983898180900983,
+          "pressure_GPa": -3.3836309909820557,
+          "von_mises_GPa": 1.929964720379165
+        },
+        {
+          "volume_A3_atom": 10.129294756351005,
+          "pressure_GPa": -5.3211197058359785,
+          "von_mises_GPa": 3.048374163791755
+        },
+        {
+          "volume_A3_atom": 10.274691331801018,
+          "pressure_GPa": -7.124983151753743,
+          "von_mises_GPa": 4.198547926714061
+        },
+        {
+          "volume_A3_atom": 10.42008790725104,
+          "pressure_GPa": -8.980507691701254,
+          "von_mises_GPa": 5.29715828202036
+        },
+        {
+          "volume_A3_atom": 10.565484482701056,
+          "pressure_GPa": -10.73026212056478,
+          "von_mises_GPa": 6.395155160289173
+        },
+        {
+          "volume_A3_atom": 10.710881058151058,
+          "pressure_GPa": -12.089403947194418,
+          "von_mises_GPa": 7.248615589570494
+        },
+        {
+          "volume_A3_atom": 10.856277633601074,
+          "pressure_GPa": -13.206579208374023,
+          "von_mises_GPa": 7.704615995954214
+        }
+      ]
+    },
+    {
+      "material": "LiMnO2",
+      "mode": "relaxed",
+      "zero_pressure_volume_A3_atom": 9.718482852013425,
+      "zero_pressure_von_mises_GPa": 0.41357018207613333,
+      "pressure_bracket_GPa": [
+        0.25703097383181256,
+        -1.2155707081158955
+      ],
+      "points": [
+        {
+          "volume_A3_atom": 8.52993242640085,
+          "pressure_GPa": 17.701690991719563,
+          "von_mises_GPa": 11.536905992026036
+        },
+        {
+          "volume_A3_atom": 8.67532900185086,
+          "pressure_GPa": 14.664592425028482,
+          "von_mises_GPa": 9.810401016242254
+        },
+        {
+          "volume_A3_atom": 8.82072557730088,
+          "pressure_GPa": 11.679699261983236,
+          "von_mises_GPa": 8.044719246306212
+        },
+        {
+          "volume_A3_atom": 8.966122152750886,
+          "pressure_GPa": 8.749141534169516,
+          "von_mises_GPa": 5.972082694176191
+        },
+        {
+          "volume_A3_atom": 9.111518728200904,
+          "pressure_GPa": 6.425830761591594,
+          "von_mises_GPa": 4.350925789815869
+        },
+        {
+          "volume_A3_atom": 9.256915303650926,
+          "pressure_GPa": 4.34142525990804,
+          "von_mises_GPa": 2.9754141015133215
+        },
+        {
+          "volume_A3_atom": 9.402311879100933,
+          "pressure_GPa": 2.88145645459493,
+          "von_mises_GPa": 1.9923386732255135
+        },
+        {
+          "volume_A3_atom": 9.547708454550946,
+          "pressure_GPa": 1.4710449576377869,
+          "von_mises_GPa": 1.1329598638978373
+        },
+        {
+          "volume_A3_atom": 9.693105030000957,
+          "pressure_GPa": 0.25703097383181256,
+          "von_mises_GPa": 0.5225225605008642
+        },
+        {
+          "volume_A3_atom": 9.838501605450974,
+          "pressure_GPa": -1.2155707081158955,
+          "von_mises_GPa": 0.44651335342331416
+        },
+        {
+          "volume_A3_atom": 9.983898180900983,
+          "pressure_GPa": -2.370246410369873,
+          "von_mises_GPa": 1.0990927895472702
+        },
+        {
+          "volume_A3_atom": 10.129294756351005,
+          "pressure_GPa": -3.542480230331421,
+          "von_mises_GPa": 1.819399364892514
+        },
+        {
+          "volume_A3_atom": 10.274691331801018,
+          "pressure_GPa": -4.720916112263997,
+          "von_mises_GPa": 2.7869626315988336
+        },
+        {
+          "volume_A3_atom": 10.42008790725104,
+          "pressure_GPa": -5.69212277730306,
+          "von_mises_GPa": 3.414497485242613
+        },
+        {
+          "volume_A3_atom": 10.565484482701056,
+          "pressure_GPa": -6.663272380828857,
+          "von_mises_GPa": 4.008941626635443
+        },
+        {
+          "volume_A3_atom": 10.710881058151058,
+          "pressure_GPa": -7.755393822987874,
+          "von_mises_GPa": 4.690532755257506
+        },
+        {
+          "volume_A3_atom": 10.856277633601074,
+          "pressure_GPa": -8.716257254282633,
+          "von_mises_GPa": 5.123125336051351
+        }
+      ]
+    },
+    {
+      "material": "Si",
+      "mode": "frozen",
+      "zero_pressure_volume_A3_atom": 20.388827254236833,
+      "zero_pressure_von_mises_GPa": 1.3789154736338713e-05,
+      "pressure_bracket_GPa": [
+        0.18625899155934653,
+        -0.5517949859301249
+      ],
+      "points": [
+        {
+          "volume_A3_atom": 17.61133077000001,
+          "pressure_GPa": 18.816425323486328,
+          "von_mises_GPa": 1.214264932924884e-05
+        },
+        {
+          "volume_A3_atom": 17.911523908125,
+          "pressure_GPa": 14.396282831827799,
+          "von_mises_GPa": 8.651153860808065e-06
+        },
+        {
+          "volume_A3_atom": 18.211717046249998,
+          "pressure_GPa": 13.120893478393555,
+          "von_mises_GPa": 6.48836652180973e-06
+        },
+        {
+          "volume_A3_atom": 18.51191018437501,
+          "pressure_GPa": 10.302369753519693,
+          "von_mises_GPa": 5.9711213176189766e-06
+        },
+        {
+          "volume_A3_atom": 18.8121033225,
+          "pressure_GPa": 7.940361658732097,
+          "von_mises_GPa": 1.1667547933110048e-05
+        },
+        {
+          "volume_A3_atom": 19.112296460625004,
+          "pressure_GPa": 6.072766145070394,
+          "von_mises_GPa": 1.599050509585399e-05
+        },
+        {
+          "volume_A3_atom": 19.412489598750003,
+          "pressure_GPa": 5.057215213775635,
+          "von_mises_GPa": 1.533907671208389e-05
+        },
+        {
+          "volume_A3_atom": 19.712682736875003,
+          "pressure_GPa": 3.710258642832438,
+          "von_mises_GPa": 5.786802693211251e-06
+        },
+        {
+          "volume_A3_atom": 20.012875874999995,
+          "pressure_GPa": 1.698500633239746,
+          "von_mises_GPa": 6.342613874687594e-05
+        },
+        {
+          "volume_A3_atom": 20.313069013125,
+          "pressure_GPa": 0.18625899155934653,
+          "von_mises_GPa": 1.9546170348301924e-05
+        },
+        {
+          "volume_A3_atom": 20.613262151249987,
+          "pressure_GPa": -0.5517949859301249,
+          "von_mises_GPa": 2.409384439263218e-05
+        },
+        {
+          "volume_A3_atom": 20.913455289375,
+          "pressure_GPa": -1.4605413675308228,
+          "von_mises_GPa": 1.0237552214567276e-05
+        },
+        {
+          "volume_A3_atom": 21.2136484275,
+          "pressure_GPa": -2.5245370070139566,
+          "von_mises_GPa": 1.1894306270491248e-05
+        },
+        {
+          "volume_A3_atom": 21.513841565624993,
+          "pressure_GPa": -2.994845469792684,
+          "von_mises_GPa": 4.958704222488081e-06
+        },
+        {
+          "volume_A3_atom": 21.81403470375,
+          "pressure_GPa": -2.8395260175069175,
+          "von_mises_GPa": 2.39351854890629e-05
+        },
+        {
+          "volume_A3_atom": 22.114227841874992,
+          "pressure_GPa": -3.945564349492391,
+          "von_mises_GPa": 2.8433064396340064e-05
+        },
+        {
+          "volume_A3_atom": 22.414420979999996,
+          "pressure_GPa": -4.484612623850505,
+          "von_mises_GPa": 1.6789434663094364e-05
+        }
+      ]
+    },
+    {
+      "material": "Si",
+      "mode": "relaxed",
+      "zero_pressure_volume_A3_atom": 20.388827254236833,
+      "zero_pressure_von_mises_GPa": 1.3789154736338713e-05,
+      "pressure_bracket_GPa": [
+        0.18625899155934653,
+        -0.5517949859301249
+      ],
+      "points": [
+        {
+          "volume_A3_atom": 17.61133077000001,
+          "pressure_GPa": 18.816425323486328,
+          "von_mises_GPa": 1.214264932924884e-05
+        },
+        {
+          "volume_A3_atom": 17.911523908125,
+          "pressure_GPa": 14.396282831827799,
+          "von_mises_GPa": 8.651153860808065e-06
+        },
+        {
+          "volume_A3_atom": 18.211717046249998,
+          "pressure_GPa": 13.120893478393555,
+          "von_mises_GPa": 6.48836652180973e-06
+        },
+        {
+          "volume_A3_atom": 18.51191018437501,
+          "pressure_GPa": 10.302369753519693,
+          "von_mises_GPa": 5.9711213176189766e-06
+        },
+        {
+          "volume_A3_atom": 18.8121033225,
+          "pressure_GPa": 7.940361658732097,
+          "von_mises_GPa": 1.1667547933110048e-05
+        },
+        {
+          "volume_A3_atom": 19.112296460625004,
+          "pressure_GPa": 6.072766145070394,
+          "von_mises_GPa": 1.599050509585399e-05
+        },
+        {
+          "volume_A3_atom": 19.412489598750003,
+          "pressure_GPa": 5.057215213775635,
+          "von_mises_GPa": 1.533907671208389e-05
+        },
+        {
+          "volume_A3_atom": 19.712682736875003,
+          "pressure_GPa": 3.710258642832438,
+          "von_mises_GPa": 5.786802693211251e-06
+        },
+        {
+          "volume_A3_atom": 20.012875874999995,
+          "pressure_GPa": 1.698500633239746,
+          "von_mises_GPa": 6.342613874687594e-05
+        },
+        {
+          "volume_A3_atom": 20.313069013125,
+          "pressure_GPa": 0.18625899155934653,
+          "von_mises_GPa": 1.9546170348301924e-05
+        },
+        {
+          "volume_A3_atom": 20.613262151249987,
+          "pressure_GPa": -0.5517949859301249,
+          "von_mises_GPa": 2.409384439263218e-05
+        },
+        {
+          "volume_A3_atom": 20.913455289375,
+          "pressure_GPa": -1.4605413675308228,
+          "von_mises_GPa": 1.0237552214567276e-05
+        },
+        {
+          "volume_A3_atom": 21.2136484275,
+          "pressure_GPa": -2.5245370070139566,
+          "von_mises_GPa": 1.1894306270491248e-05
+        },
+        {
+          "volume_A3_atom": 21.513841565624993,
+          "pressure_GPa": -2.994845469792684,
+          "von_mises_GPa": 4.958704222488081e-06
+        },
+        {
+          "volume_A3_atom": 21.81403470375,
+          "pressure_GPa": -2.8395260175069175,
+          "von_mises_GPa": 2.39351854890629e-05
+        },
+        {
+          "volume_A3_atom": 22.114227841874992,
+          "pressure_GPa": -3.945564349492391,
+          "von_mises_GPa": 2.8433064396340064e-05
+        },
+        {
+          "volume_A3_atom": 22.414420979999996,
+          "pressure_GPa": -4.484612623850505,
+          "von_mises_GPa": 1.6789434663094364e-05
+        }
+      ]
+    }
+  ]
+}

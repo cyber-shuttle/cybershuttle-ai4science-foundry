@@ -1,0 +1,8 @@
+test_boundary_minimum_not_extrapolated (test_analysis.FitChecks.test_boundary_minimum_not_extrapolated) ... ok
+test_known_quadratic_stiffness_and_minimum (test_analysis.FitChecks.test_known_quadratic_stiffness_and_minimum) ... ok
+test_recovers_synthetic_volume_and_stiffness (test_compare_eos.BirchMurnaghanTest.test_recovers_synthetic_volume_and_stiffness) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.040s
+
+OK

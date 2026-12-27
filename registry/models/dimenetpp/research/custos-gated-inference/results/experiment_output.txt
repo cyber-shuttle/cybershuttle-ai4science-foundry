@@ -1,0 +1,33 @@
+﻿== Experiment 1: access control ==
+1. no token                        HTTP 401  {"detail": "missing bearer token"}
+2. researcher (no role)            HTTP 403  {"detail": "user 'researcher' lacks role 'dimenet-user'"}
+3. pi (has role)                   HTTP 200  {"user": "pi", "molecule_index": 0, "num_atoms": 16, "predicted_U0_eV": -71.2763, "actual_U0_eV": -71.2675, "abs_error_eV": 0.0087, "auth_ms": 0.67, "inference_ms": 37.74, "latency_ms": 39.8}
+4. pi token, tampered              HTTP 401  {"detail": "invalid token: InvalidSignatureError: Signature verification failed"}
+5. pi, out-of-range molecule       HTTP 400  {"detail": "index must be between 0 and 10830"}
+
+== Experiment 2: authorized inference on QM9 test molecules 0-9 ==
+pi, molecule 0                     HTTP 200  {"user": "pi", "molecule_index": 0, "num_atoms": 16, "predicted_U0_eV": -71.2763, "actual_U0_eV": -71.2675, "abs_error_eV": 0.0087, "auth_ms": 0.15, "inference_ms": 32.21, "latency_ms": 32.4}
+pi, molecule 1                     HTTP 200  {"user": "pi", "molecule_index": 1, "num_atoms": 13, "predicted_U0_eV": -59.2943, "actual_U0_eV": -59.2969, "abs_error_eV": 0.0025, "auth_ms": 0.21, "inference_ms": 27.7, "latency_ms": 28.1}
+pi, molecule 2                     HTTP 200  {"user": "pi", "molecule_index": 2, "num_atoms": 16, "predicted_U0_eV": -74.2186, "actual_U0_eV": -74.2218, "abs_error_eV": 0.0032, "auth_ms": 0.2, "inference_ms": 31.8, "latency_ms": 32.2}
+pi, molecule 3                     HTTP 200  {"user": "pi", "molecule_index": 3, "num_atoms": 16, "predicted_U0_eV": -66.3985, "actual_U0_eV": -66.3992, "abs_error_eV": 0.0007, "auth_ms": 0.25, "inference_ms": 31.03, "latency_ms": 31.5}
+pi, molecule 4                     HTTP 200  {"user": "pi", "molecule_index": 4, "num_atoms": 18, "predicted_U0_eV": -73.2876, "actual_U0_eV": -73.2682, "abs_error_eV": 0.0194, "auth_ms": 0.21, "inference_ms": 56.12, "latency_ms": 56.5}
+pi, molecule 5                     HTTP 200  {"user": "pi", "molecule_index": 5, "num_atoms": 13, "predicted_U0_eV": -60.8003, "actual_U0_eV": -60.7959, "abs_error_eV": 0.0043, "auth_ms": 0.22, "inference_ms": 28.46, "latency_ms": 28.9}
+pi, molecule 6                     HTTP 200  {"user": "pi", "molecule_index": 6, "num_atoms": 17, "predicted_U0_eV": -67.0493, "actual_U0_eV": -67.0445, "abs_error_eV": 0.0048, "auth_ms": 0.22, "inference_ms": 32.5, "latency_ms": 32.9}
+pi, molecule 7                     HTTP 200  {"user": "pi", "molecule_index": 7, "num_atoms": 17, "predicted_U0_eV": -72.6769, "actual_U0_eV": -72.6796, "abs_error_eV": 0.0027, "auth_ms": 0.23, "inference_ms": 56.05, "latency_ms": 56.5}
+pi, molecule 8                     HTTP 200  {"user": "pi", "molecule_index": 8, "num_atoms": 17, "predicted_U0_eV": -73.8388, "actual_U0_eV": -73.8306, "abs_error_eV": 0.0081, "auth_ms": 0.23, "inference_ms": 32.14, "latency_ms": 32.6}
+pi, molecule 9                     HTTP 200  {"user": "pi", "molecule_index": 9, "num_atoms": 17, "predicted_U0_eV": -72.7641, "actual_U0_eV": -72.7661, "abs_error_eV": 0.002, "auth_ms": 0.22, "inference_ms": 29.93, "latency_ms": 30.4}
+MAE over 10 molecules: 5.6 meV
+
+== Experiment 3: 1000 authorized requests (QM9 test molecules 0-999) ==
+  250/1000 done
+  500/1000 done
+  750/1000 done
+  1000/1000 done
+
+Successful requests: 1000/1000  (failures: 0)  wall time: 45.1 s
+MAE: 5.63 meV   median abs error: 3.60 meV   max: 119.90 meV
+Auth check (token + role):  median 0.22 ms   p95 0.26 ms
+DimeNet++ inference:        median 48.11 ms   p95 57.56 ms
+Client round trip:          median 50.59 ms   p95 60.22 ms
+Auth share of server time:  0.52%
+Per-request results written to /data/results_benchmark.csv

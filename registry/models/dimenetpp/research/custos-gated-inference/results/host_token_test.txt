@@ -1,0 +1,14 @@
+PS C:\Users\fjfac\foundry\registry\models\dimenetpp\research\custos-gated-inference> $t = (Invoke-RestMethod -Method Post -Uri http://localhost:8081/realms/custos/protocol/openid-connect/token -Body @{grant_type="password"; client_id="dimenet-gateway"; username="pi@custos.local"; password="pi"}).access_token
+>> 
+PS C:\Users\fjfac\foundry\registry\models\dimenetpp\research\custos-gated-inference> Invoke-RestMethod -Method Post -Uri http://localhost:8090/predict -Headers @{Authorization="Bearer $t"} -ContentType "application/json" -Body '{"index": 0}'
+
+
+user            : pi
+molecule_index  : 0
+num_atoms       : 16
+predicted_U0_eV : -71.2763
+actual_U0_eV    : -71.2675
+abs_error_eV    : 0.0087
+auth_ms         : 0.3
+inference_ms    : 35.21
+latency_ms      : 35.6

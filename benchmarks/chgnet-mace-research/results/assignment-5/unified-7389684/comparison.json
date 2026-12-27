@@ -1,0 +1,93 @@
+{
+  "subset_sha256": "074b888bee51ee86e1a588ce4a87da43bbd0c91e77653858952abaf9f5769a87",
+  "paired_case_ids": [
+    "mp-753106/mp-1880278-0-0",
+    "mp-1207189/mp-1924346-0-0",
+    "mp-1031682/mp-1031682-0-0",
+    "mp-584674/mp-1878244-0-0",
+    "mp-755157/mp-1812853-0-0",
+    "mp-1179485/mp-1179485-0-0",
+    "mp-1202859/mp-1202859-0-0",
+    "mp-1225686/mp-1225686-0-1",
+    "mp-22081/mp-1777726-0-0",
+    "mp-1195172/mp-1883815-0-0",
+    "mp-1248478/mp-1248478-0-0",
+    "mp-642458/mp-1182044-0-2",
+    "mp-22703/mp-22703-0-0",
+    "mp-1048539/mp-1392681-0-0",
+    "mp-540937/mp-1369664-0-0",
+    "mp-16482/mp-1251787-1-1",
+    "mp-1274518/mp-1293773-0-0",
+    "mp-760172/mp-1101676-0-0",
+    "mp-1183441/mp-1869593-0-0",
+    "mp-983358/mp-1414466-0-0",
+    "mp-1035183/mp-1035183-0-0",
+    "mp-1222753/mp-1222753-0-0",
+    "mp-763655/mp-1821853-0-0",
+    "mp-9025/mp-1426415-0-0"
+  ],
+  "hardware": {
+    "gpu": "Quadro RTX 6000",
+    "device": "cuda",
+    "cuda_build": "12.4",
+    "cpu_threads": 4
+  },
+  "models": {
+    "chgnet": {
+      "requested": 24,
+      "successful": 24,
+      "failed": 0,
+      "success_rate": 1.0,
+      "mae": {
+        "energy_mev_per_atom": {
+          "mae": 23.818264115227695,
+          "count": 24
+        },
+        "force_mev_per_angstrom": {
+          "mae": 49.16199227842273,
+          "count": 1719
+        },
+        "stress_gpa": {
+          "mae": 0.2054213410251931,
+          "count": 216
+        }
+      },
+      "median_inference_ms": 41.062840493395925,
+      "p90_inference_ms": 50.22362852469087,
+      "initialization_seconds": 1.7255670549347997,
+      "torch_gpu_memory_bytes": {
+        "baseline_allocated": 18713600,
+        "peak_allocated": 613607424,
+        "peak_reserved": 964689920
+      }
+    },
+    "mace": {
+      "requested": 24,
+      "successful": 24,
+      "failed": 0,
+      "success_rate": 1.0,
+      "mae": {
+        "energy_mev_per_atom": {
+          "mae": null,
+          "count": 0
+        },
+        "force_mev_per_angstrom": {
+          "mae": 48.790860911719975,
+          "count": 1719
+        },
+        "stress_gpa": {
+          "mae": 0.2654757808381521,
+          "count": 216
+        }
+      },
+      "median_inference_ms": 30.30192293226719,
+      "p90_inference_ms": 33.21263957768679,
+      "initialization_seconds": 3.576811815146357,
+      "torch_gpu_memory_bytes": {
+        "baseline_allocated": 39989760,
+        "peak_allocated": 338586112,
+        "peak_reserved": 545259520
+      }
+    }
+  }
+}

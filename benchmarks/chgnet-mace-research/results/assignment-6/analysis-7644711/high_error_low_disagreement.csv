@@ -1,0 +1,3 @@
+cohort,material_id,frame_id,n_atoms,chgnet_dft_error_ev_per_angstrom,chgnet_component_mae_ev_per_angstrom,mace_dft_error_ev_per_angstrom,mace_component_mae_ev_per_angstrom,disagreement_ev_per_angstrom,top_quartile_chgnet,top_quartile_mace
+expanded-200,mp-1216316,mp-1216316-0-0,5,0.1511824188807231,0.05039425389328046,0.14252732447575714,0.047509140717025874,0.008655714583116455,True,True
+expanded-200,mp-1093870,mp-1093870-1-0,4,0.32630610732109233,0.14858080148260355,0.346482887743594,0.15776813684448535,0.020178214007485512,True,True

@@ -1,0 +1,37 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-22-2026 16:41:19
+Job ID:    7244356
+User ID:   sathelli3
+Account:   coc
+Job name:  dnabert2-1000
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+{'loss': 0.5842, 'learning_rate': 2.851578947368421e-05, 'epoch': 0.01}
+{'loss': 0.4346, 'learning_rate': 2.5421052631578948e-05, 'epoch': 0.02}
+{'eval_loss': 0.6925736665725708, 'eval_accuracy': 0.80625, 'eval_f1': 0.8032334127645305, 'eval_matthews_correlation': 0.6302334660718777, 'eval_precision': 0.8248422399088668, 'eval_recall': 0.8056823997614995, 'eval_runtime': 24.3889, 'eval_samples_per_second': 242.733, 'eval_steps_per_second': 60.683, 'epoch': 0.02}
+{'loss': 0.4262, 'learning_rate': 2.2263157894736843e-05, 'epoch': 0.03}
+{'loss': 0.3444, 'learning_rate': 1.9105263157894738e-05, 'epoch': 0.03}
+{'eval_loss': 0.3751053214073181, 'eval_accuracy': 0.8898648648648648, 'eval_f1': 0.8896214591183832, 'eval_matthews_correlation': 0.78402927700789, 'eval_precision': 0.893931724174813, 'eval_recall': 0.8901068824129101, 'eval_runtime': 23.7543, 'eval_samples_per_second': 249.218, 'eval_steps_per_second': 62.304, 'epoch': 0.03}
+{'loss': 0.3675, 'learning_rate': 1.5978947368421055e-05, 'epoch': 0.04}
+{'loss': 0.3308, 'learning_rate': 1.2821052631578947e-05, 'epoch': 0.05}
+{'eval_loss': 0.34338465332984924, 'eval_accuracy': 0.9087837837837838, 'eval_f1': 0.9085821900673727, 'eval_matthews_correlation': 0.8220530054190438, 'eval_precision': 0.9130365628993622, 'eval_recall': 0.9090262245640082, 'eval_runtime': 23.745, 'eval_samples_per_second': 249.316, 'eval_steps_per_second': 62.329, 'epoch': 0.05}
+{'loss': 0.3697, 'learning_rate': 9.663157894736842e-06, 'epoch': 0.06}
+{'loss': 0.385, 'learning_rate': 6.505263157894737e-06, 'epoch': 0.07}
+{'eval_loss': 0.32768115401268005, 'eval_accuracy': 0.9082770270270271, 'eval_f1': 0.9082756425143492, 'eval_matthews_correlation': 0.8166861158828005, 'eval_precision': 0.9083703957121678, 'eval_recall': 0.9083157220007204, 'eval_runtime': 23.934, 'eval_samples_per_second': 247.347, 'eval_steps_per_second': 61.837, 'epoch': 0.07}
+{'loss': 0.2406, 'learning_rate': 3.3473684210526317e-06, 'epoch': 0.08}
+{'loss': 0.3704, 'learning_rate': 2.2105263157894736e-07, 'epoch': 0.08}
+{'eval_loss': 0.3315433859825134, 'eval_accuracy': 0.9121621621621622, 'eval_f1': 0.9121144056662456, 'eval_matthews_correlation': 0.8256657683637767, 'eval_precision': 0.9133736514841913, 'eval_recall': 0.9122928243007628, 'eval_runtime': 24.0746, 'eval_samples_per_second': 245.902, 'eval_steps_per_second': 61.476, 'epoch': 0.08}
+{'train_runtime': 198.6844, 'train_samples_per_second': 20.132, 'train_steps_per_second': 5.033, 'train_loss': 0.385336519241333, 'epoch': 0.08}
+---------------------------------------
+Begin Slurm Epilog: Nov-22-2026 16:46:59
+Job ID:        7244356
+User ID:       sathelli3
+Account:       coc
+Job name:      dnabert2-1000
+Resources:     cpu=2,gres/gpu:v100=1,mem=32G,node=1
+Rsrc Used:     cput=00:11:20,vmem=0,walltime=00:05:40,mem=4937188K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-009-31-0
+---------------------------------------

@@ -1,0 +1,33 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-22-2026 17:21:45
+Job ID:    7244785
+User ID:   sathelli3
+Account:   coc
+Job name:  dnabert2-test
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+FINAL TEST RESULTS
+{
+  "test_loss": 0.29708462953567505,
+  "test_accuracy": 0.9128378378378378,
+  "test_f1": 0.9128334504601503,
+  "test_matthews_correlation": 0.8260172740673459,
+  "test_precision": 0.913089837168334,
+  "test_recall": 0.9129274528603388,
+  "test_runtime": 34.7946,
+  "test_samples_per_second": 170.141,
+  "test_steps_per_second": 42.535
+}
+---------------------------------------
+Begin Slurm Epilog: Nov-22-2026 17:23:58
+Job ID:        7244785
+User ID:       sathelli3
+Account:       coc
+Job name:      dnabert2-test
+Resources:     cpu=2,gres/gpu:v100=1,mem=32G,node=1
+Rsrc Used:     cput=00:04:26,vmem=0,walltime=00:02:13,mem=3136564K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-010-31-0
+---------------------------------------

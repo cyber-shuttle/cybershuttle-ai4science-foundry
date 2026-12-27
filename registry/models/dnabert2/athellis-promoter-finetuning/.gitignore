@@ -1,0 +1,17 @@
+# Downloaded dataset
+GUE/
+GUE_v2.zip
+
+# Trained model weights and checkpoints
+trial-*/
+smoke-output*/
+test-eval-output/
+
+# Model caches and temporary files
+.hf-cache/
+.pip-cache/
+.tmp/
+
+# Python-generated files
+__pycache__/
+*.pyc

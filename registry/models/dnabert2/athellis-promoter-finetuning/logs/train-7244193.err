@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/storage/ice1/9/0/sathelli3/cybershuttle-ai4science-foundry/registry/models/biology/dnabert2/finetuning/train.py", line 309, in <module>
+    train()
+  File "/storage/ice1/9/0/sathelli3/cybershuttle-ai4science-foundry/registry/models/biology/dnabert2/finetuning/train.py", line 232, in train
+    model_args, data_args, training_args = parser.parse_args_into_dataclasses()
+  File "/home/hice1/sathelli3/scratch/dnabert2/.conda-env/lib/python3.10/site-packages/transformers/hf_argparser.py", line 346, in parse_args_into_dataclasses
+    obj = dtype(**inputs)
+  File "<string>", line 117, in __init__
+  File "/home/hice1/sathelli3/scratch/dnabert2/.conda-env/lib/python3.10/site-packages/transformers/training_args.py", line 1232, in __post_init__
+    raise ValueError(
+ValueError: --load_best_model_at_end requires the save and eval strategy to match, but found
+- Evaluation strategy: steps
+- Save strategy: no

@@ -1,0 +1,27 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-22-2026 16:16:41
+Job ID:    7244117
+User ID:   sathelli3
+Account:   coc
+Job name:  dnabert2-v100
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+{'loss': 0.6793, 'learning_rate': 6.000000000000001e-07, 'epoch': 0.0}
+{'loss': 0.6272, 'learning_rate': 1.2000000000000002e-06, 'epoch': 0.0}
+{'loss': 0.6676, 'learning_rate': 1.8e-06, 'epoch': 0.0}
+{'loss': 0.687, 'learning_rate': 2.4000000000000003e-06, 'epoch': 0.0}
+{'loss': 0.6697, 'learning_rate': 3e-06, 'epoch': 0.0}
+{'train_runtime': 12.0512, 'train_samples_per_second': 1.66, 'train_steps_per_second': 0.415, 'train_loss': 0.666162109375, 'epoch': 0.0}
+---------------------------------------
+Begin Slurm Epilog: Nov-22-2026 16:19:40
+Job ID:        7244117
+User ID:       sathelli3
+Account:       coc
+Job name:      dnabert2-v100
+Resources:     cpu=2,gres/gpu:v100=1,mem=32G,node=1
+Rsrc Used:     cput=00:06:00,vmem=0,walltime=00:03:00,mem=4045528K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-011-31-0
+---------------------------------------

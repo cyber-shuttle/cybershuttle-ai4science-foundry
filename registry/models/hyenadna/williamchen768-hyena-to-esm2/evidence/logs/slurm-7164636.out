@@ -1,0 +1,29 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-18-2026 20:14:18
+Job ID:    7164636
+User ID:   wchen768
+Account:   coc
+Job name:  wrap
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+loaded 500 genes: HyenaDNA 256-d states, ESM-2 320-d vectors
+500 genes, 217429 codon-residue pairs, 485 families
+split 1/3: 400 train genes, 100 test genes, 175404 / 42025 residues
+split 2/3: 400 train genes, 100 test genes, 176795 / 40634 residues
+split 3/3: 400 train genes, 100 test genes, 178288 / 39141 residues
+
+Input features                               Residue R2     Residue cos     AA decode %         Gene R2    Gene top-1 %
+-----------------------------------------------------------------------------------------------------------------------
+HyenaDNA state at codon end             +0.138 +- 0.005 +0.410 +- 0.006    87.3% +- 0.2 +0.167 +- 0.009    17.7% +- 2.1
+Codon identity                          +0.237 +- 0.008 +0.548 +- 0.010   100.0% +- 0.0 +0.052 +- 0.010    24.7% +- 6.9
+Amino-acid identity                     +0.236 +- 0.009 +0.547 +- 0.011   100.0% +- 0.0 +0.047 +- 0.010    22.7% +- 4.8
+Codon + 2 preceding codons              +0.266 +- 0.009 +0.579 +- 0.010   100.0% +- 0.0 +0.097 +- 0.011    27.7% +- 3.7
+HyenaDNA + codon identity               +0.269 +- 0.010 +0.577 +- 0.011   100.0% +- 0.0 +0.187 +- 0.005    22.7% +- 3.1
+HyenaDNA + codon + 2 preceding codons   +0.282 +- 0.010 +0.592 +- 0.011   100.0% +- 0.0 +0.204 +- 0.004    26.3% +- 4.2
+Codon + shuffled HyenaDNA (control)     +0.236 +- 0.008 +0.546 +- 0.010   100.0% +- 0.0 +0.052 +- 0.010    23.7% +- 6.2
+HyenaDNA, shuffled pairs (control)      -0.000 +- 0.000 +0.004 +- 0.004     6.7% +- 0.6 -0.008 +- 0.005     1.3% +- 0.5
+Training mean (no input)                +0.000 +- 0.000 +0.000 +- 0.000     7.2% +- 0.1 -0.008 +- 0.005     1.0% +- 0.0
+(gene retrieval chance is about 1.0% top-1; always guessing the most common amino acid gives about 10.2%)
+
+Saved outputs/codon_run/codon_adapter_results.txt and codon_adapter_results.json

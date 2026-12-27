@@ -1,0 +1,26 @@
+{
+  "release": 46,
+  "seed": 0,
+  "counts": {
+    "transcripts": 111868,
+    "no_cds_field": 0,
+    "no_protein": 0,
+    "cds_not_multiple_of_3": 19455,
+    "no_start_codon": 5083,
+    "no_stop_codon": 5910,
+    "non_acgt": 0,
+    "internal_stop": 93,
+    "translation_mismatch": 1,
+    "translation_match": 81326,
+    "outside_length_range": 10702
+  },
+  "translation_match_rate_among_checked": 0.9999877039605543,
+  "genes_available_after_filters": 18610,
+  "genes_written": 2000,
+  "n_train": 1600,
+  "n_test": 400,
+  "cds_length_range": [
+    150,
+    3000
+  ]
+}

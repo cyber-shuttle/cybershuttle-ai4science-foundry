@@ -1,0 +1,36 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-18-2026 18:53:29
+Job ID:    7163710
+User ID:   wchen768
+Account:   coc
+Job name:  esm2-2000
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+torch: 2.5.1+cu121
+transformers: 5.17.0
+Device: cuda Tesla V100-PCIE-16GB
+Model: facebook/esm2_t6_8M_UR50D
+Model revision (commit SHA): c731040fcd8d73dceaa04b0a8e6329b345b0f5df
+Read 2000 proteins from data2000/genes_protein.fasta
+embedded 2000 proteins in 34.3s
+lm_head check: max diff over all proteins = 0.0
+d_model = 320
+Cosine similarity between mean embeddings: min 0.0382, mean 0.8391, max 1.000000
+Smallest distance between two different proteins: 0.003383
+PASS  lm_head reproduces logits from last_hidden_state
+PASS  repeat run gives the same embedding
+PASS  different proteins give different embeddings
+Saved outputs/run_7163710/esm2_embeddings.pt and outputs/run_7163710/esm2_embeddings_meta.json
+---------------------------------------
+Begin Slurm Epilog: Nov-18-2026 18:55:47
+Job ID:        7163710
+User ID:       wchen768
+Account:       coc
+Job name:      esm2-2000
+Resources:     cpu=4,gres/gpu:v100=1,mem=32G,node=1
+Rsrc Used:     cput=00:09:16,vmem=0,walltime=00:02:19,mem=1177032K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-011-32-0
+---------------------------------------

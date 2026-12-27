@@ -65,7 +65,6 @@ def test_bendr_inference():
         output_features = model.features_forward(dummy_eeg)
         print(f"Model forward output features shape: {output_features.shape}")
 
-    print("Smoke test execution completed successfully!")
 
 if __name__ == "__main__":
     test_bendr_inference()

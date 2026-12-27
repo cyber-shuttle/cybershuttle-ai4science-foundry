@@ -1,0 +1,23 @@
+{
+  "stage": "arms",
+  "verify_dir": "/home/hice1/bgong36/scratch/openfold-repro/plm-poc/verify",
+  "original_data": "/home/hice1/bgong36/scratch/openfold-repro/plm-poc/data",
+  "n": 2,
+  "n_failed": 0,
+  "comparisons": [
+    {
+      "comparison": "runs/msa_n1: predictions byte-identical to the original run",
+      "ok": true,
+      "identical": 109,
+      "expected": 109,
+      "differ": []
+    },
+    {
+      "comparison": "runs/soloseq_esm1b: predictions byte-identical to the original run",
+      "ok": true,
+      "identical": 181,
+      "expected": 181,
+      "differ": []
+    }
+  ]
+}

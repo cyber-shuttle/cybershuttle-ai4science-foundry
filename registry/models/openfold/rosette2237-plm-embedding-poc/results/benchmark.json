@@ -1,0 +1,506 @@
+{
+  "gpu_hours_all_jobs": 5.77,
+  "gpu_hours_final_jobs": 5.75,
+  "gpu_hours_by_type": {
+    "h100": 0.92,
+    "h200": 4.63,
+    "v100": 0.22
+  },
+  "cpu_job_wall_min": 7.6,
+  "steps": {
+    "setup_poc.sh [final]": {
+      "jobs": 1,
+      "wall_min": 2.9,
+      "gpu_hours": 0.0
+    },
+    "embed_and_fit.sh [failed]": {
+      "jobs": 1,
+      "wall_min": 0.3,
+      "gpu_hours": 0.01
+    },
+    "run_arm.sh tasks 0-9 [final]": {
+      "jobs": 10,
+      "wall_min": 232.3,
+      "gpu_hours": 3.87
+    },
+    "run_arm.sh tasks 10-17 [cancelled]": {
+      "jobs": 1,
+      "wall_min": 0.0,
+      "gpu_hours": 0.0
+    },
+    "embed_and_fit.sh [final]": {
+      "jobs": 1,
+      "wall_min": 13.1,
+      "gpu_hours": 0.22
+    },
+    "run_arm.sh tasks 10-17 [final]": {
+      "jobs": 8,
+      "wall_min": 74.8,
+      "gpu_hours": 1.25
+    },
+    "run_arm.sh task 10 [final]": {
+      "jobs": 1,
+      "wall_min": 10.2,
+      "gpu_hours": 0.17
+    },
+    "fit_mlp_adapter.sh [superseded]": {
+      "jobs": 1,
+      "wall_min": 0.7,
+      "gpu_hours": 0.01
+    },
+    "run_arm.sh task 18 [cancelled]": {
+      "jobs": 1,
+      "wall_min": 0.0,
+      "gpu_hours": 0.0
+    },
+    "score_and_analyze.sh [superseded]": {
+      "jobs": 1,
+      "wall_min": 2.8,
+      "gpu_hours": 0.0
+    },
+    "fit_mlp_adapter.sh [final]": {
+      "jobs": 1,
+      "wall_min": 0.7,
+      "gpu_hours": 0.01
+    },
+    "run_arm.sh task 18 [final]": {
+      "jobs": 1,
+      "wall_min": 10.0,
+      "gpu_hours": 0.17
+    },
+    "check_rng_order.sh [final]": {
+      "jobs": 1,
+      "wall_min": 4.2,
+      "gpu_hours": 0.07
+    },
+    "score_and_analyze.sh [final]": {
+      "jobs": 1,
+      "wall_min": 1.9,
+      "gpu_hours": 0.0
+    }
+  },
+  "openfold_seconds_per_target": {
+    "msa": {
+      "NVIDIA H100 80GB HBM3": {
+        "n_predictions": 109,
+        "median_s": 5.5853,
+        "p90_s": 19.10696
+      },
+      "NVIDIA H200": {
+        "n_predictions": 981,
+        "median_s": 6.0892,
+        "p90_s": 28.3276
+      },
+      "NVIDIA H200 (recipe run)": {
+        "n_predictions": 218,
+        "median_s": 8.84795,
+        "p90_s": 50.64073000000001
+      }
+    },
+    "soloseq": {
+      "NVIDIA H100 80GB HBM3": {
+        "n_predictions": 543,
+        "median_s": 1.751,
+        "p90_s": 7.3181
+      },
+      "NVIDIA H200": {
+        "n_predictions": 1014,
+        "median_s": 1.67165,
+        "p90_s": 6.8781300000000005
+      }
+    }
+  },
+  "openfold_seconds_per_target_by_arm": {
+    "msa_full": {
+      "gpu": "NVIDIA H200 (recipe run)",
+      "n": 109,
+      "median_s": 17.7073,
+      "total_s": 3071.4546
+    },
+    "msa_full_templates": {
+      "gpu": "NVIDIA H200 (recipe run)",
+      "n": 109,
+      "median_s": 5.2524,
+      "total_s": 886.6161
+    },
+    "msa_full_rewrite": {
+      "gpu": "NVIDIA H200",
+      "n": 109,
+      "median_s": 4.9643,
+      "total_s": 839.0425
+    },
+    "msa_n1": {
+      "gpu": "NVIDIA H200",
+      "n": 109,
+      "median_s": 4.883,
+      "total_s": 825.8795000000001
+    },
+    "msa_n128": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "n": 109,
+      "median_s": 5.5853,
+      "total_s": 938.6169000000001
+    },
+    "msa_n16": {
+      "gpu": "NVIDIA H200",
+      "n": 109,
+      "median_s": 4.8736,
+      "total_s": 822.9411
+    },
+    "msa_n2": {
+      "gpu": "NVIDIA H200",
+      "n": 109,
+      "median_s": 4.9693,
+      "total_s": 829.0863
+    },
+    "msa_n256": {
+      "gpu": "NVIDIA H200",
+      "n": 109,
+      "median_s": 19.3152,
+      "total_s": 3221.6833
+    },
+    "msa_n32": {
+      "gpu": "NVIDIA H200",
+      "n": 109,
+      "median_s": 5.03,
+      "total_s": 845.8845
+    },
+    "msa_n4": {
+      "gpu": "NVIDIA H200",
+      "n": 109,
+      "median_s": 4.8748,
+      "total_s": 823.0368
+    },
+    "msa_n64": {
+      "gpu": "NVIDIA H200",
+      "n": 109,
+      "median_s": 14.1865,
+      "total_s": 2423.4402999999993
+    },
+    "msa_n8": {
+      "gpu": "NVIDIA H200",
+      "n": 109,
+      "median_s": 4.8816,
+      "total_s": 824.7660000000001
+    },
+    "soloseq_esm1b": {
+      "gpu": "NVIDIA H200",
+      "n": 181,
+      "median_s": 1.6243,
+      "total_s": 557.5373000000001
+    },
+    "soloseq_esm1b_templates": {
+      "gpu": "NVIDIA H200",
+      "n": 109,
+      "median_s": 1.6834,
+      "total_s": 356.8338
+    },
+    "soloseq_esm2_150m_adapter": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "n": 181,
+      "median_s": 1.7262,
+      "total_s": 596.249
+    },
+    "soloseq_esm2_35m_adapter": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "n": 181,
+      "median_s": 1.751,
+      "total_s": 596.7702
+    },
+    "soloseq_esm2_3b_adapter": {
+      "gpu": "NVIDIA H200",
+      "n": 181,
+      "median_s": 1.7088,
+      "total_s": 560.5518999999999
+    },
+    "soloseq_esm2_650m_adapter": {
+      "gpu": "NVIDIA H200",
+      "n": 181,
+      "median_s": 1.6996,
+      "total_s": 558.6619000000001
+    },
+    "soloseq_esm2_650m_mlp_adapter": {
+      "gpu": "NVIDIA H200",
+      "n": 181,
+      "median_s": 1.6185,
+      "total_s": 557.0538999999999
+    },
+    "soloseq_esm2_650m_raw": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "n": 181,
+      "median_s": 1.802,
+      "total_s": 595.5635
+    },
+    "soloseq_zeros": {
+      "gpu": "NVIDIA H200",
+      "n": 181,
+      "median_s": 1.6533,
+      "total_s": 552.2967000000001
+    }
+  },
+  "embedding_ms_per_chain": {
+    "esm1b_t33_650M_UR50S": {
+      "gpu": "Tesla V100-PCIE-16GB",
+      "per_chain_ms": 58.1,
+      "peak_mem_GiB": 3.03,
+      "params_M": 652
+    },
+    "esm2_t12_35M_UR50D": {
+      "gpu": "Tesla V100-PCIE-16GB",
+      "per_chain_ms": 9.3,
+      "peak_mem_GiB": 0.57,
+      "params_M": 34
+    },
+    "esm2_t30_150M_UR50D": {
+      "gpu": "Tesla V100-PCIE-16GB",
+      "per_chain_ms": 15.0,
+      "peak_mem_GiB": 1.01,
+      "params_M": 148
+    },
+    "esm2_t33_650M_UR50D": {
+      "gpu": "Tesla V100-PCIE-16GB",
+      "per_chain_ms": 41.5,
+      "peak_mem_GiB": 3.01,
+      "params_M": 651
+    },
+    "esm2_t36_3B_UR50D": {
+      "gpu": "Tesla V100-PCIE-16GB",
+      "per_chain_ms": 153.6,
+      "peak_mem_GiB": 11.73,
+      "params_M": 2839
+    }
+  },
+  "queue": [
+    {
+      "job": "7301864",
+      "step": "setup_poc.sh",
+      "queue_wait_min": 0.2,
+      "elapsed_min": 2.9,
+      "gpu": null,
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7301866",
+      "step": "embed_and_fit.sh",
+      "queue_wait_min": 14.4,
+      "elapsed_min": 0.3,
+      "gpu": "h200",
+      "state": "FAILED"
+    },
+    {
+      "job": "7301865_0",
+      "step": "run_arm.sh tasks 0-9",
+      "queue_wait_min": 14.9,
+      "elapsed_min": 15.1,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7301865_1",
+      "step": "run_arm.sh tasks 0-9",
+      "queue_wait_min": 30.1,
+      "elapsed_min": 16.6,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7301865_2",
+      "step": "run_arm.sh tasks 0-9",
+      "queue_wait_min": 32.1,
+      "elapsed_min": 14.8,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7301865_3",
+      "step": "run_arm.sh tasks 0-9",
+      "queue_wait_min": 46.9,
+      "elapsed_min": 16.1,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7301865_4",
+      "step": "run_arm.sh tasks 0-9",
+      "queue_wait_min": 47.4,
+      "elapsed_min": 15.6,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7301865_5",
+      "step": "run_arm.sh tasks 0-9",
+      "queue_wait_min": 49.9,
+      "elapsed_min": 15.4,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7301865_6",
+      "step": "run_arm.sh tasks 0-9",
+      "queue_wait_min": 49.9,
+      "elapsed_min": 41.9,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7301865_7",
+      "step": "run_arm.sh tasks 0-9",
+      "queue_wait_min": 57.5,
+      "elapsed_min": 18.1,
+      "gpu": "h100",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7301865_8",
+      "step": "run_arm.sh tasks 0-9",
+      "queue_wait_min": 58.5,
+      "elapsed_min": 55.2,
+      "gpu": "h200",
+      "state": "TIMEOUT"
+    },
+    {
+      "job": "7301865_9",
+      "step": "run_arm.sh tasks 0-9",
+      "queue_wait_min": 58.5,
+      "elapsed_min": 23.4,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7302388",
+      "step": "embed_and_fit.sh",
+      "queue_wait_min": 0.5,
+      "elapsed_min": 13.1,
+      "gpu": "v100",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7302389_10",
+      "step": "run_arm.sh tasks 10-17",
+      "queue_wait_min": 14.2,
+      "elapsed_min": 0.7,
+      "gpu": "h100",
+      "state": "CANCELLED by 3475453"
+    },
+    {
+      "job": "7302389_11",
+      "step": "run_arm.sh tasks 10-17",
+      "queue_wait_min": 42.6,
+      "elapsed_min": 11.2,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7302389_12",
+      "step": "run_arm.sh tasks 10-17",
+      "queue_wait_min": 45.6,
+      "elapsed_min": 10.8,
+      "gpu": "h100",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7302389_13",
+      "step": "run_arm.sh tasks 10-17",
+      "queue_wait_min": 47.1,
+      "elapsed_min": 10.3,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7302389_14",
+      "step": "run_arm.sh tasks 10-17",
+      "queue_wait_min": 47.1,
+      "elapsed_min": 10.3,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7302389_15",
+      "step": "run_arm.sh tasks 10-17",
+      "queue_wait_min": 48.2,
+      "elapsed_min": 10.8,
+      "gpu": "h100",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7302389_16",
+      "step": "run_arm.sh tasks 10-17",
+      "queue_wait_min": 48.7,
+      "elapsed_min": 10.7,
+      "gpu": "h100",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7302389_17",
+      "step": "run_arm.sh tasks 10-17",
+      "queue_wait_min": 49.7,
+      "elapsed_min": 10.1,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7302746_10",
+      "step": "run_arm.sh task 10",
+      "queue_wait_min": 39.4,
+      "elapsed_min": 10.2,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7302831",
+      "step": "fit_mlp_adapter.sh",
+      "queue_wait_min": 33.6,
+      "elapsed_min": 0.7,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7303564",
+      "step": "score_and_analyze.sh",
+      "queue_wait_min": 52.5,
+      "elapsed_min": 2.8,
+      "gpu": null,
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7303666",
+      "step": "fit_mlp_adapter.sh",
+      "queue_wait_min": 4.0,
+      "elapsed_min": 0.7,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7303667_18",
+      "step": "run_arm.sh task 18",
+      "queue_wait_min": 5.0,
+      "elapsed_min": 10.0,
+      "gpu": "h200",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7304341",
+      "step": "check_rng_order.sh",
+      "queue_wait_min": 0.2,
+      "elapsed_min": 4.2,
+      "gpu": "h100",
+      "state": "COMPLETED"
+    },
+    {
+      "job": "7304819",
+      "step": "score_and_analyze.sh",
+      "queue_wait_min": 0.1,
+      "elapsed_min": 1.9,
+      "gpu": null,
+      "state": "COMPLETED"
+    }
+  ],
+  "sources": [
+    "job_accounting.tsv",
+    "slurm_jobs.tsv",
+    "metrics.csv (inference_s)",
+    "summary.json (arm_runs)",
+    "embedding_timings.json"
+  ]
+}

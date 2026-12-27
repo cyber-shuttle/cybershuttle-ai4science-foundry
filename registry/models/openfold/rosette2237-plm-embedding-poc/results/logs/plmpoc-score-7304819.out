@@ -1,0 +1,733 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-25-2026 00:20:28
+Job ID:    7304819
+User ID:   bgong36
+Account:   coc
+Job name:  plmpoc-score
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+2865 predictions scored, 0 missing, 21 arms
+[2026-11-25 00:21:34,744] [WARNING] [real_accelerator.py:162:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-11-25 00:21:34,925] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+df: /home/hice1/bgong36/.triton/autotune: No such file or directory
+df: /home/hice1/bgong36/.triton/autotune: No such file or directory
+/home/hice1/bgong36/cybershuttle-ai4science-foundry/registry/models/openfold/rosette2237-plm-embedding-poc/scripts/adapter_diagnostics.py:48: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  load = lambda arm: torch.cat([torch.load(POC_DATA / "emb" / arm / t / f"{t}.pt")["representations"][33]
+/home/hice1/bgong36/cybershuttle-ai4science-foundry/registry/models/openfold/rosette2237-plm-embedding-poc/scripts/adapter_diagnostics.py:31: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(POC_WEIGHTS / "openfold_soloseq_params" / "seq_model_esm1b_ptm.pt", map_location="cpu")
+esm2_35m_adapter {"raw_space": {"r2": 0.23771575659229882, "mean_cosine": 0.9172958940577154}, "soloseq_projection": {"r2": 0.4275541006702852, "mean_cosine": 0.8797613576764869}}
+esm2_150m_adapter {"raw_space": {"r2": 0.29157654945269895, "mean_cosine": 0.9234829945441627}, "soloseq_projection": {"r2": 0.5133802345946826, "mean_cosine": 0.8985857520712558}}
+esm2_650m_adapter {"raw_space": {"r2": 0.32096575998547505, "mean_cosine": 0.92682472707048}, "soloseq_projection": {"r2": 0.5433866895735395, "mean_cosine": 0.9052235136550876}}
+esm2_3b_adapter {"raw_space": {"r2": 0.33560504002881186, "mean_cosine": 0.9283943134174357}, "soloseq_projection": {"r2": 0.5460258918479559, "mean_cosine": 0.905716999977916}}
+esm2_650m_mlp_adapter {"raw_space": {"r2": 0.35541436468862597, "mean_cosine": 0.9307706022360405}, "soloseq_projection": {"r2": 0.5659685887883353, "mean_cosine": 0.9103934970003054}}
+esm2_650m_raw {"raw_space": {"r2": -4.87004720576689, "mean_cosine": -0.007662773724277457}, "soloseq_projection": {"r2": -2.04554724067659, "mean_cosine": 0.015072016094699204}}
+zeros {"raw_space": {"r2": -3.6753172108771777, "mean_cosine": 0.0}, "soloseq_projection": {"r2": -1.4864230258836906, "mean_cosine": 0.0}}
+{
+ "n_residues": 47452,
+ "projection_rows": 512,
+ "esm1b_variance_share_top_dims": {
+  "1": 0.03535089432295492,
+  "10": 0.06932644640012582,
+  "50": 0.11211047221011969,
+  "128": 0.1830282911166973,
+  "512": 0.48778267342148984
+ },
+ "variance_gain_soloseq_projection_vs_random": 1.9218719901685586
+}
+df: /home/hice1/bgong36/.triton/autotune: No such file or directory
+df: /home/hice1/bgong36/.triton/autotune: No such file or directory
+df: /home/hice1/bgong36/.triton/autotune: No such file or directory
+df: /home/hice1/bgong36/.triton/autotune: No such file or directory
+arm                          group      n  lDDT-Ca            95% CI  GDT-TS   RMSD  pLDDT     r s/target
+msa_full                     msa109   109   0.9093 [0.8914, 0.9245]   0.814   1.56   89.7  0.82    17.71
+msa_full_templates           msa109   109   0.9096 [0.8866, 0.9278]   0.821   1.44   89.4  0.88     5.25
+msa_full_rewrite             msa109   109   0.9093 [0.8909, 0.9249]   0.814   1.56   89.7  0.82     4.96
+msa_n1                       msa109   109   0.3090 [0.2804, 0.3407]   0.090  19.77   48.2  0.92     4.88
+msa_n128                     msa109   109   0.8804 [0.8611, 0.8973]   0.769   1.90   89.5  0.83     5.59
+msa_n16                      msa109   109   0.7770 [0.7476, 0.8052]   0.593   3.77   78.4  0.93     4.87
+msa_n2                       msa109   109   0.4043 [0.3704, 0.4401]   0.160  17.17   45.2  0.95     4.97
+msa_n256                     msa109   109   0.8896 [0.8701, 0.9068]   0.781   1.82   89.7  0.84    19.32
+msa_n32                      msa109   109   0.8344 [0.8102, 0.8570]   0.693   2.32   84.7  0.89     5.03
+msa_n4                       msa109   109   0.5161 [0.4789, 0.5546]   0.256  14.84   54.1  0.96     4.87
+msa_n64                      msa109   109   0.8592 [0.8372, 0.8786]   0.731   2.16   88.0  0.88    14.19
+msa_n8                       msa109   109   0.6456 [0.6099, 0.6813]   0.401   7.58   66.0  0.95     4.88
+soloseq_esm1b                msa109   109   0.8167 [0.7915, 0.8401]   0.652   2.62   81.0  0.91     1.68
+soloseq_esm1b                post72    72   0.7628 [0.7188, 0.8049]   0.517   5.51   76.4  0.94     1.60
+soloseq_esm1b                all181   181   0.7952 [0.7723, 0.8174]   0.598   3.13   79.2  0.93     1.62
+soloseq_esm1b_templates      msa109   109   0.8579 [0.8336, 0.8799]   0.729   2.41   85.2  0.88     1.68
+soloseq_esm2_150m_adapter    msa109   109   0.7677 [0.7354, 0.7982]   0.574   3.43   76.7  0.93     1.80
+soloseq_esm2_150m_adapter    post72    72   0.7300 [0.6803, 0.7767]   0.479   5.65   72.2  0.94     1.65
+soloseq_esm2_150m_adapter    all181   181   0.7527 [0.7249, 0.7786]   0.536   3.98   74.9  0.94     1.73
+soloseq_esm2_35m_adapter     msa109   109   0.6537 [0.6113, 0.6932]   0.429   6.14   66.5  0.97     1.83
+soloseq_esm2_35m_adapter     post72    72   0.6502 [0.6007, 0.6973]   0.370   8.27   65.1  0.95     1.68
+soloseq_esm2_35m_adapter     all181   181   0.6524 [0.6205, 0.6841]   0.405   6.88   66.0  0.96     1.75
+soloseq_esm2_3b_adapter      msa109   109   0.8305 [0.8062, 0.8526]   0.664   2.51   81.8  0.90     1.73
+soloseq_esm2_3b_adapter      post72    72   0.8007 [0.7590, 0.8380]   0.585   2.95   78.0  0.93     1.59
+soloseq_esm2_3b_adapter      all181   181   0.8186 [0.7966, 0.8388]   0.632   2.70   80.3  0.91     1.71
+soloseq_esm2_650m_adapter    msa109   109   0.8264 [0.8033, 0.8478]   0.653   2.61   81.6  0.90     1.73
+soloseq_esm2_650m_adapter    post72    72   0.7871 [0.7440, 0.8259]   0.551   4.00   77.7  0.92     1.59
+soloseq_esm2_650m_adapter    all181   181   0.8108 [0.7885, 0.8318]   0.612   2.81   80.1  0.91     1.70
+soloseq_esm2_650m_mlp_adapter msa109   109   0.8197 [0.7957, 0.8418]   0.642   2.78   81.0  0.90     1.69
+soloseq_esm2_650m_mlp_adapter post72    72   0.7782 [0.7346, 0.8178]   0.554   4.20   76.8  0.93     1.56
+soloseq_esm2_650m_mlp_adapter all181   181   0.8032 [0.7809, 0.8242]   0.607   3.15   79.4  0.91     1.62
+soloseq_esm2_650m_raw        msa109   109   0.2660 [0.2465, 0.2891]   0.053  21.52   30.3  0.82     1.82
+soloseq_esm2_650m_raw        post72    72   0.2772 [0.2533, 0.3035]   0.050  21.03   29.3  0.82     1.66
+soloseq_esm2_650m_raw        all181   181   0.2704 [0.2550, 0.2875]   0.052  21.46   29.9  0.81     1.80
+soloseq_zeros                msa109   109   0.2618 [0.2413, 0.2852]   0.052  23.21   34.1  0.86     1.68
+soloseq_zeros                post72    72   0.2709 [0.2466, 0.2980]   0.045  22.52   34.4  0.77     1.54
+soloseq_zeros                all181   181   0.2654 [0.2495, 0.2824]   0.050  22.78   34.2  0.83     1.65
+paired_vs_msa_full_msa109 {
+ "msa_full_templates": {
+  "mean_diff": 0.0002495412844036723,
+  "ci95": [
+   -0.008566077981651373,
+   0.007289059633027524
+  ],
+  "frac_at_least_as_good": 0.6972477064220184
+ },
+ "msa_full_rewrite": {
+  "mean_diff": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ],
+  "frac_at_least_as_good": 1.0
+ },
+ "msa_n1": {
+  "mean_diff": -0.6002770642201835,
+  "ci95": [
+   -0.6355634174311927,
+   -0.5616296100917431
+  ],
+  "frac_at_least_as_good": 0.03669724770642202
+ },
+ "msa_n128": {
+  "mean_diff": -0.02890917431192661,
+  "ci95": [
+   -0.037245000000000014,
+   -0.02133548165137614
+  ],
+  "frac_at_least_as_good": 0.14678899082568808
+ },
+ "msa_n16": {
+  "mean_diff": -0.1323440366972477,
+  "ci95": [
+   -0.15788869266055044,
+   -0.10866417431192661
+  ],
+  "frac_at_least_as_good": 0.03669724770642202
+ },
+ "msa_n2": {
+  "mean_diff": -0.5050018348623854,
+  "ci95": [
+   -0.542941123853211,
+   -0.46531811926605515
+  ],
+  "frac_at_least_as_good": 0.03669724770642202
+ },
+ "msa_n256": {
+  "mean_diff": -0.01967339449541284,
+  "ci95": [
+   -0.027022224770642193,
+   -0.013587935779816512
+  ],
+  "frac_at_least_as_good": 0.1559633027522936
+ },
+ "msa_n32": {
+  "mean_diff": -0.07494862385321101,
+  "ci95": [
+   -0.09583098623853212,
+   -0.05670899082568809
+  ],
+  "frac_at_least_as_good": 0.10091743119266056
+ },
+ "msa_n4": {
+  "mean_diff": -0.39317064220183495,
+  "ci95": [
+   -0.43260339449541285,
+   -0.3529063073394495
+  ],
+  "frac_at_least_as_good": 0.027522935779816515
+ },
+ "msa_n64": {
+  "mean_diff": -0.05012018348623854,
+  "ci95": [
+   -0.06298999999999999,
+   -0.03854940366972476
+  ],
+  "frac_at_least_as_good": 0.12844036697247707
+ },
+ "msa_n8": {
+  "mean_diff": -0.26375229357798163,
+  "ci95": [
+   -0.29963167431192667,
+   -0.22757417431192659
+  ],
+  "frac_at_least_as_good": 0.03669724770642202
+ },
+ "soloseq_esm1b": {
+  "mean_diff": -0.09265596330275229,
+  "ci95": [
+   -0.11467557339449538,
+   -0.07146302752293579
+  ],
+  "frac_at_least_as_good": 0.09174311926605505
+ },
+ "soloseq_esm1b_templates": {
+  "mean_diff": -0.051388990825688076,
+  "ci95": [
+   -0.06936330275229355,
+   -0.03503830275229357
+  ],
+  "frac_at_least_as_good": 0.1926605504587156
+ },
+ "soloseq_esm2_150m_adapter": {
+  "mean_diff": -0.1416467889908257,
+  "ci95": [
+   -0.1723305733944954,
+   -0.11269392201834863
+  ],
+  "frac_at_least_as_good": 0.06422018348623854
+ },
+ "soloseq_esm2_35m_adapter": {
+  "mean_diff": -0.25556880733944953,
+  "ci95": [
+   -0.2979724311926605,
+   -0.2144877981651376
+  ],
+  "frac_at_least_as_good": 0.07339449541284404
+ },
+ "soloseq_esm2_3b_adapter": {
+  "mean_diff": -0.07885963302752293,
+  "ci95": [
+   -0.09922323394495412,
+   -0.06027227064220183
+  ],
+  "frac_at_least_as_good": 0.08256880733944955
+ },
+ "soloseq_esm2_650m_adapter": {
+  "mean_diff": -0.08291009174311925,
+  "ci95": [
+   -0.10224995412844033,
+   -0.06449077981651376
+  ],
+  "frac_at_least_as_good": 0.11926605504587157
+ },
+ "soloseq_esm2_650m_mlp_adapter": {
+  "mean_diff": -0.0895623853211009,
+  "ci95": [
+   -0.11041786697247706,
+   -0.07033181192660551
+  ],
+  "frac_at_least_as_good": 0.11009174311926606
+ },
+ "soloseq_esm2_650m_raw": {
+  "mean_diff": -0.6433559633027521,
+  "ci95": [
+   -0.6700162155963302,
+   -0.6144781422018348
+  ],
+  "frac_at_least_as_good": 0.0
+ },
+ "soloseq_zeros": {
+  "mean_diff": -0.6475183486238532,
+  "ci95": [
+   -0.6761005275229359,
+   -0.6158864449541285
+  ],
+  "frac_at_least_as_good": 0.0
+ }
+}
+equivalent_msa_depth {
+ "soloseq_esm1b": {
+  "mean_lddt_on_msa109": 0.8166550458715598,
+  "relation": "inside 1-256",
+  "log2_depth": 4.691485110532124,
+  "equivalent_depth": 25.83912140558015,
+  "bootstrap_fraction_inside_1_to_256": 1.0,
+  "equivalent_depth_ci95": [
+   20.689174256332414,
+   31.339491615464258
+  ]
+ },
+ "soloseq_esm2_35m_adapter": {
+  "mean_lddt_on_msa109": 0.6537422018348623,
+  "relation": "inside 1-256",
+  "log2_depth": 3.062275281879429,
+  "equivalent_depth": 8.352889089262948,
+  "bootstrap_fraction_inside_1_to_256": 1.0,
+  "equivalent_depth_ci95": [
+   6.826126160318987,
+   10.138897668351861
+  ]
+ },
+ "soloseq_esm2_150m_adapter": {
+  "mean_lddt_on_msa109": 0.7676642201834862,
+  "relation": "inside 1-256",
+  "log2_depth": 3.929207246832129,
+  "equivalent_depth": 15.233834758106441,
+  "bootstrap_fraction_inside_1_to_256": 1.0,
+  "equivalent_depth_ci95": [
+   13.217988203434862,
+   18.799919830285393
+  ]
+ },
+ "soloseq_esm2_650m_adapter": {
+  "mean_lddt_on_msa109": 0.8264009174311927,
+  "relation": "inside 1-256",
+  "log2_depth": 4.861287383513693,
+  "equivalent_depth": 29.066538818008762,
+  "bootstrap_fraction_inside_1_to_256": 1.0,
+  "equivalent_depth_ci95": [
+   23.92803279589862,
+   40.00086214429879
+  ]
+ },
+ "soloseq_esm2_3b_adapter": {
+  "mean_lddt_on_msa109": 0.8304513761467889,
+  "relation": "inside 1-256",
+  "log2_depth": 4.931858506098047,
+  "equivalent_depth": 30.523711824125503,
+  "bootstrap_fraction_inside_1_to_256": 1.0,
+  "equivalent_depth_ci95": [
+   25.940496356289483,
+   41.79766000231054
+  ]
+ },
+ "soloseq_esm2_650m_mlp_adapter": {
+  "mean_lddt_on_msa109": 0.8197486238532108,
+  "relation": "inside 1-256",
+  "log2_depth": 4.745384504723387,
+  "equivalent_depth": 26.822736108592714,
+  "bootstrap_fraction_inside_1_to_256": 1.0,
+  "equivalent_depth_ci95": [
+   21.90311498378984,
+   35.11520097510204
+  ]
+ },
+ "soloseq_esm2_650m_raw": {
+  "mean_lddt_on_msa109": 0.2659550458715596,
+  "relation": "below N=1",
+  "log2_depth": null,
+  "equivalent_depth": null,
+  "bootstrap_fraction_inside_1_to_256": 0.0
+ },
+ "soloseq_zeros": {
+  "mean_lddt_on_msa109": 0.2617926605504587,
+  "relation": "below N=1",
+  "log2_depth": null,
+  "equivalent_depth": null,
+  "bootstrap_fraction_inside_1_to_256": 0.0
+ }
+}
+control_msa_full_rewrite_byte_identical {
+ "identical": 109,
+ "of": 109
+}
+soloseq_esm1b_gap_vs_neff {
+ "spearman_rho": -0.1520989713650264,
+ "p_value": 0.11436971931409896,
+ "spearman_soloseq_lddt_vs_neff": [
+  0.451286613531057,
+  8.436503946917416e-07
+ ],
+ "spearman_msa_lddt_vs_neff": [
+  0.3731911758933792,
+  6.423224090261677e-05
+ ],
+ "lowest_quartile_neff": {
+  "n": 27,
+  "neff_max": 1471.62,
+  "msa_full_mean": 0.8528629629629629,
+  "soloseq_esm1b_mean": 0.7460037037037038,
+  "n_soloseq_better": 4
+ },
+ "n_soloseq_better_all": 10
+}
+triage_soloseq_plddt_then_msa {
+ "50": {
+  "frac_needing_msa": 0.01834862385321101,
+  "mean_lddt_ca": 0.8218119266055046,
+  "diff_vs_all_msa": -0.08749908256880712
+ },
+ "60": {
+  "frac_needing_msa": 0.07339449541284404,
+  "mean_lddt_ca": 0.8433972477064219,
+  "diff_vs_all_msa": -0.06591376146788985
+ },
+ "70": {
+  "frac_needing_msa": 0.1651376146788991,
+  "mean_lddt_ca": 0.8634871559633027,
+  "diff_vs_all_msa": -0.045823853211009014
+ },
+ "75": {
+  "frac_needing_msa": 0.21100917431192662,
+  "mean_lddt_ca": 0.8695853211009174,
+  "diff_vs_all_msa": -0.03972568807339438
+ },
+ "80": {
+  "frac_needing_msa": 0.3211009174311927,
+  "mean_lddt_ca": 0.8777623853211008,
+  "diff_vs_all_msa": -0.03154862385321089
+ },
+ "85": {
+  "frac_needing_msa": 0.5504587155963303,
+  "mean_lddt_ca": 0.894591743119266,
+  "diff_vs_all_msa": -0.014719266055045699
+ },
+ "90": {
+  "frac_needing_msa": 0.7981651376146789,
+  "mean_lddt_ca": 0.9060733944954128,
+  "diff_vs_all_msa": -0.003237614678898937
+ }
+}
+paired_vs_soloseq_esm1b {
+ "soloseq_esm2_150m_adapter": {
+  "msa109": {
+   "mean_diff": -0.04899082568807339,
+   "ci95": [
+    -0.06736575688073394,
+    -0.03226850917431194
+   ],
+   "frac_better": 0.22935779816513763
+  },
+  "post72": {
+   "mean_diff": -0.032790277777777765,
+   "ci95": [
+    -0.06042701388888888,
+    -0.008914826388888882
+   ],
+   "frac_better": 0.3472222222222222
+  },
+  "all181": {
+   "mean_diff": -0.042546408839779004,
+   "ci95": [
+    -0.058087817679558014,
+    -0.028478784530386738
+   ],
+   "frac_better": 0.27624309392265195
+  }
+ },
+ "soloseq_esm2_35m_adapter": {
+  "msa109": {
+   "mean_diff": -0.16291284403669726,
+   "ci95": [
+    -0.19724534403669725,
+    -0.12862933486238531
+   ],
+   "frac_better": 0.08256880733944955
+  },
+  "post72": {
+   "mean_diff": -0.11257916666666665,
+   "ci95": [
+    -0.1456765972222222,
+    -0.0814704166666667
+   ],
+   "frac_better": 0.1527777777777778
+  },
+  "all181": {
+   "mean_diff": -0.14289060773480664,
+   "ci95": [
+    -0.16753207182320443,
+    -0.11851162983425419
+   ],
+   "frac_better": 0.11049723756906077
+  }
+ },
+ "soloseq_esm2_3b_adapter": {
+  "msa109": {
+   "mean_diff": 0.013796330275229357,
+   "ci95": [
+    0.0022213990825687997,
+    0.026202821100917425
+   ],
+   "frac_better": 0.5871559633027523
+  },
+  "post72": {
+   "mean_diff": 0.03786527777777778,
+   "ci95": [
+    0.018233263888888893,
+    0.05931479166666665
+   ],
+   "frac_better": 0.6111111111111112
+  },
+  "all181": {
+   "mean_diff": 0.0233707182320442,
+   "ci95": [
+    0.012693604972375695,
+    0.034669944751381215
+   ],
+   "frac_better": 0.5966850828729282
+  }
+ },
+ "soloseq_esm2_650m_adapter": {
+  "msa109": {
+   "mean_diff": 0.009745871559633024,
+   "ci95": [
+    -0.0043747018348623875,
+    0.026070848623853213
+   ],
+   "frac_better": 0.5137614678899083
+  },
+  "post72": {
+   "mean_diff": 0.024305555555555552,
+   "ci95": [
+    0.003767534722222216,
+    0.04554138888888887
+   ],
+   "frac_better": 0.5833333333333334
+  },
+  "all181": {
+   "mean_diff": 0.015537569060773476,
+   "ci95": [
+    0.0035535635359116,
+    0.028342803867403305
+   ],
+   "frac_better": 0.5414364640883977
+  }
+ },
+ "soloseq_esm2_650m_mlp_adapter": {
+  "msa109": {
+   "mean_diff": 0.003093577981651377,
+   "ci95": [
+    -0.010496376146788985,
+    0.01943915137614679
+   ],
+   "frac_better": 0.44954128440366975
+  },
+  "post72": {
+   "mean_diff": 0.01540416666666667,
+   "ci95": [
+    -0.0018070486111111117,
+    0.03270694444444443
+   ],
+   "frac_better": 0.5833333333333334
+  },
+  "all181": {
+   "mean_diff": 0.007990607734806632,
+   "ci95": [
+    -0.0031503176795580077,
+    0.020085842541436465
+   ],
+   "frac_better": 0.5027624309392266
+  }
+ },
+ "soloseq_esm2_650m_raw": {
+  "msa109": {
+   "mean_diff": -0.5507000000000001,
+   "ci95": [
+    -0.5821325458715597,
+    -0.5170703211009174
+   ],
+   "frac_better": 0.009174311926605505
+  },
+  "post72": {
+   "mean_diff": -0.48558194444444447,
+   "ci95": [
+    -0.5345118055555556,
+    -0.4330153125
+   ],
+   "frac_better": 0.013888888888888888
+  },
+  "all181": {
+   "mean_diff": -0.5247966850828729,
+   "ci95": [
+    -0.5523449861878453,
+    -0.495945773480663
+   ],
+   "frac_better": 0.011049723756906077
+  }
+ },
+ "soloseq_zeros": {
+  "msa109": {
+   "mean_diff": -0.5548623853211009,
+   "ci95": [
+    -0.5867427522935781,
+    -0.5211733256880734
+   ],
+   "frac_better": 0.009174311926605505
+  },
+  "post72": {
+   "mean_diff": -0.49191666666666656,
+   "ci95": [
+    -0.5406532986111111,
+    -0.43917798611111103
+   ],
+   "frac_better": 0.0
+  },
+  "all181": {
+   "mean_diff": -0.5298232044198895,
+   "ci95": [
+    -0.5582569198895027,
+    -0.5000668093922652
+   ],
+   "frac_better": 0.0055248618784530384
+  }
+ }
+}
+paired_mlp_minus_ridge_650m_all181 {
+ "mean_diff": -0.007546961325966847,
+ "ci95": [
+  -0.012567969613259658,
+  -0.002854544198895027
+ ]
+}
+low_neff_targets [
+ {
+  "tag": "6wmk_A",
+  "length": 69,
+  "n_seq": 1,
+  "n_eff": 1.0,
+  "msa_n1": 0.937,
+  "msa_full": 0.937,
+  "soloseq_esm1b": 0.895,
+  "soloseq_esm2_3b_adapter": 0.928,
+  "soloseq_esm1b_templates": 0.831,
+  "soloseq_esm1b_plddt": 80.8
+ },
+ {
+  "tag": "7dkk_A",
+  "length": 89,
+  "n_seq": 2,
+  "n_eff": 2.0,
+  "msa_n1": 0.894,
+  "msa_full": 0.887,
+  "soloseq_esm1b": 0.891,
+  "soloseq_esm2_3b_adapter": 0.866,
+  "soloseq_esm1b_templates": 0.89,
+  "soloseq_esm1b_plddt": 93.6
+ },
+ {
+  "tag": "7kuw_A",
+  "length": 62,
+  "n_seq": 7,
+  "n_eff": 3.0,
+  "msa_n1": 0.858,
+  "msa_full": 0.767,
+  "soloseq_esm1b": 0.804,
+  "soloseq_esm2_3b_adapter": 0.743,
+  "soloseq_esm1b_templates": 0.807,
+  "soloseq_esm1b_plddt": 91.2
+ },
+ {
+  "tag": "7bcj_A",
+  "length": 147,
+  "n_seq": 19,
+  "n_eff": 3.69,
+  "msa_n1": 0.316,
+  "msa_full": 0.584,
+  "soloseq_esm1b": 0.774,
+  "soloseq_esm2_3b_adapter": 0.703,
+  "soloseq_esm1b_templates": 0.643,
+  "soloseq_esm1b_plddt": 77.8
+ },
+ {
+  "tag": "7dko_A",
+  "length": 92,
+  "n_seq": 4,
+  "n_eff": 4.0,
+  "msa_n1": 0.971,
+  "msa_full": 0.956,
+  "soloseq_esm1b": 0.434,
+  "soloseq_esm2_3b_adapter": 0.466,
+  "soloseq_esm1b_templates": 0.971,
+  "soloseq_esm1b_plddt": 58.8
+ },
+ {
+  "tag": "7bny_B",
+  "length": 152,
+  "n_seq": 12,
+  "n_eff": 5.0,
+  "msa_n1": 0.282,
+  "msa_full": 0.557,
+  "soloseq_esm1b": 0.348,
+  "soloseq_esm2_3b_adapter": 0.425,
+  "soloseq_esm1b_templates": 0.301,
+  "soloseq_esm1b_plddt": 35.6
+ },
+ {
+  "tag": "7dfe_A",
+  "length": 142,
+  "n_seq": 92,
+  "n_eff": 22.07,
+  "msa_n1": 0.452,
+  "msa_full": 0.775,
+  "soloseq_esm1b": 0.568,
+  "soloseq_esm2_3b_adapter": 0.454,
+  "soloseq_esm1b_templates": 0.748,
+  "soloseq_esm1b_plddt": 63.9
+ },
+ {
+  "tag": "7fbp_B",
+  "length": 34,
+  "n_seq": 58,
+  "n_eff": 24.37,
+  "msa_n1": 0.479,
+  "msa_full": 0.882,
+  "soloseq_esm1b": 0.83,
+  "soloseq_esm2_3b_adapter": 0.828,
+  "soloseq_esm1b_templates": 0.84,
+  "soloseq_esm1b_plddt": 77.8
+ },
+ {
+  "tag": "7poh_B",
+  "length": 96,
+  "n_seq": 67,
+  "n_eff": 25.52,
+  "msa_n1": 0.418,
+  "msa_full": 0.876,
+  "soloseq_esm1b": 0.807,
+  "soloseq_esm2_3b_adapter": 0.874,
+  "soloseq_esm1b_templates": 0.861,
+  "soloseq_esm1b_plddt": 83.1
+ },
+ {
+  "tag": "7ppp_A",
+  "length": 90,
+  "n_seq": 267,
+  "n_eff": 34.26,
+  "msa_n1": 0.456,
+  "msa_full": 0.635,
+  "soloseq_esm1b": 0.715,
+  "soloseq_esm2_3b_adapter": 0.749,
+  "soloseq_esm1b_templates": 0.748,
+  "soloseq_esm1b_plddt": 73.8
+ },
+ {
+  "tag": "7nwz_D",
+  "length": 81,
+  "n_seq": 514,
+  "n_eff": 47.15,
+  "msa_n1": 0.521,
+  "msa_full": 0.91,
+  "soloseq_esm1b": 0.666,
+  "soloseq_esm2_3b_adapter": 0.668,
+  "soloseq_esm1b_templates": 0.406,
+  "soloseq_esm1b_plddt": 58.0
+ },
+ {
+  "tag": "7dmf_A",
+  "length": 189,
+  "n_seq": 720,
+  "n_eff": 64.61,
+  "msa_n1": 0.626,
+  "msa_full": 0.939,
+  "soloseq_esm1b": 0.533,
+  "soloseq_esm2_3b_adapter": 0.763,
+  "soloseq_esm1b_templates": 0.932,
+  "soloseq_esm1b_plddt": 62.1
+ }
+]
+---------------------------------------
+Begin Slurm Epilog: Nov-25-2026 00:22:19
+Job ID:        7304819
+User ID:       bgong36
+Account:       coc
+Job name:      plmpoc-score
+Resources:     cpu=4,mem=32G,node=1
+Rsrc Used:     cput=00:07:24,vmem=0,walltime=00:01:51,mem=7526688K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-002-36-0
+---------------------------------------

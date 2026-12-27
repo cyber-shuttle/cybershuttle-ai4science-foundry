@@ -1,0 +1,36 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 22:32:32
+Job ID:    7301866
+User ID:   bgong36
+Account:   coc
+Job name:  plmpoc-embed
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+host=atl1-1-03-017-9-0.pace.gatech.edu
+name, driver_version, memory.total [MiB]
+NVIDIA H200, 615.71.09, 143771 MiB
+/home/hice1/bgong36/scratch/openfold-repro/plm-poc/pylib/esm/pretrained.py:70: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model_data = torch.load(str(model_location), map_location="cpu")
+/home/hice1/bgong36/scratch/openfold-repro/plm-poc/pylib/esm/pretrained.py:74: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  regression_data = torch.load(regression_location, map_location="cpu")
+Traceback (most recent call last):
+  File "/home/hice1/bgong36/cybershuttle-ai4science-foundry/registry/models/openfold/rosette2237-plm-embedding-poc/scripts/embed.py", line 107, in <module>
+    main()
+  File "/home/hice1/bgong36/cybershuttle-ai4science-foundry/registry/models/openfold/rosette2237-plm-embedding-poc/scripts/embed.py", line 80, in main
+    assert e.shape == (test_len[tag], model.embed_dim) and torch.isfinite(e).all(), tag
+  File "/home/hice1/bgong36/scratch/openfold-repro/env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1931, in __getattr__
+    raise AttributeError(
+AttributeError: 'ProteinBertModel' object has no attribute 'embed_dim'
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 22:32:50
+Job ID:        7301866
+User ID:       bgong36
+Account:       coc
+Job name:      plmpoc-embed
+Resources:     cpu=1,gres/gpu:h200=1,mem=64G,node=1
+Rsrc Used:     cput=00:00:18,vmem=0,walltime=00:00:18,mem=10989732K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-017-9-0
+---------------------------------------

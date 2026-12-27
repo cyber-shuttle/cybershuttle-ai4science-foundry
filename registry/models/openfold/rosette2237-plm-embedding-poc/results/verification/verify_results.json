@@ -1,0 +1,214 @@
+{
+  "results": "results",
+  "data_checked": true,
+  "weights_checked": true,
+  "passed": 41,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "arms.tsv: task ids are 0..N-1 without gaps",
+      "ok": true,
+      "detail": "19 tasks"
+    },
+    {
+      "check": "arms.tsv: the two recipe reference arms are present",
+      "ok": true,
+      "detail": "['msa_full', 'msa_full_templates']"
+    },
+    {
+      "check": "poc_manifest.tsv: 181 unique chains",
+      "ok": true,
+      "detail": "181"
+    },
+    {
+      "check": "poc_manifest.tsv: 109 msa109 + 72 post72",
+      "ok": true,
+      "detail": "{'msa109': 109, 'post72': 72}"
+    },
+    {
+      "check": "poc_manifest.tsv: sequence and MSA checksums recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "metrics.csv: arms match config/arms.tsv",
+      "ok": true,
+      "detail": "21 arms; missing [], unknown []"
+    },
+    {
+      "check": "metrics.csv: 2,865 rows",
+      "ok": true,
+      "detail": "2865"
+    },
+    {
+      "check": "metrics.csv: every prediction scored",
+      "ok": true,
+      "detail": "0 missing []"
+    },
+    {
+      "check": "metrics.csv: each arm covers exactly its target set (109 or 181)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "metrics.csv: group column matches poc_manifest.tsv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "metrics.csv: lDDT-Ca, GDT-TS in [0, 1], RMSD >= 0, pLDDT in [0, 100]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "metrics.csv: every prediction has a sha256",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "control: msa_full_rewrite is byte-identical to the recipe's msa_full",
+      "ok": true,
+      "detail": "109/109"
+    },
+    {
+      "check": "summary.json: per-arm means recompute from metrics.csv (lDDT-Ca rounded to 4 decimals)",
+      "ok": true,
+      "detail": "max |diff| 0.00e+00"
+    },
+    {
+      "check": "summary.json: complete arms, CIs contain the mean",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "summary.json: paired differences vs full MSA recompute",
+      "ok": true,
+      "detail": "max |diff| 3.47e-16"
+    },
+    {
+      "check": "summary.json: control recorded as 109/109",
+      "ok": true,
+      "detail": "{'identical': 109, 'of': 109}"
+    },
+    {
+      "check": "summary.json: ESM-1b MSA-equivalent depth inside its CI",
+      "ok": true,
+      "detail": "25.83912140558015 [20.689174256332414, 31.339491615464258]"
+    },
+    {
+      "check": "summary.json: a log is recorded for every PoC arm",
+      "ok": true,
+      "detail": "19 arms"
+    },
+    {
+      "check": "logs: every arm's final log reports all predictions",
+      "ok": true,
+      "detail": "19 arms"
+    },
+    {
+      "check": "logs: setup log present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "logs: embeddings log present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "logs: MLP adapter log present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "logs: RNG check log present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "logs: scoring log present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "embedding_check.json: our ESM-1b equals OpenFold's SoloSeq training embeddings",
+      "ok": true,
+      "detail": "10 chains, max |diff| 9.5e-06"
+    },
+    {
+      "check": "soloseq_leakage_check.json: no test chain in SoloSeq's training set, training ends before the test window",
+      "ok": true,
+      "detail": "latest 2021-08-18 < 2021-10-23"
+    },
+    {
+      "check": "rng_order_check.json: 3 chains; the first-processed chain (positive control) is byte-identical",
+      "ok": true,
+      "detail": "{'7lew_B': True, '7bcj_A': False, '7dck_A': False}"
+    },
+    {
+      "check": "msa_stats.tsv: 109 chains; N_seq equals the deduplicated MSA size in the manifest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "adapter_train_chains.tsv: 2,000 unique chains released by the cutoff, 50-600 residues, no test entry",
+      "ok": true,
+      "detail": "cutoff 2021-08-18"
+    },
+    {
+      "check": "adapter_metrics.json: four ESM-2 sizes; chosen penalty is the best on validation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "adapter_metrics_mlp.json: MLP starts from the train-split ridge map (validation R^2 equals ridge's)",
+      "ok": true,
+      "detail": "0.3345 vs 0.3345"
+    },
+    {
+      "check": "adapter_diagnostics.json: all SoloSeq input arms diagnosed",
+      "ok": true,
+      "detail": "['esm2_150m_adapter', 'esm2_35m_adapter', 'esm2_3b_adapter', 'esm2_650m_adapter', 'esm2_650m_mlp_adapter', 'esm2_650m_raw', 'zeros']"
+    },
+    {
+      "check": "weights.sha256: SoloSeq + 5 ESM checkpoints (+ contact heads) recorded",
+      "ok": true,
+      "detail": "11 files"
+    },
+    {
+      "check": "figures: three PNG figures present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "job_accounting.tsv: Slurm accounting of the runs recorded",
+      "ok": true,
+      "detail": "{'COMPLETED': 25, 'FAILED': 1, 'TIMEOUT': 1, 'CANCELLED': 3}"
+    },
+    {
+      "check": "data: every predicted structure on disk matches metrics.csv",
+      "ok": true,
+      "detail": "2865/2865 []"
+    },
+    {
+      "check": "data: full MSAs match poc_manifest.tsv",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "data: test sequences match poc_manifest.tsv",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "data: adapter training FASTA matches poc_inputs.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "data: weights match weights.sha256",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

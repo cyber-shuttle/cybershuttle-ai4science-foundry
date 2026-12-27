@@ -1,0 +1,15 @@
+job	step	status	note
+7301864	setup_poc.sh	final	packages, weights, inputs
+7301865	run_arm.sh tasks 0-9	final	MSA depth arms and the full-MSA control; task 8 hit its 55-min limit right after writing its last prediction (slow GPU)
+7301866	embed_and_fit.sh	failed	ESM-1b stores its width in model.args.embed_dim; log in results/logs/troubleshooting/
+7301867	run_arm.sh tasks 10-17	cancelled	depended on the failed 7301866
+7302388	embed_and_fit.sh	final	embeddings, ridge adapters, N_eff (V100)
+7302389	run_arm.sh tasks 10-17	final	tasks 11-17; task 10 cancelled after starting with a 30-min limit (log in troubleshooting/)
+7302746	run_arm.sh task 10	final	soloseq_esm1b resubmitted with a 55-min limit
+7302831	fit_mlp_adapter.sh	superseded	ridge start refit on all chains, so validation chains were not held out; kept in troubleshooting/
+7302832	run_arm.sh task 18	cancelled	depended on the superseded 7302831
+7303564	score_and_analyze.sh	superseded	figure label collisions; analyses added afterwards; log in troubleshooting/
+7303666	fit_mlp_adapter.sh	final	MLP adapter with the ridge start fitted on the training split only
+7303667	run_arm.sh task 18	final	SoloSeq + MLP-adapted ESM-2 650M
+7304341	check_rng_order.sh	final	3 chains rerun alone
+7304819	score_and_analyze.sh	final	scores, diagnostics, statistics, figures

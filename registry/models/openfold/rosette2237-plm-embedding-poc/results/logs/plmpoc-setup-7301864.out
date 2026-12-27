@@ -1,0 +1,46 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-24-2026 22:18:21
+Job ID:    7301864
+User ID:   bgong36
+Account:   coc
+Job name:  plmpoc-setup
+Partition: ice-cpu
+QOS:       coc-ice
+---------------------------------------
+fair-esm 2.0.0 | matplotlib 3.9.4
+{
+  "pdb_seqres_sha256": "34cb76ae57a923c40f95a332c8ab10f696e4bc1e311606ef0e81b43dd8659c97",
+  "n_candidates": 92055,
+  "n_train": 2000,
+  "depths": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "seed": 0,
+  "cutoff": "2021-08-18",
+  "n_msa109": 109,
+  "n_post72": 72
+}
+10 reference embeddings: 114l_A=114l_A 117e_A=117e_A 122l_A=122l_A 157l_A=157l_A 1a4k_L=1a4k_L 1a5r_A=1a5r_A 1a68_A=1a68_A 1a8y_A=1a8y_A 1a9y_A=1a9y_A 1afv_A=1afv_A
+74M	/home/hice1/bgong36/scratch/openfold-repro/plm-poc/pylib
+17G	/home/hice1/bgong36/scratch/openfold-repro/plm-poc/weights
+678M	/home/hice1/bgong36/scratch/openfold-repro/plm-poc/data
+---------------------------------------
+Begin Slurm Epilog: Nov-24-2026 22:21:16
+Job ID:        7301864
+User ID:       bgong36
+Account:       coc
+Job name:      plmpoc-setup
+Resources:     cpu=4,mem=32G,node=1
+Rsrc Used:     cput=00:11:44,vmem=0,walltime=00:02:56,mem=20355736K,energy_used=0
+Partition:     ice-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-002-36-0
+---------------------------------------

@@ -1,0 +1,22 @@
+task	arm	model	targets	inputs	role
+0	msa_n1	msa	msa109	msa_depth/n1	MSA depth series: query only
+1	msa_n2	msa	msa109	msa_depth/n2	MSA depth series
+2	msa_n4	msa	msa109	msa_depth/n4	MSA depth series
+3	msa_n8	msa	msa109	msa_depth/n8	MSA depth series
+4	msa_n16	msa	msa109	msa_depth/n16	MSA depth series
+5	msa_n32	msa	msa109	msa_depth/n32	MSA depth series
+6	msa_n64	msa	msa109	msa_depth/n64	MSA depth series
+7	msa_n128	msa	msa109	msa_depth/n128	MSA depth series
+8	msa_n256	msa	msa109	msa_depth/n256	MSA depth series
+9	msa_full_rewrite	msa	msa109	msa_depth/full	control: full MSA rewritten by the PoC, must equal msa_full byte for byte
+10	soloseq_esm1b	soloseq	all181	emb/esm1b	SoloSeq with the ESM-1b embedding it was trained on
+11	soloseq_esm1b_templates	soloseq	msa109	emb/esm1b_templates	SoloSeq + ESM-1b + the recipe's PDB70 template hits
+12	soloseq_esm2_650m_raw	soloseq	all181	emb/esm2_650m_raw	control: raw ESM-2 650M, no adapter (zero-shot swap)
+13	soloseq_esm2_650m_adapter	soloseq	all181	emb/esm2_650m_adapter	ESM-2 650M through the ridge adapter
+14	soloseq_esm2_3b_adapter	soloseq	all181	emb/esm2_3b_adapter	ESM-2 3B through the ridge adapter
+15	soloseq_esm2_150m_adapter	soloseq	all181	emb/esm2_150m_adapter	ESM-2 150M through the ridge adapter
+16	soloseq_esm2_35m_adapter	soloseq	all181	emb/esm2_35m_adapter	ESM-2 35M through the ridge adapter
+17	soloseq_zeros	soloseq	all181	emb/zeros	control: all-zero embedding (no PLM information)
+18	soloseq_esm2_650m_mlp_adapter	soloseq	all181	emb/esm2_650m_mlp_adapter	follow-up: ESM-2 650M through the MLP adapter (needs fit_mlp_adapter.sh)
+-	msa_full	reference	msa109	cameo/openfold_no_templates	reference: the recipe's canonical run (PR #44), full MSA, no templates
+-	msa_full_templates	reference	msa109	cameo/openfold_templates	reference: the recipe's canonical run (PR #44), full MSA + templates (finetuning_ptm_2)

@@ -1,0 +1,49 @@
+---------------------------------------
+Begin Slurm Prolog: Nov-14-2026 21:12:18
+Job ID:    7066507
+User ID:   dpatel878
+Account:   coc
+Job name:  satmae-robustness
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+== job: satmae-robustness  job_id: 7066507  node: atl1-1-03-004-21-0.pace.gatech.edu ==
+Sat Nov 14 09:12:18 PM EST 2026
+DATA_ROOT=/storage/ice1/5/8/dpatel878/satmae-reproducible-inference/data
+CSV_PATH=/storage/ice1/5/8/dpatel878/satmae-reproducible-inference/data/val_prepared.csv
+CHECKPOINT_PATH=/storage/ice1/5/8/dpatel878/satmae-reproducible-inference/weights/finetune-vit-base-e7.pth
+SATMAE_REPO=/storage/ice1/5/8/dpatel878/satmae-reproducible-inference/third_party/SatMAE
+OUT_DIR=experiments/satmae-robustness/results
+== nvidia-smi ==
+Sat Nov 14 21:12:18 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.71.09              KMD Version: 615.71.09     CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L40S                    On  |   00000000:9D:00.0 Off |                    0 |
+| N/A   34C    P8             33W /  350W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+---------------------------------------
+Begin Slurm Epilog: Nov-14-2026 21:12:19
+Job ID:        7066507
+User ID:       dpatel878
+Account:       coc
+Job name:      satmae-robustness
+Resources:     cpu=8,gres/gpu:l40s=1,mem=96G,node=1
+Rsrc Used:     cput=00:00:08,vmem=0,walltime=00:00:01,mem=23996K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-21-0
+---------------------------------------

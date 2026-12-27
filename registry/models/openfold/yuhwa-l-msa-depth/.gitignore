@@ -1,0 +1,4 @@
+# Cut alignments written by scripts/run_msa_depth.sh (regenerated from the recipe's alignments).
+/alignments/
+# Slurm logs land in the submit directory; move them into runs/<run>/run.log.
+/openfold-msa-depth-*.out
